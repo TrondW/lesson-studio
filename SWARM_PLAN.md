@@ -13,7 +13,13 @@
 2. **File Ownership Isolation:** Every worker owns an exclusive list of directories/files listed below. No two concurrent workers in the same wave touch the same file.
 3. **Merge Discipline:** At the end of each Wave, the coordinator merges each completed worker's `share` workspace back into `main`, runs `node scripts/check-decontamination.mjs` (and Wave-specific smoke tests), and only then spawns the next Wave.
 4. **Zero-Leakage Standard:** Every core package, skill, critic, and script must pass `node scripts/check-decontamination.mjs` with `exit 0` (0 photography brand/hardware/URL/`CS-*`/`.cs-*`/`gm.school` leaks).
-5. **Proof by Non-Photography Domain:** Wave 3 builds a complete interactive lesson in a **non-photography domain** (*Acoustics & String Harmonics* — `examples/starter-lesson/`) to prove every generalized slide type, interactive lab, diagram, theme switch, linter, and quiz works end-to-end without photography scaffolding.
+5. **Active Quality-Upgrade Mandate:** Do NOT blindly copy legacy warts. Every worker should improve code quality during extraction:
+   - CSS Cascade Layers (`@layer ls.tokens, ls.base, ls.player, ls.kit, ls.theme`) so any consuming project's `DESIGN.md` customizes the entire system cleanly.
+   - Explicit `destroy()` cleanup hooks on every mounted slide, diagram, and interactive lab (zero leaked listeners, RAF loops, or observers across slide changes).
+   - Structured error reporting instead of silent empty `catch {}` blocks.
+   - Pure Node unit tests (`tests/*.test.mjs`) for core logic, linters, and `DESIGN.md` compilation.
+6. **`DESIGN.md` Full-System Customization:** Any target project can bring its own `DESIGN.md` with a structured `json design-tokens` block. `packages/themes/compile-design-md.mjs` compiles it into `theme.generated.css` + `design-contract.json`, automatically configuring the Player, Slide Kits, Diagrams, Labs, `design-audit.mjs`, and visual critics (`design-critic`, `styleguide-critic`, `diagram-critic`, `interactive-beauty-critic`).
+7. **Proof by Non-Photography Domain:** Wave 3 builds a complete interactive lesson in a **non-photography domain** (*Acoustics & String Harmonics* — `examples/starter-lesson/`) AND demonstrates compiling a custom `examples/starter-lesson/DESIGN.md` override to prove end-to-end portability and design customization!
 
 ---
 

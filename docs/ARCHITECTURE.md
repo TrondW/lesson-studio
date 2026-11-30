@@ -100,14 +100,27 @@ Similarly:
 
 ---
 
-## 5. Theme Packs (Replacing Hardcoded Darkroom/Proof-Sheet Skins)
+## 5. `DESIGN.md` Full-System Customization & Theme Packs
 
-Camera School's **Three-Material Rule** (Paper / Engraved Plate / Dark Stage) is preserved structurally as the **Three-Surface Rule** (`--ls-surface-paper`, `--ls-surface-plate`, `--ls-surface-stage`), parameterized across three built-in CSS theme packs:
+Camera School's **Three-Material Rule** (Paper / Engraved Plate / Dark Stage) is preserved structurally as the **Three-Surface Rule** (`--ls-surface-paper`, `--ls-surface-plate`, `--ls-surface-stage`), and the **entire system is customizable from any consuming project's `DESIGN.md`**:
 
-1. **`editorial-monograph` (Default):** Warm archival rag (`#F6F6F3`), engraved vellum (`#F4EFE4`), charcoal stage (`#111110`), ochre/Prussian/vermilion semantic accents — preserves the museum-grade aesthetic invented in Camera School without photography-specific branding.
-2. **`blueprint-technical`:** Crisp drafting white, Prussian blueprint plate (`#172C3D`), slate engineering stage, cyan/amber precision instrumentation tokens.
-3. **`clean-studio`:** Neutral gallery white, cool stone plate, deep graphite stage — minimal, domain-neutral baseline for corporate, software, medical, or humanities courses.
-4. **`TEMPLATE`:** Copy-and-edit 60-line token file for any custom brand palette, validated automatically for WCAG AA contrast by `design-audit.mjs`.
+### How `DESIGN.md` Drives the Whole Platform
+1. **Authoritative Source (`DESIGN.md`):** Every consuming repo may ship its own `DESIGN.md` containing a structured ```` ```json design-tokens ```` block (surfaces, inks, accents, semantic ok/no/compare, font families, border-radius scale, hairline/elevation style, diagram substrate palette, interactive lab accents, and optional component/geometry guardrails). If omitted, Lesson Studio's default root `DESIGN.md` applies.
+2. **Compiler (`packages/themes/compile-design-md.mjs`):** Parses `DESIGN.md` into two generated artifacts:
+   - `theme.generated.css` — wrapped in `@layer ls.theme` so it cleanly overrides `--ls-*` tokens across Player, Kits, Diagrams, Labs, and Dashboard with zero `!important` wars.
+   - `design-contract.json` — machine-readable contract (palette contrast pairs, typography floor, radius rules, allowed/banned component classes, diagram palette) consumed automatically by `design-audit.mjs`, `diagrams/draft.js`, and `lesson-player.js`.
+3. **Critic & Skill Alignment:** Visual skills (`editorial-course-design-system`, `interactive-technical-diagram`, `slide-lab-*`) and visual critics (`design-critic.md`, `styleguide-critic.md`, `diagram-critic.md`, `interactive-beauty-critic.md`) read the active project's `DESIGN.md` first and grade aesthetic fidelity against *that* system while upholding universal craft invariants (WCAG AA contrast, `≥12px` floor, zero janky SVGs, zero overlap/cropping, responsive container queries, companion direct manipulation).
+4. **Built-In Preset Themes (all compiled through the same token contract):**
+   - **`editorial-monograph` (Default):** Warm archival rag (`#F6F6F3`), engraved vellum (`#F4EFE4`), charcoal stage (`#111110`), ochre/Prussian/vermilion accents.
+   - **`blueprint-technical`:** Crisp drafting white, Prussian blueprint plate (`#172C3D`), slate engineering stage, cyan/amber instrumentation tokens.
+   - **`clean-studio`:** Neutral gallery white, cool stone plate, deep graphite stage — minimal baseline for arbitrary domains.
+   - **`TEMPLATE`:** Copy-and-edit `DESIGN.md` + token starter validated for WCAG AA contrast by `compile-design-md.mjs` and `design-audit.mjs`.
+
+### Quality-Upgrade Standards Over Legacy Source
+- **CSS Cascade Layers:** `@layer ls.tokens, ls.base, ls.player, ls.kit, ls.theme;` for deterministic theme overrides.
+- **Explicit Lifecycle Cleanup:** Every slide renderer and interactive lab returns a `destroy()` cleanup function so slide navigation leaks zero DOM listeners, timers, `ResizeObserver`s, or canvas contexts.
+- **Zero Silent Errors:** Replace swallowed `catch {}` blocks with structured diagnostics surfaced in debug/eval logs.
+- **Automated Verification (`npm test`):** Pure Node test suite covering decontamination, `DESIGN.md` compilation + WCAG AA contrast validation, `spec-lint`, `quiz-lint`, `hw-lint`, and core kit logic.
 
 ---
 

@@ -21,12 +21,18 @@
     },
     "theme": {
       "type": "string",
-      "enum": ["editorial-monograph", "blueprint-technical", "clean-studio", "custom"],
-      "default": "editorial-monograph"
+      "enum": ["editorial-monograph", "blueprint-technical", "clean-studio", "design-md", "custom"],
+      "default": "editorial-monograph",
+      "description": "Built-in theme pack, 'design-md' (compiled directly from designMdPath), or 'custom'."
+    },
+    "designMdPath": {
+      "type": "string",
+      "default": "./DESIGN.md",
+      "description": "Path to the consuming project's DESIGN.md. Parsed by compile-design-md.mjs to generate theme CSS tokens and design-contract.json for player, kits, diagrams, linters, and critics."
     },
     "customThemeCss": {
       "type": "string",
-      "description": "Relative path to custom CSS overriding --ls-* custom properties when theme is 'custom'."
+      "description": "Relative path to custom CSS overriding --ls-* custom properties when theme is 'custom' or layering atop compiled DESIGN.md tokens."
     },
     "storagePrefix": {
       "type": "string",
