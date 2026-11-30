@@ -1,0 +1,72 @@
+{
+  "$schema": "./domain.config.schema.json",
+  "projectId": "acoustics-lab",
+  "displayName": "Acoustics & Wave Physics Conservatory",
+  "domain": "musical-acoustics",
+  "theme": "design-md",
+  "designMdPath": "./DESIGN.md",
+  "customThemeCss": "./site/theme.generated.css",
+  "storagePrefix": "acoustics.lab",
+  "assetBasePath": "/assets/lessons/",
+  "cdnOrigin": "https://cdn.acoustics-lab.example",
+  "voice": {
+    "ttsModel": "gemini-3.8-flash-tts",
+    "voiceId": "configured-project-narrator",
+    "pronunciationLexicon": {
+      "Hz": "hertz",
+      "kHz": "kilohertz",
+      "dB SPL": "decibels sound pressure level",
+      "Chladni": "KLAHD-nee",
+      "Helmholtz": "HELM-hohlts",
+      "timbre": "TAM-ber"
+    }
+  },
+  "archives": {
+    "enabledProviders": ["commons", "loc", "wellcome", "openverse", "nasa"],
+    "mediaTypes": ["Drawing", "Blueprint", "Diagram", "Instrument", "Waveform"],
+    "maxCurriculumReuse": 2
+  },
+  "pedagogy": {
+    "knowledgeTypes": [
+      "conceptual",
+      "quantitative",
+      "procedural",
+      "diagnostic",
+      "curatorial"
+    ],
+    "bindingThreads": [
+      {
+        "id": "standing-waves",
+        "name": "Boundary Conditions & Standing Waves",
+        "description": "Every vibrating string, air column, and plate reduces to boundary reflections and integer eigenmodes."
+      },
+      {
+        "id": "spectral-energy",
+        "name": "Time-Domain vs. Spectral Envelope",
+        "description": "Connect physical excitation mechanics directly to harmonic amplitude spectra and perceptual loudness."
+      },
+      {
+        "id": "room-coupling",
+        "name": "Source-to-Room Acoustic Coupling",
+        "description": "Trace how direct sound, early reflections, and reverberation time govern clarity and warmth."
+      }
+    ],
+    "gradeWeights": {
+      "quiz": 40,
+      "homework": 20,
+      "activities": 40
+    },
+    "aiPlacementBudget": {
+      "maxPerCourse": 4,
+      "courseLessonCount": 16
+    }
+  },
+  "extensions": {
+    "slidePackModule": "./extensions/acoustics-slide-pack.js",
+    "equationLawsModule": "./extensions/acoustics-laws.js",
+    "sandboxSolversModule": "./extensions/wave-solvers.js",
+    "domainLintRulesModule": "./extensions/domain-rules.mjs",
+    "domainFactsDoc": "./docs/acoustics-facts.md",
+    "specialistCriticsDir": "./critics/acoustics"
+  }
+}

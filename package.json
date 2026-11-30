@@ -1,0 +1,19 @@
+{
+  "name": "lesson-studio",
+  "version": "0.1.0",
+  "description": "Domain-agnostic 16:9 interactive lesson player, engraved technical diagram engine, 9 interactive slide lab archetypes, and multi-critic course authoring platform.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "decontaminate": "node scripts/check-decontamination.mjs",
+    "compile-design": "node packages/themes/compile-design-md.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "serve": "node packages/scripts/serve.mjs",
+    "dashboard": "node packages/dashboard/server.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

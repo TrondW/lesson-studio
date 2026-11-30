@@ -1,0 +1,778 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lesson-studio.local/schemas/spec.schema.json",
+  "title": "Lesson Studio Canonical Lesson Specification (spec.json v4)",
+  "description": "Domain-agnostic JSON Schema for a complete Lesson Studio lesson: metadata, cover, learning outcomes, single or multi-part 16:9 slide decks (19 core slide types + LS-I1..LS-I9 interactive labs + custom registered types + composable attachments + narration/TTS/cues), 5-engine autoscoreable homework, 10-question mastery quiz, Lesson Hub, and linked study notebook.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "code", "title", "outcomes"],
+  "oneOf": [
+    { "required": ["deck"] },
+    { "required": ["decks"] }
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": {
+      "const": 4,
+      "description": "Canonical Lesson Studio spec schema version."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "description": "Unique stable lesson identifier (e.g. 'AC-01', 'UNIT1-L02')."
+    },
+    "code": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display lesson code shown in top bar and Hub header (e.g. '1.1', 'MOD 2 · 04')."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Plain-language lesson title."
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "Optional concise lesson subtitle."
+    },
+    "durationMin": {
+      "type": "number",
+      "minimum": 1,
+      "description": "Estimated active completion time in minutes."
+    },
+    "theme": {
+      "type": "string",
+      "enum": ["editorial-monograph", "blueprint-technical", "clean-studio", "design-md", "custom"],
+      "description": "Optional per-lesson theme override; inherits from domain.config.json when omitted."
+    },
+    "stockCode": {
+      "type": "string",
+      "description": "Optional specimen mount header label displayed inside dark exhibition mounts."
+    },
+    "thumbDir": {
+      "type": "string",
+      "description": "Directory path containing generated WebP slide thumbnails."
+    },
+    "thumbsReady": {
+      "type": "boolean",
+      "default": false
+    },
+    "cover": {
+      "$ref": "#/$defs/coverPlate"
+    },
+    "outcomes": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": { "type": "string", "minLength": 10 },
+      "description": "Measurable, action-verb learning outcomes for the lesson."
+    },
+    "sharedScene": {
+      "$ref": "#/$defs/sharedSceneConfig"
+    },
+    "deck": {
+      "$ref": "#/$defs/deck"
+    },
+    "decks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/deckPart" },
+      "description": "Multi-part slide decks for long lessons split across Part 1, Part 2, etc."
+    },
+    "homework": {
+      "$ref": "#/$defs/homeworkSection"
+    },
+    "quiz": {
+      "$ref": "#/$defs/masteryQuiz"
+    },
+    "hub": {
+      "$ref": "#/$defs/lessonHub"
+    },
+    "notebook": {
+      "$ref": "#/$defs/linkedNotebook"
+    }
+  },
+  "$defs": {
+    "paragraphItem": {
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "required": ["html"],
+          "properties": {
+            "id": { "type": "string" },
+            "html": { "type": "string" },
+            "className": { "type": "string" },
+            "step": { "type": "integer", "minimum": 0 },
+            "only": { "type": "integer", "minimum": 0 },
+            "hidden": { "type": "boolean" }
+          }
+        }
+      ]
+    },
+    "coverPlate": {
+      "type": "object",
+      "required": ["src", "alt"],
+      "properties": {
+        "src": { "type": "string", "minLength": 1 },
+        "alt": { "type": "string", "minLength": 4 },
+        "caption": { "type": "string" },
+        "credit": { "type": "string" },
+        "headerLeft": { "type": "string" },
+        "headerRight": { "type": "string" }
+      }
+    },
+    "sharedSceneConfig": {
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string" },
+        "module": { "type": "string" },
+        "theme": { "type": "string", "enum": ["vellum", "paper", "stage", "blueprint", "nocturne"] },
+        "opts": { "type": "object" }
+      }
+    },
+    "deck": {
+      "type": "object",
+      "required": ["slides"],
+      "properties": {
+        "title": { "type": "string" },
+        "durationMin": { "type": "number", "minimum": 1 },
+        "slides": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/slide" }
+        }
+      }
+    },
+    "deckPart": {
+      "type": "object",
+      "required": ["part", "title", "slides"],
+      "properties": {
+        "part": { "type": "integer", "minimum": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "duration": { "type": "string" },
+        "durationMin": { "type": "number", "minimum": 1 },
+        "slides": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/slide" }
+        }
+      }
+    },
+    "coreSlideType": {
+      "type": "string",
+      "enum": [
+        "cover",
+        "opening",
+        "plate",
+        "concept",
+        "check",
+        "compare",
+        "table",
+        "stages",
+        "key-number",
+        "summary",
+        "quiz",
+        "prediction",
+        "equation-machine",
+        "coupled-balance",
+        "video-screening",
+        "field-trip",
+        "lab-sheet",
+        "fault-clinic",
+        "crit-room"
+      ]
+    },
+    "interactiveLabSlideType": {
+      "type": "string",
+      "enum": [
+        "tactile-reveal",
+        "draw-predict",
+        "discovery-sandbox",
+        "curation-wall",
+        "triage-sheet",
+        "visual-forensics",
+        "video-timing",
+        "spatial-bench",
+        "virtual-crit",
+        "socratic-mentor"
+      ],
+      "description": "Generalized interactive slide lab archetypes LS-I1 through LS-I9."
+    },
+    "customSlideType": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Custom domain slide type registered via registerSlideType()."
+    },
+    "sparklePin": {
+      "type": "object",
+      "required": ["id", "x", "y", "title", "detail"],
+      "properties": {
+        "id": { "type": "string" },
+        "x": { "type": "number", "minimum": 0, "maximum": 100 },
+        "y": { "type": "number", "minimum": 0, "maximum": 100 },
+        "title": { "type": "string" },
+        "detail": { "type": "string" },
+        "atSec": { "type": "number", "minimum": 0 }
+      }
+    },
+    "plateBackRecord": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "maker": { "type": "string" },
+        "date": { "type": "string" },
+        "medium": { "type": "string" },
+        "process": { "type": "string" },
+        "archive": { "type": "string" },
+        "archiveId": { "type": "string" },
+        "license": { "type": "string" },
+        "description": { "type": "string" },
+        "credit": { "type": "string" },
+        "synthetic": { "type": "boolean" }
+      }
+    },
+    "interactivePlate": {
+      "type": "object",
+      "required": ["src", "alt"],
+      "properties": {
+        "src": { "type": "string", "minLength": 1 },
+        "alt": { "type": "string", "minLength": 4 },
+        "caption": { "type": "string" },
+        "credit": { "type": "string" },
+        "sparkles": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sparklePin" }
+        },
+        "back": { "$ref": "#/$defs/plateBackRecord" }
+      }
+    },
+    "object360Attachment": {
+      "type": "object",
+      "properties": {
+        "src": { "type": "string" },
+        "frames": { "type": "array", "items": { "type": "string" } },
+        "poster": { "type": "string" },
+        "alt": { "type": "string" },
+        "autoSpin": { "type": "boolean", "default": false },
+        "back": { "$ref": "#/$defs/plateBackRecord" }
+      }
+    },
+    "beforeAfterAttachment": {
+      "type": "object",
+      "required": ["beforeSrc", "afterSrc"],
+      "properties": {
+        "beforeSrc": { "type": "string" },
+        "afterSrc": { "type": "string" },
+        "beforeLabel": { "type": "string" },
+        "afterLabel": { "type": "string" },
+        "initial": { "type": "number", "minimum": 0, "maximum": 100, "default": 50 },
+        "alt": { "type": "string" },
+        "credit": { "type": "string" },
+        "back": { "$ref": "#/$defs/plateBackRecord" }
+      }
+    },
+    "folioDiagramAttachment": {
+      "type": "object",
+      "properties": {
+        "spec": { "oneOf": [{ "type": "string" }, { "type": "object" }] },
+        "specModule": { "type": "string" },
+        "specExport": { "type": "string" },
+        "theme": { "type": "string", "enum": ["vellum", "rag", "blueprint", "nocturne"] },
+        "showRebate": { "type": "boolean" },
+        "showControls": { "type": "boolean" },
+        "dedupeControls": { "type": "boolean" },
+        "showFormula": { "type": "boolean" },
+        "showSubstrateTabs": { "type": "boolean" },
+        "opts": { "type": "object" }
+      }
+    },
+    "formulaAttachment": {
+      "type": "object",
+      "required": ["tex"],
+      "properties": {
+        "tex": { "type": "string", "minLength": 1 },
+        "where": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              { "type": "string", "minLength": 1 },
+              { "type": "string", "minLength": 3 }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    "cueEvent": {
+      "type": "object",
+      "required": ["atSec"],
+      "properties": {
+        "atSec": { "type": "number", "minimum": 0 },
+        "step": { "type": "integer", "minimum": 0 },
+        "label": { "type": "string" },
+        "sparkleId": { "type": "string" },
+        "pauseForExperiment": { "type": "boolean", "default": false },
+        "state": { "type": "object" }
+      }
+    },
+    "audioTrack": {
+      "type": "object",
+      "properties": {
+        "src": { "type": "string" },
+        "durationSec": { "type": "number", "minimum": 0 },
+        "captionsSrc": { "type": "string" }
+      }
+    },
+    "ttsTrack": {
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "required": ["text"],
+          "properties": {
+            "text": { "type": "string" },
+            "voiceId": { "type": "string" },
+            "pace": { "type": "number", "minimum": 0.5, "maximum": 2.0 },
+            "lexiconOverrides": {
+              "type": "object",
+              "additionalProperties": { "type": "string" }
+            }
+          }
+        }
+      ]
+    },
+    "slide": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": {
+          "anyOf": [
+            { "$ref": "#/$defs/coreSlideType" },
+            { "$ref": "#/$defs/interactiveLabSlideType" },
+            { "$ref": "#/$defs/customSlideType" }
+          ]
+        },
+        "title": { "type": "string" },
+        "heading": { "type": "string" },
+        "layout": {
+          "type": "string",
+          "enum": ["default", "full-bleed", "split", "plate-focus", "wide-plate", "bleed-diagram"]
+        },
+        "body": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/paragraphItem" }
+        },
+        "notes": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ],
+          "description": "Extended reading and citations surfaced inside the slide-up Notes drawer."
+        },
+        "narration": {
+          "type": "string",
+          "description": "Learner-facing spoken transcript & closed captions."
+        },
+        "tts": { "$ref": "#/$defs/ttsTrack" },
+        "audio": { "$ref": "#/$defs/audioTrack" },
+        "cues": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/cueEvent" }
+        },
+        "steps": { "type": "integer", "minimum": 1 },
+        "plate": { "$ref": "#/$defs/interactivePlate" },
+        "object360": { "$ref": "#/$defs/object360Attachment" },
+        "folioDiagram": { "$ref": "#/$defs/folioDiagramAttachment" },
+        "chart": { "type": "object", "description": "LS-CH1..LS-CH6 chart specification." },
+        "beforeAfter": { "$ref": "#/$defs/beforeAfterAttachment" },
+        "loupe": { "type": "object", "description": "LS-V2 magnification loupe specification." },
+        "annotatedPlate": { "type": "object", "description": "LS-V4 callout-pin plate specification." },
+        "formula": { "$ref": "#/$defs/formulaAttachment" },
+        "readouts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label"],
+            "properties": {
+              "id": { "type": "string" },
+              "key": { "type": "string" },
+              "label": { "type": "string" },
+              "value": { "oneOf": [{ "type": "string" }, { "type": "number" }] }
+            }
+          }
+        },
+        "reveal": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string" },
+            "html": { "type": "string" }
+          }
+        },
+        "customLab": {
+          "type": "object",
+          "required": ["module"],
+          "properties": {
+            "module": { "type": "string" },
+            "exportName": { "type": "string" },
+            "opts": { "type": "object" }
+          }
+        },
+        "scene": { "type": "string" },
+        "sceneState": { "type": "object" },
+        "controls": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ]
+        },
+        "question": { "type": "string" },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label"],
+            "properties": {
+              "label": { "type": "string" },
+              "right": { "type": "boolean" },
+              "miss": { "type": "string" }
+            }
+          }
+        },
+        "numeric": {
+          "type": "object",
+          "required": ["answer"],
+          "properties": {
+            "answer": { "type": "number" },
+            "tol": { "type": "number", "minimum": 0 },
+            "unit": { "type": "string" },
+            "placeholder": { "type": "string" },
+            "ariaLabel": { "type": "string" },
+            "why": { "type": "string" },
+            "fallbackHint": { "type": "string" },
+            "hints": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["value", "text"],
+                "properties": {
+                  "value": { "type": "number" },
+                  "text": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "hintLadder": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "why": { "type": "string" },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title"],
+            "properties": {
+              "title": { "type": "string" },
+              "body": { "type": "array", "items": { "$ref": "#/$defs/paragraphItem" } },
+              "readouts": { "type": "array" }
+            }
+          }
+        },
+        "table": {
+          "type": "object",
+          "properties": {
+            "caption": { "type": "string" },
+            "headers": { "type": "array", "items": { "type": "string" } },
+            "rows": {
+              "type": "array",
+              "items": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "body"],
+            "properties": {
+              "badge": { "type": "string" },
+              "num": { "type": "string" },
+              "title": { "type": "string" },
+              "body": { "type": "string" }
+            }
+          }
+        },
+        "value": { "type": "string", "description": "Featured headline figure on key-number slides." },
+        "cardStyle": { "type": "string", "enum": ["field-card", "columns"] },
+        "bullets": {
+          "type": "array",
+          "maxItems": 10,
+          "items": { "type": "string" }
+        },
+        "takeaways": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "type": "string" },
+              {
+                "type": "object",
+                "required": ["title", "body"],
+                "properties": {
+                  "title": { "type": "string" },
+                  "formula": { "type": "string" },
+                  "body": { "type": "string" }
+                }
+              }
+            ]
+          }
+        },
+        "prediction": { "type": "object" },
+        "equationMachine": { "type": "object" },
+        "coupledBalance": { "type": "object" },
+        "video": { "type": "object" },
+        "videos": { "type": "array", "items": { "type": "object" } },
+        "portals": { "type": "array", "items": { "type": "object" } },
+        "labSheet": { "type": "object" },
+        "faultClinic": { "type": "object" },
+        "critRoom": { "type": "object" },
+        "tactileReveal": { "type": "object", "description": "LS-I1 Tactile Reveal configuration." },
+        "drawPredict": { "type": "object", "description": "LS-I2 Draw-Predict configuration." },
+        "discoverySandbox": { "type": "object", "description": "LS-I3 Discovery Sandbox configuration." },
+        "curationWall": { "type": "object", "description": "LS-I4 Curation Wall configuration." },
+        "triageSheet": { "type": "object", "description": "LS-I5 Triage Sheet configuration." },
+        "visualForensics": { "type": "object", "description": "LS-I6 Visual Forensics configuration." },
+        "videoTiming": { "type": "object", "description": "LS-I7 Video Timing & Comparator configuration." },
+        "spatialBench": { "type": "object", "description": "LS-I8 Spatial Bench configuration." },
+        "virtualCrit": { "type": "object", "description": "LS-I9 Virtual Critique Panel configuration." },
+        "socraticMentor": { "type": "object", "description": "LS-I9 Socratic Mentor configuration." }
+      }
+    },
+    "homeworkMcQuestion": {
+      "type": "object",
+      "required": ["question", "options", "why"],
+      "properties": {
+        "question": { "type": "string", "minLength": 15 },
+        "options": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["label"],
+            "properties": {
+              "label": { "type": "string", "minLength": 1 },
+              "right": { "type": "boolean" },
+              "miss": { "type": "string" }
+            }
+          }
+        },
+        "why": { "type": "string", "minLength": 18 }
+      }
+    },
+    "homeworkTask": {
+      "type": "object",
+      "required": ["id", "type", "title", "prompt"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "plate-hunt",
+                "loupe-check",
+                "sequence-order",
+                "table-challenge",
+                "field-check"
+              ],
+              "description": "The 5 core autoscoreable Lesson Studio homework engines."
+            },
+            { "$ref": "#/$defs/interactiveLabSlideType" }
+          ]
+        },
+        "title": { "type": "string", "minLength": 3 },
+        "prompt": { "type": "string", "minLength": 10 },
+        "scoringMode": { "type": "string", "enum": ["correctness", "completion"] },
+        "plate": { "$ref": "#/$defs/interactivePlate" },
+        "hotspots": { "type": "array", "items": { "type": "object" } },
+        "items": { "type": "array", "items": { "type": "object" } },
+        "columns": { "type": "array", "items": { "type": "string" } },
+        "rows": { "type": "array", "items": { "type": "object" } },
+        "logFields": { "type": "array", "items": { "type": "object" } },
+        "questions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/homeworkMcQuestion" }
+        },
+        "labConfig": { "type": "object" }
+      }
+    },
+    "homeworkSection": {
+      "type": "object",
+      "required": ["tasks"],
+      "properties": {
+        "title": { "type": "string" },
+        "brief": { "type": "string" },
+        "tasks": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/homeworkTask" }
+        }
+      }
+    },
+    "quizQuestion": {
+      "type": "object",
+      "required": ["id", "slideRef", "question", "options", "answer", "why", "optionWhy"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "slideRef": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ID of the lesson slide that teaches the concept assessed by this question."
+        },
+        "outcomeIndex": { "type": "integer", "minimum": 0 },
+        "dok": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "bloom": {
+          "type": "string",
+          "enum": ["remember", "understand", "apply", "analyze", "evaluate", "create"]
+        },
+        "question": { "type": "string", "minLength": 15 },
+        "options": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "answer": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "description": "Zero-based index of the single correct option."
+        },
+        "why": {
+          "type": "string",
+          "minLength": 18,
+          "description": "Concise Roediger & Butler corrective explanation for the correct answer."
+        },
+        "optionWhy": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "type": "string", "minLength": 12 },
+          "description": "Diagnostic feedback aligned 1-to-1 with each of the 4 options."
+        }
+      }
+    },
+    "masteryQuiz": {
+      "type": "object",
+      "required": ["questions"],
+      "properties": {
+        "title": { "type": "string" },
+        "passingScore": { "type": "number", "minimum": 0, "maximum": 100, "default": 80 },
+        "questions": {
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10,
+          "items": { "$ref": "#/$defs/quizQuestion" },
+          "description": "10-question closed-book mastery check with slideRef traceability and 4-element optionWhy diagnostics."
+        }
+      }
+    },
+    "lessonHub": {
+      "type": "object",
+      "properties": {
+        "summary": { "type": "string" },
+        "beforeYouStart": { "type": "string" },
+        "prerequisites": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "readings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "url"],
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "author": { "type": "string" },
+              "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "videos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title"],
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "youtubeId": { "type": "string" },
+              "src": { "type": "string" },
+              "duration": { "type": "string" },
+              "overview": { "type": "string" },
+              "watchFor": { "type": "array", "items": { "type": "string" } },
+              "segments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["startSec", "endSec", "label"],
+                  "properties": {
+                    "startSec": { "type": "number", "minimum": 0 },
+                    "endSec": { "type": "number", "minimum": 0 },
+                    "label": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "labs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "href"],
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "href": { "type": "string" },
+              "brief": { "type": "string" }
+            }
+          }
+        },
+        "assignment": {
+          "$ref": "#/$defs/homeworkSection"
+        }
+      }
+    },
+    "linkedNotebook": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "shareUrl": { "type": "string", "format": "uri" },
+        "url": { "type": "string", "format": "uri" },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title"],
+            "properties": {
+              "title": { "type": "string" },
+              "url": { "type": "string" },
+              "kind": { "type": "string" }
+            }
+          }
+        },
+        "studyPrompts": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}
