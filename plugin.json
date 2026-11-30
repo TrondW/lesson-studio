@@ -1,10 +1,27 @@
 {
   "name": "lesson-studio",
   "displayName": "Lesson Studio — Interactive Slide & Course Authoring",
-  "description": "Domain-agnostic interactive lesson authoring platform, 16:9 slide design system, interactive lab kits, open-archive & 360/studio asset pipelines, and psychometric/multimodal critic panel.",
+  "version": "0.1.0",
+  "description": "Domain-agnostic interactive lesson authoring platform with 14 skills: 7-pass lesson pipeline, DESIGN.md-customizable 16:9 slide design system, ASME interactive technical diagrams, 9 interactive slide lab kits (LS-I1–LS-I9), 9-API open-archive & studio/360 asset pipelines, psychometric assessment craft, and a cold cross-model conservatory critic panel.",
   "suggestedPrompts": [
-    "Design an interactive 16:9 lesson with tactile reveal, discovery sandbox, and psychometric quiz",
-    "Turn a static textbook diagram into an ASME-drafted interactive technical diagram with drag handles",
-    "Source commercial-safe museum archival plates or synthesize a 360-degree studio object turntable"
+    "Design an interactive 16:9 lesson with tactile reveal, discovery sandbox, 5-engine homework, and psychometric quiz",
+    "Customize Lesson Studio's theme from my course DESIGN.md and validate WCAG AA contrast with compile-design-md.mjs",
+    "Turn a static textbook diagram into an ASME-drafted interactive technical diagram with companion drag handles",
+    "Source commercial-safe museum archival plates or synthesize a clean studio object or 360-degree turntable",
+    "Run the staged conservatory critic panel and psychometric audit on a lesson manifest"
+  ],
+  "keywords": [
+    "education",
+    "interactive-lessons",
+    "slide-player",
+    "design-system",
+    "design-md",
+    "technical-diagrams",
+    "svg",
+    "discovery-sandbox",
+    "psychometrics",
+    "assessment",
+    "open-archives",
+    "critic-panel"
   ]
 }

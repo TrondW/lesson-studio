@@ -1,0 +1,14 @@
+{
+  "projectName": "Lesson Studio Course",
+  "subtitle": "Local Production Studio & QA Control Room",
+  "siteOrigin": "http://127.0.0.1:8745",
+  "domainConfigPath": "./domain.config.json",
+  "curriculumLedgerPath": "./curriculum.json",
+  "contentLessonsDir": "./content/lessons",
+  "siteDir": "./site",
+  "assetsDir": "./site/assets/lessons",
+  "evalDir": "./.eval/lesson-check",
+  "rulesPath": "./docs/RULES.md",
+  "themeCssPath": "./packages/themes/editorial-monograph/theme.css",
+  "statePath": "./.eval/studio-state.json"
+}
