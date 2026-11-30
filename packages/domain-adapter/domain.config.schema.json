@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lesson-studio.local/schemas/domain.config.schema.json",
+  "title": "Lesson Studio Domain Adapter Configuration",
+  "description": "Configures a domain-specific course or project built on the domain-agnostic Lesson Studio engine without forking core packages.",
+  "type": "object",
+  "required": ["projectId", "displayName", "domain", "theme", "storagePrefix", "assetBasePath"],
+  "properties": {
+    "projectId": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Short lowercase kebab-case identifier (e.g. 'acoustics-lab', 'solar-architecture')."
+    },
+    "displayName": {
+      "type": "string",
+      "description": "Human-readable title shown in player chrome, dashboard, and hub headers."
+    },
+    "domain": {
+      "type": "string",
+      "description": "Subject domain name (e.g. 'musical-acoustics', 'architecture', 'molecular-biology')."
+    },
+    "theme": {
+      "type": "string",
+      "enum": ["editorial-monograph", "blueprint-technical", "clean-studio", "custom"],
+      "default": "editorial-monograph"
+    },
+    "customThemeCss": {
+      "type": "string",
+      "description": "Relative path to custom CSS overriding --ls-* custom properties when theme is 'custom'."
+    },
+    "storagePrefix": {
+      "type": "string",
+      "pattern": "^[a-z0-9._-]+$",
+      "description": "Namespace prefix for localStorage progress & UI state (e.g. 'acoustics.lab')."
+    },
+    "assetBasePath": {
+      "type": "string",
+      "default": "/assets/lessons/",
+      "description": "Same-origin base path for lesson assets."
+    },
+    "cdnOrigin": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional Cloudflare Workers CDN origin for heavy media with automatic same-origin fallback."
+    },
+    "voice": {
+      "type": "object",
+      "properties": {
+        "ttsModel": { "type": "string", "default": "gemini-3.8-flash-tts" },
+        "voiceId": { "type": "string" },
+        "pronunciationLexicon": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "Domain terms mapped to phonetic pronunciation overrides for dual-track TTS."
+        }
+      }
+    },
+    "archives": {
+      "type": "object",
+      "description": "Default search filters for open-archive-media-sourcing.",
+      "properties": {
+        "enabledProviders": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["artic", "cleveland", "getty", "rijks", "loc", "commons", "openverse", "nasa", "wellcome"]
+          },
+          "default": ["artic", "cleveland", "getty", "rijks", "loc", "commons", "openverse", "nasa", "wellcome"]
+        },
+        "mediaTypes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Domain classification filters (e.g. ['Drawing', 'Blueprint', 'Specimen', 'Map', 'Photograph'])."
+        },
+        "maxCurriculumReuse": { "type": "integer", "minimum": 1, "default": 2 }
+      }
+    },
+    "pedagogy": {
+      "type": "object",
+      "properties": {
+        "knowledgeTypes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["conceptual", "quantitative", "procedural", "diagnostic", "curatorial"]
+        },
+        "bindingThreads": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "gradeWeights": {
+          "type": "object",
+          "properties": {
+            "quiz": { "type": "number", "default": 40 },
+            "homework": { "type": "number", "default": 20 },
+            "activities": { "type": "number", "default": 40 }
+          }
+        },
+        "aiPlacementBudget": {
+          "type": "object",
+          "properties": {
+            "maxPerCourse": { "type": "integer", "default": 5 },
+            "courseLessonCount": { "type": "integer", "default": 20 }
+          }
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Optional domain-specific slide renderers, equation laws, physics solvers, lint rules, and specialist critics.",
+      "properties": {
+        "slidePackModule": { "type": "string" },
+        "equationLawsModule": { "type": "string" },
+        "sandboxSolversModule": { "type": "string" },
+        "domainLintRulesModule": { "type": "string" },
+        "domainFactsDoc": { "type": "string" },
+        "specialistCriticsDir": { "type": "string" }
+      }
+    }
+  }
+}
