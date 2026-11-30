@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 1,
+  "themeName": "blueprint-technical",
+  "version": "1.0.0",
+  "tokens": {
+    "themeName": "blueprint-technical",
+    "version": "1.0.0",
+    "surfaces": {
+      "paper": "#F7F9FB",
+      "paper2": "#EBF0F5",
+      "plate": "#EDF3F8",
+      "plateEdge": "#CFE0EE",
+      "plateAlt": "#172C3D",
+      "plateAltInk": "#F2F6FA",
+      "stage": "#121A22",
+      "stageHi": "#1C2733",
+      "stageMat": "#222E3B"
+    },
+    "ink": {
+      "paper": "#13202C",
+      "paper2": "#3D5062",
+      "paper3": "#4B5F73",
+      "rule": "#C7D5E2",
+      "stage": "#EBF2F7",
+      "stageMuted": "#9EB4C8"
+    },
+    "accents": {
+      "primary": "#0B5D8A",
+      "secondary": "#9A5508",
+      "tertiary": "#1D6B5B",
+      "highlight": "#F0B243",
+      "comparePaper": "#0B5D8A",
+      "compareStage": "#5CD3F5"
+    },
+    "semantic": {
+      "okPaper": "#18603B",
+      "okStage": "#6EE0A0",
+      "noPaper": "#A8242B",
+      "noStage": "#F28472",
+      "varA": "#944E06",
+      "varB": "#0B5682",
+      "varOut": "#A61F2A"
+    },
+    "diagram": {
+      "vellumBg": "#EDF3F8",
+      "vellumInk": "#13202C",
+      "vellumAccent": "#0B5682",
+      "vellumSecondary": "#8F4D06",
+      "vellumTertiary": "#1B6353",
+      "blueprintBg": "#172C3D",
+      "blueprintInk": "#F2F6FA",
+      "nocturneBg": "#121A22",
+      "nocturneInk": "#EBF2F7"
+    },
+    "typography": {
+      "display": "\"IBM Plex Sans Condensed\", \"Archivo\", system-ui, sans-serif",
+      "body": "\"IBM Plex Sans\", system-ui, -apple-system, sans-serif",
+      "mono": "\"IBM Plex Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+      "hand": "\"Permanent Marker\", cursive",
+      "minFontPx": 12
+    },
+    "geometry": {
+      "radiusSharpPx": 2,
+      "radiusControlPx": 2,
+      "allowPills": false,
+      "allowNestedBoxes": false,
+      "allowEyebrows": false,
+      "maxInlineStyles": 4
+    },
+    "layout": {
+      "hubShellPx": 1120,
+      "hubMeasureCh": 66,
+      "stageAspect": "16 / 9"
+    }
+  },
+  "guardrails": {
+    "minFontPx": 12,
+    "radiusSharpPx": 2,
+    "radiusControlPx": 2,
+    "allowPills": false,
+    "allowNestedBoxes": false,
+    "allowEyebrows": false,
+    "maxInlineStyles": 4,
+    "stageAspect": "16 / 9",
+    "hubShellPx": 1120,
+    "hubMeasureCh": 66
+  },
+  "contrastReport": {
+    "valid": true,
+    "pairCount": 40,
+    "minObservedBodyRatio": 5.75,
+    "minObservedAccentRatio": 5.41,
+    "checks": [
+      {
+        "id": "ink.paper/surfaces.paper",
+        "fgToken": "ink.paper",
+        "bgToken": "surfaces.paper",
+        "fg": "#13202C",
+        "bg": "#F7F9FB",
+        "ratio": 15.66,
+        "minRatio": 4.5,
+        "kind": "body-text",
+        "pass": true
+      },
+      {
+        "id": "ink.paper/surfaces.paper2",
+        "fgToken": "ink.paper",
+        "bgToken": "surfaces.paper2",
+        "fg": "#13202C",
+        "bg": "#EBF0F5",
+        "ratio": 14.41,
+        "minRatio": 4.5,
+        "kind": "body-text",
+        "pass": true
+      },
+      {
+        "id": "ink.paper/surfaces.plate",
+        "fgToken": "ink.paper",
+        "bgToken": "surfaces.plate",
+        "fg": "#13202C",
+        "bg": "#EDF3F8",
+        "ratio": 14.78,
+        "minRatio": 4.5,
+        "kind": "body-text",
+        "pass": true
+      },
+      {
+        "id": "ink.paper2/surfaces.paper",
+        "fgToken": "ink.paper2",
+        "bgToken": "surfaces.paper",
+        "fg": "#3D5062",
+        "bg": "#F7F9FB",
+        "ratio": 7.89,
+        "minRatio": 4.5,
+        "kind": "body-text",
+        "pass": true
+      },
+      {
+        "id": "ink.paper2/surfaces.paper2",
+        "fgToken": "ink.paper2",
+        "bgToken": "surfaces.paper2",
+        "fg": "#3D5062",
+        "bg": "#EBF0F5",
+        "ratio": 7.26,
+        "minRatio": 4.5,
+        "kind": "body-text",
+        "pass": true
+      },
+      {
+        "id": "ink.paper2/surfaces.plate",
+        "fgToken": "ink.paper2",
+        "bgToken": "surfaces.plate",
+        "fg": "#3D5062",
+        "bg": "#EDF3F8",
+        "ratio": 7.44,
+        "minRatio": 4.5,
+        "kind": "body-text",
+        "pass": true
+      },
+      {
+        "id": "ink.paper3/surfaces.paper",
+        "fgToken": "ink.paper3",
+        "bgToken": "surfaces.paper",
+        "fg": "#4B5F73",
+        "bg": "#F7F9FB",
+        "ratio": 6.25,
+        "minRatio": 4.5,
+        "kind": "body-text",
+        "pass": true
+      },
+      {
+        "id": "ink.paper3/surfaces.paper2",
+        "fgToken": "ink.paper3",
+        "bgToken": "surfaces.paper2",
+        "fg": "#4B5F73",
+        "bg": "#EBF0F5",
+        "ratio": 5.75,
+        "minRatio": 4.5,
+        "kind": "body-text",
+        "pass": true
+      },
+      {
+        "id": "ink.stage/surfaces.stage",
+        "fgToken": "ink.stage",
+        "bgToken": "surfaces.stage",
+        "fg": "#EBF2F7",
+        "bg": "#121A22",
+        "ratio": 15.52,
+        "minRatio": 4.5,
+        "kind": "body-text",
+        "pass": true
+      },
+      {
+        "id": "ink.stage/surfaces.stageHi",
+        "fgToken": "ink.stage",
+        "bgToken": "surfaces.stageHi",
+        "fg": "#EBF2F7",
+        "bg": "#1C2733",
+        "ratio": 13.39,
+        "minRatio": 4.5,
+        "kind": "body-text",
+        "pass": true
+      },
+      {
+        "id": "ink.stage/surfaces.stageMat",
+        "fgToken": "ink.stage",
+        "bgToken": "surfaces.stageMat",
+        "fg": "#EBF2F7",
+        "bg": "#222E3B",
+        "ratio": 12.21,
+        "minRatio": 4.5,
+        "kind": "body-text",
+        "pass": true
+      },
+      {
+        "id": "ink.stageMuted/surfaces.stage",
+        "fgToken": "ink.stageMuted",
+        "bgToken": "surfaces.stage",
+        "fg": "#9EB4C8",
+        "bg": "#121A22",
+        "ratio": 8.2,
+        "minRatio": 4.5,
+        "kind": "body-text",
+        "pass": true
+      },
+      {
+        "id": "ink.stageMuted/surfaces.stageHi",
+        "fgToken": "ink.stageMuted",
+        "bgToken": "surfaces.stageHi",
+        "fg": "#9EB4C8",
+        "bg": "#1C2733",
+        "ratio": 7.08,
+        "minRatio": 4.5,
+        "kind": "body-text",
+        "pass": true
+      },
+      {
+        "id": "surfaces.plateAltInk/surfaces.plateAlt",
+        "fgToken": "surfaces.plateAltInk",
+        "bgToken": "surfaces.plateAlt",
+        "fg": "#F2F6FA",
+        "bg": "#172C3D",
+        "ratio": 13.21,
+        "minRatio": 4.5,
+        "kind": "body-text",
+        "pass": true
+      },
+      {
+        "id": "semantic.okPaper/surfaces.paper",
+        "fgToken": "semantic.okPaper",
+        "bgToken": "surfaces.paper",
+        "fg": "#18603B",
+        "bg": "#F7F9FB",
+        "ratio": 7.17,
+        "minRatio": 4.5,
+        "kind": "semantic-text",
+        "pass": true
+      },
+      {
+        "id": "semantic.okPaper/surfaces.paper2",
+        "fgToken": "semantic.okPaper",
+        "bgToken": "surfaces.paper2",
+        "fg": "#18603B",
+        "bg": "#EBF0F5",
+        "ratio": 6.6,
+        "minRatio": 4.5,
+        "kind": "semantic-text",
+        "pass": true
+      },
+      {
+        "id": "semantic.okStage/surfaces.stage",
+        "fgToken": "semantic.okStage",
+        "bgToken": "surfaces.stage",
+        "fg": "#6EE0A0",
+        "bg": "#121A22",
+        "ratio": 10.72,
+        "minRatio": 4.5,
+        "kind": "semantic-text",
+        "pass": true
+      },
+      {
+        "id": "semantic.okStage/surfaces.stageHi",
+        "fgToken": "semantic.okStage",
+        "bgToken": "surfaces.stageHi",
+        "fg": "#6EE0A0",
+        "bg": "#1C2733",
+        "ratio": 9.25,
+        "minRatio": 4.5,
+        "kind": "semantic-text",
+        "pass": true
+      },
+      {
+        "id": "semantic.noPaper/surfaces.paper",
+        "fgToken": "semantic.noPaper",
+        "bgToken": "surfaces.paper",
+        "fg": "#A8242B",
+        "bg": "#F7F9FB",
+        "ratio": 6.74,
+        "minRatio": 4.5,
+        "kind": "semantic-text",
+        "pass": true
+      },
+      {
+        "id": "semantic.noPaper/surfaces.paper2",
+        "fgToken": "semantic.noPaper",
+        "bgToken": "surfaces.paper2",
+        "fg": "#A8242B",
+        "bg": "#EBF0F5",
+        "ratio": 6.2,
+        "minRatio": 4.5,
+        "kind": "semantic-text",
+        "pass": true
+      },
+      {
+        "id": "semantic.noStage/surfaces.stage",
+        "fgToken": "semantic.noStage",
+        "bgToken": "surfaces.stage",
+        "fg": "#F28472",
+        "bg": "#121A22",
+        "ratio": 6.95,
+        "minRatio": 4.5,
+        "kind": "semantic-text",
+        "pass": true
+      },
+      {
+        "id": "semantic.noStage/surfaces.stageHi",
+        "fgToken": "semantic.noStage",
+        "bgToken": "surfaces.stageHi",
+        "fg": "#F28472",
+        "bg": "#1C2733",
+        "ratio": 6,
+        "minRatio": 4.5,
+        "kind": "semantic-text",
+        "pass": true
+      },
+      {
+        "id": "semantic.varA/surfaces.paper",
+        "fgToken": "semantic.varA",
+        "bgToken": "surfaces.paper",
+        "fg": "#944E06",
+        "bg": "#F7F9FB",
+        "ratio": 5.94,
+        "minRatio": 4.5,
+        "kind": "semantic-text",
+        "pass": true
+      },
+      {
+        "id": "semantic.varB/surfaces.paper",
+        "fgToken": "semantic.varB",
+        "bgToken": "surfaces.paper",
+        "fg": "#0B5682",
+        "bg": "#F7F9FB",
+        "ratio": 7.46,
+        "minRatio": 4.5,
+        "kind": "semantic-text",
+        "pass": true
+      },
+      {
+        "id": "semantic.varOut/surfaces.paper",
+        "fgToken": "semantic.varOut",
+        "bgToken": "surfaces.paper",
+        "fg": "#A61F2A",
+        "bg": "#F7F9FB",
+        "ratio": 6.98,
+        "minRatio": 4.5,
+        "kind": "semantic-text",
+        "pass": true
+      },
+      {
+        "id": "diagram.vellumInk/diagram.vellumBg",
+        "fgToken": "diagram.vellumInk",
+        "bgToken": "diagram.vellumBg",
+        "fg": "#13202C",
+        "bg": "#EDF3F8",
+        "ratio": 14.78,
+        "minRatio": 4.5,
+        "kind": "diagram-text",
+        "pass": true
+      },
+      {
+        "id": "diagram.vellumAccent/diagram.vellumBg",
+        "fgToken": "diagram.vellumAccent",
+        "bgToken": "diagram.vellumBg",
+        "fg": "#0B5682",
+        "bg": "#EDF3F8",
+        "ratio": 7.04,
+        "minRatio": 4.5,
+        "kind": "diagram-text",
+        "pass": true
+      },
+      {
+        "id": "diagram.vellumSecondary/diagram.vellumBg",
+        "fgToken": "diagram.vellumSecondary",
+        "bgToken": "diagram.vellumBg",
+        "fg": "#8F4D06",
+        "bg": "#EDF3F8",
+        "ratio": 5.81,
+        "minRatio": 4.5,
+        "kind": "diagram-text",
+        "pass": true
+      },
+      {
+        "id": "diagram.vellumTertiary/diagram.vellumBg",
+        "fgToken": "diagram.vellumTertiary",
+        "bgToken": "diagram.vellumBg",
+        "fg": "#1B6353",
+        "bg": "#EDF3F8",
+        "ratio": 6.35,
+        "minRatio": 4.5,
+        "kind": "diagram-text",
+        "pass": true
+      },
+      {
+        "id": "diagram.blueprintInk/diagram.blueprintBg",
+        "fgToken": "diagram.blueprintInk",
+        "bgToken": "diagram.blueprintBg",
+        "fg": "#F2F6FA",
+        "bg": "#172C3D",
+        "ratio": 13.21,
+        "minRatio": 4.5,
+        "kind": "diagram-text",
+        "pass": true
+      },
+      {
+        "id": "diagram.nocturneInk/diagram.nocturneBg",
+        "fgToken": "diagram.nocturneInk",
+        "bgToken": "diagram.nocturneBg",
+        "fg": "#EBF2F7",
+        "bg": "#121A22",
+        "ratio": 15.52,
+        "minRatio": 4.5,
+        "kind": "diagram-text",
+        "pass": true
+      },
+      {
+        "id": "accents.primary/surfaces.paper",
+        "fgToken": "accents.primary",
+        "bgToken": "surfaces.paper",
+        "fg": "#0B5D8A",
+        "bg": "#F7F9FB",
+        "ratio": 6.75,
+        "minRatio": 3,
+        "kind": "ui-accent",
+        "pass": true
+      },
+      {
+        "id": "accents.primary/surfaces.paper2",
+        "fgToken": "accents.primary",
+        "bgToken": "surfaces.paper2",
+        "fg": "#0B5D8A",
+        "bg": "#EBF0F5",
+        "ratio": 6.21,
+        "minRatio": 3,
+        "kind": "ui-accent",
+        "pass": true
+      },
+      {
+        "id": "accents.secondary/surfaces.paper",
+        "fgToken": "accents.secondary",
+        "bgToken": "surfaces.paper",
+        "fg": "#9A5508",
+        "bg": "#F7F9FB",
+        "ratio": 5.41,
+        "minRatio": 3,
+        "kind": "ui-accent",
+        "pass": true
+      },
+      {
+        "id": "accents.tertiary/surfaces.paper",
+        "fgToken": "accents.tertiary",
+        "bgToken": "surfaces.paper",
+        "fg": "#1D6B5B",
+        "bg": "#F7F9FB",
+        "ratio": 6.02,
+        "minRatio": 3,
+        "kind": "ui-accent",
+        "pass": true
+      },
+      {
+        "id": "accents.comparePaper/surfaces.paper",
+        "fgToken": "accents.comparePaper",
+        "bgToken": "surfaces.paper",
+        "fg": "#0B5D8A",
+        "bg": "#F7F9FB",
+        "ratio": 6.75,
+        "minRatio": 3,
+        "kind": "ui-accent",
+        "pass": true
+      },
+      {
+        "id": "accents.highlight/surfaces.stage",
+        "fgToken": "accents.highlight",
+        "bgToken": "surfaces.stage",
+        "fg": "#F0B243",
+        "bg": "#121A22",
+        "ratio": 9.32,
+        "minRatio": 3,
+        "kind": "ui-accent",
+        "pass": true
+      },
+      {
+        "id": "accents.highlight/surfaces.stageHi",
+        "fgToken": "accents.highlight",
+        "bgToken": "surfaces.stageHi",
+        "fg": "#F0B243",
+        "bg": "#1C2733",
+        "ratio": 8.04,
+        "minRatio": 3,
+        "kind": "ui-accent",
+        "pass": true
+      },
+      {
+        "id": "accents.compareStage/surfaces.stage",
+        "fgToken": "accents.compareStage",
+        "bgToken": "surfaces.stage",
+        "fg": "#5CD3F5",
+        "bg": "#121A22",
+        "ratio": 10.1,
+        "minRatio": 3,
+        "kind": "ui-accent",
+        "pass": true
+      },
+      {
+        "id": "accents.compareStage/surfaces.stageHi",
+        "fgToken": "accents.compareStage",
+        "bgToken": "surfaces.stageHi",
+        "fg": "#5CD3F5",
+        "bg": "#1C2733",
+        "ratio": 8.72,
+        "minRatio": 3,
+        "kind": "ui-accent",
+        "pass": true
+      }
+    ]
+  }
+}

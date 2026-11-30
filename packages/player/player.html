@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Lesson Player · Lesson Studio</title>
+  <meta name="description" content="Lesson Studio unified 16:9 interactive lesson player with DESIGN.md theme compilation, engraved technical diagrams, interactive labs, and narrated captions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./lesson-player.css">
+  <link id="lsThemeStylesheet" rel="stylesheet" href="../themes/editorial-monograph/theme.css">
+</head>
+<body class="ls-player-body">
+  <div id="lsPlayer" class="ls-player" data-scene="none"></div>
+
+  <script type="module">
+    import { bootstrapPlayerFromUrl, setTheme } from './lesson-player.js';
+
+    const rootEl = document.getElementById('lsPlayer');
+    const params = new URLSearchParams(window.location.search);
+    const themeParam = (params.get('theme') || '').trim();
+    if (themeParam) {
+      setTheme(themeParam, rootEl);
+    }
+
+    bootstrapPlayerFromUrl(rootEl)
+      .then((player) => {
+        window.LessonStudioPlayer = player;
+      })
+      .catch((err) => {
+        console.error('[LessonStudio]', {
+          code: 'PLAYER_BOOT_FAILED',
+          component: 'player.html',
+          detail: err?.message || String(err),
+        });
+        rootEl.innerHTML = `
+          <main class="ls-pl-main" style="padding:24px;">
+            <div class="ls-sl-diag-error" role="alert">
+              <strong>Lesson failed to load</strong>
+              <p><code>PLAYER_BOOT_FAILED</code></p>
+              <p>${String(err?.message || 'Unable to load the requested lesson specification.').replace(/[<>&"]/g, '')}</p>
+            </div>
+          </main>
+        `;
+      });
+  </script>
+</body>
+</html>
