@@ -13,6 +13,7 @@
 import { createDraft, THEMES } from './draft.js';
 import { bindSvgDrag } from '../direct-manip.js';
 import { rewriteAssetMarkup } from '../asset-url.js';
+import { renderTexToHtml } from '../math-format.js';
 
 let uidCounter = 0;
 
@@ -23,19 +24,7 @@ function esc(s) {
 }
 
 function renderKatex(tex, displayMode = false) {
-  if (typeof window !== 'undefined' && window.katex && typeof window.katex.renderToString === 'function') {
-    try {
-      return window.katex.renderToString(tex, { displayMode, throwOnError: false });
-    } catch (err) {
-      console.error({
-        code: 'LS_DIAGRAM_KATEX_FAIL',
-        component: 'diagrams/controls',
-        detail: err?.message || String(err),
-      });
-      return esc(tex);
-    }
-  }
-  return esc(tex);
+  return renderTexToHtml(tex, displayMode);
 }
 
 /**
@@ -250,6 +239,12 @@ export function mountDiagram(container, spec, opts = {}) {
       }
       ctrlEl.appendChild(wrap);
     });
+    if (!showRebate && spec.dragHint) {
+      const hint = document.createElement('div');
+      hint.className = 'ls-folio-hint';
+      hint.textContent = `\u25C8 ${spec.dragHint}`;
+      ctrlEl.appendChild(hint);
+    }
   }
 
   function syncControlsFromState() {
@@ -394,6 +389,12 @@ export function mountDiagram(container, spec, opts = {}) {
   }
 
   redraw();
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('ls:theme-change', () => {
+      redraw();
+    }, { signal: ac.signal });
+  }
 
   return {
     el: root,

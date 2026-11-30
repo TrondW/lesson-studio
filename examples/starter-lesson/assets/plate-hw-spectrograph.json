@@ -1,0 +1,11 @@
+{
+  "file": "plate-hw-spectrograph.png",
+  "title": "High-Resolution Plucked String Harmonic Spectrograph (A3 = 220 Hz)",
+  "maker": "Acoustic Conservatory Measurement Lab",
+  "date": "2026",
+  "medium": "Engraved forensic spectral plate (1200 × 800 PNG)",
+  "archive": "Lesson Studio Starter Example (ACOU-101)",
+  "license": "CC0-1.0 (Generated Engineering Plate)",
+  "synthetic": true,
+  "description": "Measured spectral amplitude plate of a 0.65 m steel string (f₁ = 220 Hz) plucked at x = L/5, showing missing 5th harmonic at 1100 Hz and subtle stiff-wire inharmonicity (+6 Hz) at the 6th partial."
+}

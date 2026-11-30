@@ -567,19 +567,19 @@ function ensureStyles() {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 118px;
+    min-height: 82px;
     background: var(--ls-surface-stage, #111110);
-    padding: 4px;
+    padding: 3px;
   }
   .ls-ix-cw-mat img {
     display: block;
     width: 100%;
-    height: 110px;
+    height: 76px;
     object-fit: contain;
   }
   .ls-ix-cw-empty-mat {
     width: 100%;
-    min-height: 118px;
+    min-height: 82px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -731,7 +731,7 @@ function ensureStyles() {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 88px;
+    height: 70px;
     width: 100%;
     background: var(--ls-surface-stage, #111110);
   }
@@ -875,7 +875,14 @@ function ensureStyles() {
     background: var(--ls-surface-stage, #111110);
     color: var(--ls-ink-stage, #ECE6DA);
   }
-  .ls-ix-cw-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .ls-ix-cw-btn:disabled {
+    opacity: 1;
+    border-style: dashed;
+    border-color: var(--ls-ink-rule, #D2D2CC);
+    background: var(--ls-surface-paper, #F6F6F3);
+    color: var(--ls-ink-paper-2, #524E46);
+    cursor: not-allowed;
+  }
   .ls-ix-cw-btn:focus-visible {
     outline: 2px solid var(--ls-accent-highlight, #E4A545);
     outline-offset: 2px;
@@ -1038,7 +1045,6 @@ export function mountCurationWall(container, cfg = {}, ctx = {}) {
     <section class="ls-ix-cw-shell" data-ls-ix="curation-wall" aria-label="${esc(cfg.title || 'Curation & Sequencing Wall')}">
       <header class="ls-ix-cw-head">
         <div>
-          <span class="ls-ix-cw-plate-no">${esc(cfg.plateNo || 'LS-I4 · CURATION WALL')}</span>
           <h3 class="ls-ix-cw-title">${esc(cfg.title || 'Curation & Sequencing Wall')}</h3>
         </div>
         <div class="ls-ix-cw-status" aria-live="polite">

@@ -764,8 +764,7 @@ export function mountVisualForensics(container, cfg = {}, ctx = {}) {
       <section class="ls-ix-vf-shell" id="${uid}" aria-label="${escHtml(title)}">
         <header class="ls-ix-vf-head">
           <div class="ls-ix-vf-head-left">
-            <span class="ls-ix-vf-plate-no">${escHtml(plateNo)}</span>
-            <h3 class="ls-ix-vf-title">${escHtml(title)}</h3>
+            <h3 class="ls-ix-vf-title">${escHtml(title || plateNo)}</h3>
           </div>
           <div class="ls-ix-vf-status" data-vf-status aria-live="polite"></div>
         </header>
@@ -932,8 +931,7 @@ export function mountVisualForensics(container, cfg = {}, ctx = {}) {
     <section class="ls-ix-vf-shell" id="${uid}" aria-label="${escHtml(title)}">
       <header class="ls-ix-vf-head">
         <div class="ls-ix-vf-head-left">
-          <span class="ls-ix-vf-plate-no">${escHtml(plateNo)}</span>
-          <h3 class="ls-ix-vf-title">${escHtml(title)}</h3>
+          <h3 class="ls-ix-vf-title">${escHtml(title || plateNo)}</h3>
         </div>
         <div class="ls-ix-vf-status" data-vf-status aria-live="polite"></div>
       </header>

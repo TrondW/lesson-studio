@@ -17,6 +17,7 @@
 
 import { bindSvgDrag, handleSvg } from './direct-manip.js';
 import { pal, engravingSvg, engText, engLine, engAsmeDimH } from './engraving-kit.js';
+import { renderTexToHtml, typesetMathInElement } from './math-format.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"]/g, (ch) => (
@@ -29,15 +30,9 @@ function clamp(v, lo, hi) {
 }
 
 function typeset(el) {
-  if (!el || typeof window === 'undefined' || typeof window.renderMathInElement !== 'function') return;
+  if (!el) return;
   try {
-    window.renderMathInElement(el, {
-      delimiters: [
-        { left: '$$', right: '$$', display: true },
-        { left: '\\(', right: '\\)', display: false },
-      ],
-      throwOnError: false,
-    });
+    typesetMathInElement(el);
   } catch (err) {
     console.error({
       code: 'LS_MATH_KATEX_AUTO',
@@ -47,21 +42,9 @@ function typeset(el) {
   }
 }
 
-function setTex(el, tex) {
+function setTex(el, tex, displayMode = false) {
   if (!el) return;
-  if (typeof window !== 'undefined' && window.katex?.renderToString) {
-    try {
-      el.innerHTML = window.katex.renderToString(tex, { displayMode: false, throwOnError: false });
-      return;
-    } catch (err) {
-      console.error({
-        code: 'LS_MATH_KATEX_STRING',
-        component: 'math-kit',
-        detail: err?.message || String(err),
-      });
-    }
-  }
-  el.textContent = tex;
+  el.innerHTML = renderTexToHtml(tex, displayMode);
 }
 
 // ── Pluggable Equation Law Registry (`LS-M3`) ──
@@ -105,8 +88,8 @@ registerEquationLaw('wave-speed', {
     ['\\lambda', 'spatial distance between consecutive wave crests, in meters (m)'],
   ],
   vars: [
-    { key: 'f', label: 'Frequency f', unit: 'Hz', min: 1, max: 20, step: 0.5, initial: 4, badge: '[1]' },
-    { key: 'lambda', label: 'Wavelength \u03BB', unit: 'm', min: 0.5, max: 5.0, step: 0.1, initial: 2.0, badge: '[2]' },
+    { key: 'f', label: 'Frequency f', unit: 'Hz', min: 1, max: 20, step: 0.5, initial: 4, badge: '[1]', fmt: (v) => `${Number(v).toFixed(1)} Hz` },
+    { key: 'lambda', label: 'Wavelength \u03BB', unit: 'm', min: 0.5, max: 5.0, step: 0.1, initial: 2.0, badge: '[2]', fmt: (v) => `${Number(v).toFixed(1)} m` },
   ],
   evaluate({ f, lambda }) {
     const v = f * lambda;
@@ -139,34 +122,84 @@ registerEquationLaw('wave-speed', {
     const H = 320;
     const x0 = 64;
     const x1 = 496;
-    const midY = 152;
-    const amp = 48;
+    const midY = 148;
+    const amp = 44;
     const pxPerMeter = 76;
     const wavePx = lambda * pxPerMeter;
     const crest1X = x0;
     const crest2X = clamp(x0 + wavePx, x0 + 38, x1 - 12);
+    const axisY = midY + amp + 14;
 
     const pts = [];
+    const cyclePts = [];
     for (let i = 0; i <= 180; i++) {
       const x = x0 + (i / 180) * (x1 - x0);
       const phase = ((x - x0) / wavePx) * Math.PI * 2;
       const y = midY - Math.cos(phase) * amp;
       pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      if (x <= crest2X + 0.5) {
+        cyclePts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+    }
+    const cycleFill = cyclePts.length > 1
+      ? `M${crest1X.toFixed(1)},${midY} L${cyclePts.join(' L')} L${crest2X.toFixed(1)},${midY} Z`
+      : '';
+
+    // Spatial graduated scale along axisY (0 m to 5.5 m)
+    const meterTicks = [];
+    for (let dm = 0; dm <= 55; dm += 5) {
+      const m = dm / 10;
+      const tx = x0 + m * pxPerMeter;
+      if (tx > x1 + 1) break;
+      const major = dm % 10 === 0;
+      meterTicks.push(
+        `<line x1="${tx.toFixed(1)}" y1="${axisY}" x2="${tx.toFixed(1)}" y2="${axisY + (major ? 7 : 4)}" stroke="${P.ink}" stroke-width="${major ? 1.05 : 0.7}" opacity="0.72"/>`
+      );
+      if (major) {
+        meterTicks.push(
+          engText(tx, axisY + 18, `${m.toFixed(0)} m`, mode, { c: P.ink2, a: 'middle', size: 11, w: 600, el: ctx.el })
+        );
+      }
     }
 
-    const freqTrackY = 264;
+    // Frequency vernier track ticks (1, 5, 10, 15, 20 Hz)
+    const freqTrackY = 272;
+    const freqTicks = [1, 5, 10, 15, 20].map((hz) => {
+      const fx = x0 + ((hz - 1) / 19) * (x1 - x0);
+      return `
+        <line x1="${fx.toFixed(1)}" y1="${freqTrackY - 4}" x2="${fx.toFixed(1)}" y2="${freqTrackY + 5}" stroke="${P.ink2}" stroke-width="0.9" opacity="0.65"/>
+        ${engText(fx, freqTrackY + 17, hz === 1 || hz === 20 ? `${hz} Hz` : `${hz}`, mode, { c: P.ink2, a: hz === 1 ? 'start' : hz === 20 ? 'end' : 'middle', size: 10.5, w: 600, el: ctx.el })}
+      `;
+    }).join('');
+
     const freqHandleX = x0 + ((f - 1) / 19) * (x1 - x0);
     const v = f * lambda;
+    const periodMs = (1000 / Math.max(0.01, f)).toFixed(0);
+
+    // Velocity vector arrow positioned cleanly in upper-right pocket
+    const arrowLen = clamp(24 + (v / 100) * 44, 24, 68);
+    const arrowRight = x1;
+    const arrowLeft = arrowRight - arrowLen;
+    const arrowY = 82;
 
     const inner = `
+      ${cycleFill ? `<path d="${cycleFill}" fill="${P.secondary}" opacity="0.11"/>` : ''}
       ${engLine(x0, midY, x1, midY, mode, { c: P.ink3, w: 0.85, d: '9 3 1.5 3', el: ctx.el })}
-      <path d="M${pts.join(' L')}" fill="none" stroke="${P.secondary}" stroke-width="2.1"/>
-      <circle cx="${crest1X.toFixed(1)}" cy="${(midY - amp).toFixed(1)}" r="4" fill="${P.accent}"/>
-      <circle cx="${crest2X.toFixed(1)}" cy="${(midY - amp).toFixed(1)}" r="4" fill="${P.accent}"/>
-      ${engAsmeDimH(crest1X, crest2X, 74, midY - amp, midY - amp, `\u03BB = ${lambda.toFixed(1)} m`, mode, { c: P.secondary, el: ctx.el })}
-      ${engText(x1, 74, `v = ${v.toFixed(1)} m/s`, mode, { c: P.alert, a: 'end', size: 13.5, w: 700, el: ctx.el })}
-      ${engLine(x0, freqTrackY, x1, freqTrackY, mode, { c: P.ink2, w: 1.4, el: ctx.el })}
-      ${engText(x0, freqTrackY - 14, `Oscillation rate f = ${f.toFixed(1)} Hz`, mode, { c: P.accentText, a: 'start', size: 11.5, w: 600, el: ctx.el })}
+      ${engLine(crest1X, midY - amp, crest1X, axisY, mode, { c: P.secondary, w: 0.8, d: '3 3', el: ctx.el })}
+      ${engLine(crest2X, midY - amp, crest2X, axisY, mode, { c: P.secondary, w: 0.8, d: '3 3', el: ctx.el })}
+      ${engLine(x0, axisY, x1, axisY, mode, { c: P.ink, w: 1.1, el: ctx.el })}
+      ${meterTicks.join('')}
+      <path d="M${pts.join(' L')}" fill="none" stroke="${P.secondary}" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="${crest1X.toFixed(1)}" cy="${(midY - amp).toFixed(1)}" r="4" fill="${P.accent}" stroke="${P.ink}" stroke-width="1"/>
+      <circle cx="${crest2X.toFixed(1)}" cy="${(midY - amp).toFixed(1)}" r="4" fill="${P.accent}" stroke="${P.ink}" stroke-width="1"/>
+      ${engAsmeDimH(crest1X, crest2X, 72, midY - amp, midY - amp, `\u03BB = ${lambda.toFixed(1)} m`, mode, { c: P.secondary, el: ctx.el })}
+      ${engText(arrowRight, 69, `v = ${v.toFixed(1)} m/s`, mode, { c: P.alert, a: 'end', size: 13.5, w: 700, el: ctx.el })}
+      <line x1="${arrowLeft.toFixed(1)}" y1="${arrowY}" x2="${(arrowRight - 7).toFixed(1)}" y2="${arrowY}" stroke="${P.alert}" stroke-width="1.8" stroke-linecap="round"/>
+      <polygon points="${arrowRight.toFixed(1)},${arrowY} ${(arrowRight - 9).toFixed(1)},${arrowY - 4} ${(arrowRight - 9).toFixed(1)},${arrowY + 4}" fill="${P.alert}"/>
+      ${engLine(x0, freqTrackY, x1, freqTrackY, mode, { c: P.ink2, w: 1.5, el: ctx.el })}
+      ${freqTicks}
+      ${engText(x0, freqTrackY - 14, `Oscillation rate f = ${f.toFixed(1)} Hz`, mode, { c: P.accentText, a: 'start', size: 11.5, w: 700, el: ctx.el })}
+      ${engText(x1, freqTrackY - 14, `Period T = ${periodMs} ms`, mode, { c: P.ink2, a: 'end', size: 11.5, w: 600, el: ctx.el })}
       <rect x="${x0}" y="${midY - amp - 24}" width="${x1 - x0}" height="48" fill="transparent" data-dm-track="lambda"/>
       <rect x="${x0}" y="${freqTrackY - 18}" width="${x1 - x0}" height="36" fill="transparent" data-dm-track="f"/>
       ${handleSvg({
@@ -654,6 +687,12 @@ export function mountEquationMachine(host, spec = {}, ctx = {}) {
   });
 
   renderLaw(active);
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('ls:theme-change', () => {
+      evaluateAndDraw();
+    }, { signal: ac.signal });
+  }
 
   function setLaw(id) {
     const found = lawList.find((x) => x.id === id) || getEquationLaw(id);

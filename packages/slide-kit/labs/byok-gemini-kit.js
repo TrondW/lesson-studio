@@ -670,6 +670,12 @@ function ensureByokStyles() {
   style.textContent = `
 @layer ls.kit {
   .ls-ix-ai-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
     border: 1px solid var(--ls-ink-rule, #D2D2CC);
     border-radius: var(--ls-radius-sharp, 2px);
     background: var(--ls-surface-paper, #F6F6F3);
@@ -678,12 +684,13 @@ function ensureByokStyles() {
     overflow: hidden;
   }
   .ls-ix-ai-head {
+    flex: 0 0 auto;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px 16px;
-    padding: 12px 18px;
+    gap: 6px 14px;
+    padding: 8px 16px;
     border-bottom: 1px solid var(--ls-ink-rule, #D2D2CC);
     background: var(--ls-surface-paper-2, #EAEAE5);
   }
@@ -696,11 +703,11 @@ function ensureByokStyles() {
     color: var(--ls-diagram-vellum-accent, #8C4A06);
   }
   .ls-ix-ai-title {
-    margin: 2px 0 0;
+    margin: 1px 0 0;
     font-family: var(--ls-font-display, "Archivo", system-ui, sans-serif);
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 720;
-    line-height: 1.25;
+    line-height: 1.22;
   }
   .ls-ix-ai-status {
     display: flex;
@@ -713,44 +720,61 @@ function ensureByokStyles() {
     color: var(--ls-ink-paper-2, #524E46);
   }
   .ls-ix-ai-prompt {
-    padding: 11px 18px;
+    flex: 0 0 auto;
+    padding: 8px 16px;
     border-bottom: 1px solid var(--ls-ink-rule, #D2D2CC);
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: 13.5px;
+    line-height: 1.42;
     color: var(--ls-ink-paper-2, #524E46);
   }
   .ls-ix-ai-banner {
+    flex: 0 0 auto;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px 14px;
-    padding: 9px 18px;
+    gap: 6px 12px;
+    padding: 7px 16px;
     border-bottom: 1px solid var(--ls-ink-rule, #D2D2CC);
     background: var(--ls-surface-plate, #F4EFE4);
-    font-size: 13px;
+    font-size: 12.5px;
   }
   .ls-ix-ai-grid {
+    flex: 1 1 0;
+    min-height: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.2fr);
+    grid-template-rows: minmax(0, 1fr);
     align-items: stretch;
+    overflow: hidden;
   }
   @media (max-width: 860px) {
-    .ls-ix-ai-grid { grid-template-columns: 1fr; }
+    .ls-ix-ai-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto minmax(0, 1fr);
+    }
   }
   .ls-ix-ai-plate {
+    min-height: 0;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
-    padding: 16px;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 14px;
     background: var(--ls-surface-stage, #111110);
     color: var(--ls-ink-stage, #ECE6DA);
   }
   .ls-ix-ai-print-wrap {
     position: relative;
-    display: inline-block;
+    flex: 0 1 auto;
+    min-height: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     max-width: 100%;
+    max-height: 100%;
     line-height: 0;
     border: 1px solid rgba(236, 230, 218, 0.24);
     background: var(--ls-surface-stage, #111110);
@@ -758,7 +782,7 @@ function ensureByokStyles() {
   .ls-ix-ai-print-img {
     display: block;
     max-width: 100%;
-    max-height: 420px;
+    max-height: min(360px, 46vh);
     width: auto;
     height: auto;
     object-fit: contain;
@@ -856,10 +880,12 @@ function ensureByokStyles() {
   }
   .ls-ix-ai-plate-btn:hover { border-color: var(--ls-accent-highlight, #E4A545); }
   .ls-ix-ai-columns {
+    min-height: 0;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 16px;
+    gap: 8px;
+    padding: 10px 14px;
     background: var(--ls-surface-paper, #F6F6F3);
   }
   .ls-ix-ai-mode-row {
@@ -899,22 +925,22 @@ function ensureByokStyles() {
     color: var(--ls-ink-paper-3, #645E55);
   }
   .ls-ix-ai-overall {
-    padding: 8px 0 10px;
+    padding: 6px 0 8px;
     border-top: 2px solid var(--ls-ink-paper, #191816);
     border-bottom: 1px solid var(--ls-ink-rule, #D2D2CC);
   }
   .ls-ix-ai-overall-label {
-    display: block;
-    margin-bottom: 4px;
-    font-family: var(--ls-font-mono, ui-monospace, "SF Mono", Menlo, monospace);
-    font-size: 12px;
-    font-weight: 700;
+    display: inline;
+    margin-right: 6px;
+    font-family: var(--ls-font-display, "Archivo", system-ui, sans-serif);
+    font-size: 13px;
+    font-weight: 740;
     color: var(--ls-diagram-vellum-accent, #8C4A06);
   }
-  .ls-ix-ai-overall p { margin: 0; font-size: 14px; line-height: 1.5; }
-  .ls-ix-ai-feed { display: flex; flex-direction: column; gap: 10px; }
+  .ls-ix-ai-overall p { margin: 0; font-size: 13px; line-height: 1.42; }
+  .ls-ix-ai-feed { display: flex; flex-direction: column; gap: 6px; }
   .ls-ix-ai-card {
-    padding: 10px 12px;
+    padding: 7px 10px;
     border: 1px solid var(--ls-ink-rule, #D2D2CC);
     border-radius: var(--ls-radius-sharp, 2px);
     background: var(--ls-surface-paper, #F6F6F3);
@@ -924,7 +950,7 @@ function ensureByokStyles() {
     border-color: var(--ls-ink-paper, #191816);
     background: var(--ls-surface-plate, #F4EFE4);
   }
-  .ls-ix-ai-card p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.48; }
+  .ls-ix-ai-card p { margin: 4px 0 0; font-size: 12.5px; line-height: 1.4; }
   .ls-ix-ai-card-head {
     display: flex;
     align-items: center;
@@ -964,6 +990,8 @@ function ensureByokStyles() {
   }
   .ls-ix-ai-pin-jump {
     appearance: none;
+    flex: none;
+    white-space: nowrap;
     min-height: 32px;
     padding: 4px 10px;
     border: 1px solid var(--ls-ink-rule, #D2D2CC);
@@ -987,26 +1015,26 @@ function ensureByokStyles() {
     margin-right: 4px;
   }
   .ls-ix-ai-audit {
-    padding-top: 10px;
+    padding: 8px 0 6px;
     border-top: 1px solid var(--ls-ink-rule, #D2D2CC);
     display: flex;
     flex-direction: column;
   }
   .ls-ix-ai-audit-title {
-    margin: 0 0 6px;
+    margin: 0 0 4px;
     font-family: var(--ls-font-display, "Archivo", system-ui, sans-serif);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 760;
   }
   .ls-ix-ai-audit-item {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    padding: 8px 4px;
+    gap: 8px;
+    padding: 5px 4px;
     border-top: 1px solid var(--ls-ink-rule, #D2D2CC);
     cursor: pointer;
-    font-size: 13.5px;
-    line-height: 1.44;
+    font-size: 12.5px;
+    line-height: 1.38;
   }
   .ls-ix-ai-audit-item:has(input:checked) {
     background: rgba(31, 94, 50, 0.08);
@@ -1096,22 +1124,24 @@ function ensureByokStyles() {
     font-size: 14px;
   }
   .ls-ix-ai-feedback {
-    padding: 10px 18px;
+    flex: 0 0 auto;
+    padding: 8px 16px;
     border-top: 1px solid var(--ls-ink-rule, #D2D2CC);
     background: var(--ls-surface-paper-2, #EAEAE5);
-    font-size: 13.5px;
-    line-height: 1.48;
+    font-size: 13px;
+    line-height: 1.42;
   }
   .ls-ix-ai-feedback.is-warn {
     border-top-color: var(--ls-semantic-no-paper, #A12328);
   }
   .ls-ix-ai-rack {
+    flex: 0 0 auto;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px 14px;
-    padding: 10px 18px;
+    gap: 8px 12px;
+    padding: 8px 16px;
     border-top: 1px solid var(--ls-ink-rule, #D2D2CC);
     background: var(--ls-surface-paper-2, #EAEAE5);
   }
@@ -1272,7 +1302,6 @@ export function openAiPassModal(options = {}) {
     <div class="ls-ix-ai-modal" role="dialog" aria-modal="true" aria-labelledby="${titleId}">
       <div class="ls-ix-ai-modal-head">
         <div>
-          <span class="ls-ix-ai-plate-no">BYOK VAULT · AI PASS</span>
           <h2 class="ls-ix-ai-title" id="${titleId}">BYOK AI Pass</h2>
         </div>
         <button type="button" class="ls-ix-ai-btn" data-pass-close aria-label="Close AI Pass">&times;</button>
@@ -1746,16 +1775,13 @@ export function mountVirtualCrit(container, cfg = {}, ctx = {}) {
       <section class="ls-ix-ai-shell" data-ls-ix="virtual-crit">
         <header class="ls-ix-ai-head">
           <div>
-            <span class="ls-ix-ai-plate-no">${esc(plateNo)}</span>
-            <h3 class="ls-ix-ai-title">${esc(title)}</h3>
+            <h3 class="ls-ix-ai-title">${esc(title || plateNo)}</h3>
           </div>
           <div class="ls-ix-ai-status">
             <span>${keyReady && state.viewMode === 'live' ? 'Live Gemini Panel' : 'Reference Critique'}</span>
             <span>&middot;</span>
             <span>Rounds ${state.roundsUsed}/${maxCritRounds}</span>
-            <button type="button" class="ls-ix-ai-btn" data-open-pass>
-              ${keyReady ? 'AI Pass (Connected)' : 'AI Pass'}
-            </button>
+            ${keyReady ? `<button type="button" class="ls-ix-ai-btn" data-open-pass>AI Pass (Connected)</button>` : ''}
           </div>
         </header>
 
@@ -1764,7 +1790,6 @@ export function mountVirtualCrit(container, cfg = {}, ctx = {}) {
         ${!keyReady ? `
           <div class="ls-ix-ai-banner">
             <span><strong>Deterministic Reference Critique</strong> active &mdash; 100% full credit without an API key.</span>
-            <button type="button" class="ls-ix-ai-btn" data-open-pass>Connect Gemini Key for Live AI Panel &#8594;</button>
           </div>
         ` : ''}
 
@@ -1813,7 +1838,7 @@ export function mountVirtualCrit(container, cfg = {}, ctx = {}) {
             ` : ''}
           </div>
 
-          <div class="ls-ix-ai-columns">
+          <div class="ls-ix-ai-columns" data-ls-scroll-pane="1">
             ${keyReady ? `
               <div class="ls-ix-ai-mode-row">
                 <div class="ls-ix-ai-chips" role="group" aria-label="Critique mode">
@@ -1826,8 +1851,7 @@ export function mountVirtualCrit(container, cfg = {}, ctx = {}) {
 
             ${state.viewMode === 'live' && !state.liveCritique ? `
               <div class="ls-ix-ai-overall">
-                <span class="ls-ix-ai-overall-label">LIVE CRITIQUE PANEL READY</span>
-                <p>${state.loading
+                <p><span class="ls-ix-ai-overall-label">Live Critique Panel Ready:</span>${state.loading
                   ? 'Reviewers are analyzing structure, execution, and clarity on your compressed plate…'
                   : `Your Gemini key is connected. Convene the panel below (up to ${maxCritRounds} rounds), or switch to the Reference Critique anytime.`}</p>
               </div>
@@ -1835,15 +1859,14 @@ export function mountVirtualCrit(container, cfg = {}, ctx = {}) {
 
             ${activeCrit ? `
               <div class="ls-ix-ai-overall">
-                <span class="ls-ix-ai-overall-label">${state.viewMode === 'live' ? 'LIVE PANEL SYNTHESIS' : 'REFERENCE CRITIQUE'}</span>
-                <p>${esc(activeCrit.overallRead)}</p>
+                <p><span class="ls-ix-ai-overall-label">${state.viewMode === 'live' ? 'Live Panel Synthesis:' : 'Reference Critique:'}</span>${esc(activeCrit.overallRead)}</p>
               </div>
               <div class="ls-ix-ai-feed">
                 ${activeCrit.critics.map((c, idx) => {
                   const spec = criticSpecs[idx] || resolveCriticSpec(c.id, idx);
                   const isSel = idx === safePinIdx;
                   return `
-                    <article class="ls-ix-ai-card${isSel ? ' is-selected' : ''}" data-critic-id="${esc(spec.id)}" data-critic-tone="${esc(spec.tone)}" data-card-idx="${idx}">
+                    <article class="ls-ix-ai-card${isSel ? ' is-selected' : ''}" data-critic-id="${esc(spec.id)}" data-critic-tone="${esc(spec.tone)}" data-card-idx="${idx}" aria-expanded="${String(isSel)}">
                       <div class="ls-ix-ai-card-head">
                         <span class="ls-ix-ai-badge">
                           <span class="ls-ix-ai-monogram">${esc(spec.monogram)}</span>
@@ -1851,9 +1874,11 @@ export function mountVirtualCrit(container, cfg = {}, ctx = {}) {
                         </span>
                         <button type="button" class="ls-ix-ai-pin-jump" data-pin-idx="${idx}" aria-pressed="${String(isSel)}">Pin ${idx + 1}</button>
                       </div>
-                      <p><span class="ls-ix-ai-field-key">Observation:</span>${esc(c.observation)}</p>
-                      <p><span class="ls-ix-ai-field-key">Tension:</span>${esc(c.tension)}</p>
-                      <p><span class="ls-ix-ai-field-key">Next Move:</span>${esc(c.nextMove)}</p>
+                      ${isSel ? `
+                        <p><span class="ls-ix-ai-field-key">Observation:</span>${esc(c.observation)}</p>
+                        <p><span class="ls-ix-ai-field-key">Tension:</span>${esc(c.tension)}</p>
+                        <p><span class="ls-ix-ai-field-key">Next Move:</span>${esc(c.nextMove)}</p>
+                      ` : ''}
                     </article>
                   `;
                 }).join('')}
@@ -2501,16 +2526,13 @@ export function mountSocraticMentor(container, cfg = {}, ctx = {}) {
       <section class="ls-ix-ai-shell" data-ls-ix="socratic-mentor">
         <header class="ls-ix-ai-head">
           <div>
-            <span class="ls-ix-ai-plate-no">${esc(plateNo)}</span>
-            <h3 class="ls-ix-ai-title">${esc(title)}</h3>
+            <h3 class="ls-ix-ai-title">${esc(title || plateNo)}</h3>
           </div>
           <div class="ls-ix-ai-status">
             <span>${isLive ? 'Live Socratic Mentor' : 'Guided Practice'}</span>
             <span>&middot;</span>
             <span>Turn ${state.turnsUsed}/${maxTurns}</span>
-            <button type="button" class="ls-ix-ai-btn" data-open-pass>
-              ${keyReady ? 'AI Pass (Connected)' : 'AI Pass'}
-            </button>
+            ${keyReady ? `<button type="button" class="ls-ix-ai-btn" data-open-pass>AI Pass (Connected)</button>` : ''}
           </div>
         </header>
 

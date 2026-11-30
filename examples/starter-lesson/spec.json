@@ -1,0 +1,1078 @@
+{
+  "$schema": "../../docs/spec.schema.json",
+  "schemaVersion": 4,
+  "id": "ACOU-101",
+  "code": "ACOU 101",
+  "format": "studio",
+  "title": "Standing Waves & String Harmonics",
+  "subtitle": "How fixed boundaries, string tension, and soundboard coupling turn vibration into musical pitch",
+  "summary": "Measure how string length, tension force, and linear mass density govern wave speed and discrete harmonic frequencies on plucked and bowed instruments.",
+  "duration": "35–45 min",
+  "durationMin": 40,
+  "beforeYouStart": "Comfortable calculating simple ratios, square roots, and reading standard SI units (m, s, N, Hz); no prior music theory or calculus is required.",
+  "theme": "design-md",
+  "stockCode": "ACOU 101 · ACOUSTIC CONSERVATORY",
+  "cover": {
+    "src": "./assets/plate-cover-conservatory.jpg",
+    "alt": "Close-up studio plate of a carved maple cello bridge, spruce soundboard grain, and taut wound strings with a warm standing-wave vibration envelope",
+    "caption": "Concert cello bridge coupling string vibration into a carved spruce soundboard.",
+    "credit": "Acoustic Conservatory Visual Studio (Generated Reference Plate, CC0)"
+  },
+  "outcomes": [
+    "Calculate transverse wave speed and harmonic frequencies from string length, tension force in newtons, and linear mass density.",
+    "Predict stationary node and antinode coordinates for any integer standing-wave harmonic on a fixed-end string.",
+    "Distinguish how pluck position and finger damping selectively suppress specific overtones while leaving others intact.",
+    "Sequence the four physical energy-transfer stages from initial string displacement through bridge coupling to airborne sound radiation."
+  ],
+  "deck": {
+    "title": "Standing Waves & String Harmonics",
+    "durationMin": 30,
+    "slides": [
+      {
+        "id": "acou101-s01",
+        "type": "cover",
+        "layout": "full-bleed",
+        "title": "Standing Waves & String Harmonics",
+        "heading": "Standing Waves & String Harmonics",
+        "body": [
+          "Every pitched string note begins as a traveling mechanical pulse trapped between two rigid supports.",
+          "In this module you will measure how boundary conditions, axial tension, and bridge coupling sculpt raw string motion into clear harmonic tone."
+        ],
+        "narration": "Welcome to Acoustic Conservatory module one hundred one: Standing Waves and String Harmonics. Over the next ten interactive plates, you will measure how fixed endpoints, tension in newtons, and bridge coupling transform a vibrating wire into sustained musical pitch."
+      },
+      {
+        "id": "acou101-s02",
+        "type": "opening",
+        "layout": "plate-focus",
+        "title": "Why Sand Freezes Into Nodal Lines",
+        "heading": "Why does a bowed brass plate freeze quartz sand into sharp geometric lines?",
+        "body": [
+          "When a violin bow excites the rim of a clamped brass plate, most of the metal surface oscillates rapidly up and down, tossing loose quartz grains into the air.",
+          "Sand can come to rest only along quiet boundary curves where opposing reflected waves cancel to zero vertical motion — lines called nodes. Click the two markers on the plate to inspect the stillness and motion zones."
+        ],
+        "plate": {
+          "src": "./assets/plate-opening-chladni.jpg",
+          "alt": "Overhead view of a brushed dark brass Chladni plate where white quartz sand forms symmetrical curved nodal lines on a charcoal slate bench",
+          "caption": "Chladni resonance pattern formed by loose quartz sand migrating off vibrating antinodes onto stationary nodal curves.",
+          "credit": "Acoustic Conservatory Visual Studio (Generated Reference Plate, CC0)",
+          "sparkles": [
+            {
+              "id": "sp-node",
+              "x": 50,
+              "y": 31,
+              "title": "Stationary Nodal Ridge",
+              "detail": "Opposing flexural waves arrive out of phase along this ridge, holding vertical displacement at zero so sand grains settle in a crisp ivory trace."
+            },
+            {
+              "id": "sp-antinode",
+              "x": 50,
+              "y": 50,
+              "title": "Bare Vibrating Antinode",
+              "detail": "Near the center antinode, rapid vertical acceleration exceeds gravity and bounces every quartz grain outward until it reaches a quiet nodal boundary."
+            }
+          ],
+          "back": {
+            "title": "Bowed Brass Chladni Nodal Resonance Plate",
+            "maker": "Acoustic Conservatory Visual Studio",
+            "date": "2026",
+            "medium": "Overhead studio laboratory plate (3:2 JPEG)",
+            "archive": "Lesson Studio Starter Example (ACOU-101)",
+            "license": "CC0-1.0",
+            "synthetic": true,
+            "description": "Demonstrates Ernst Chladni's 1787 visualization method: resonant standing-wave modes divide an elastic body into alternating zones of maximum excursion (antinodes) and complete stillness (nodes)."
+          }
+        },
+        "narration": "Look closely at this bowed brass Chladni plate. Where the metal bends up and down violently, quartz sand bounces away leaving dark bare brass. Grains settle only along thin ivory tracks where reflected waves cancel completely. Those stationary lines are nodes, and the same boundary physics governs every musical string."
+      },
+      {
+        "id": "acou101-s03",
+        "type": "concept",
+        "layout": "split",
+        "title": "Fixed Endpoints Quantize Wavelengths",
+        "heading": "Fixed endpoints allow only integer half-wavelengths along a taut string",
+        "body": [
+          "Because the nut at x = 0 and the bridge at x = L hold the string immobile, every sustained vibration must place a node at both ends. That boundary constraint forces the wavelength of mode n to equal 2L / n.",
+          "Shorter active speaking lengths raise frequency inversely, while increasing axial tension T raises wave speed v = √(T / μ) and lifts the entire harmonic series together."
+        ],
+        "formula": {
+          "tex": "f_n = \\frac{n}{2L}\\sqrt{\\frac{T}{\\mu}}",
+          "where": [
+            ["f_n", "resonant frequency of harmonic mode n, measured in hertz (Hz)"],
+            ["L", "active speaking string length between nut and bridge, in meters (m)"],
+            ["T", "axial string tension force pulling the wire taut, in newtons (N)"],
+            ["\\mu", "linear mass density of the string, in kilograms per meter (kg/m)"]
+          ]
+        },
+        "folioDiagram": {
+          "spec": "harmonic-node",
+          "theme": "rag",
+          "showRebate": false,
+          "showControls": true,
+          "dedupeControls": true,
+          "showFormula": false
+        },
+        "cues": [
+          {
+            "at": 4,
+            "label": "Switch to third harmonic (n = 3)",
+            "diagramState": {
+              "harmonic": 3,
+              "lengthM": 0.65,
+              "tensionN": 64
+            }
+          },
+          {
+            "at": 11,
+            "label": "Shorten bridge to 0.50 m",
+            "diagramState": {
+              "harmonic": 3,
+              "lengthM": 0.50,
+              "tensionN": 64
+            },
+            "pauseForExperiment": "Drag the brass bridge left and right to test how halving active length L doubles every harmonic frequency."
+          }
+        ],
+        "narration": "A stretched string pinned at the nut and the bridge can sustain only standing waves with zero displacement at both endpoints. That means an exact integer number of half-wavelength loops must fit across length L. Watch the monochord jump to mode three, then shorten the bridge to half a meter and drag the handle yourself to compare how length and tension shift pitch in hertz."
+      },
+      {
+        "id": "acou101-s04",
+        "type": "equation-machine",
+        "layout": "wide-plate",
+        "title": "Wave Speed Machine (v = f λ)",
+        "heading": "Wave speed links oscillation frequency directly to spatial wavelength",
+        "body": [
+          "On a uniform string under steady tension, transverse wave speed v stays fixed in m/s regardless of which harmonic is ringing. Drag the wavelength crest and frequency track below to see how f and λ trade off when speed holds constant."
+        ],
+        "equationMachine": {
+          "law": "wave-speed",
+          "initial": {
+            "f": 8,
+            "lambda": 2.5
+          },
+          "mode": "vellum"
+        },
+        "narration": "Every traveling wave obeys the compact relation v equals f times lambda. Here wave speed in meters per second is the product of oscillation frequency in hertz and spatial wavelength in meters. Drag the crest handle and frequency handle in the equation machine to watch the symbolic formula substitute and evaluate live."
+      },
+      {
+        "id": "acou101-s05",
+        "type": "tactile-reveal",
+        "layout": "bleed-diagram",
+        "title": "Predict Fourth-Harmonic Nodes",
+        "heading": "Predict where a fourth-harmonic string stands still",
+        "reveal": {
+          "skin": "mask-wipe",
+          "plateNo": "LS-I1 · NODAL ENERGY MAP",
+          "title": "Fourth-Harmonic Standing-Wave Bench Plate",
+          "prompt": "A 0.80 m string vibrates purely in its fourth harmonic (n = 4). Before brushing away the cover sheet, predict how many stationary nodes exist along the full span including both endpoints.",
+          "baseImage": "./assets/plate-nodal-energy.png",
+          "preAlt": "Concealed acoustic bench plate beneath textured cotton-rag cover sheet",
+          "postAlt": "Measured dark-stage acoustic bench plate showing fourth-harmonic standing wave with five stationary nodes at 0, L/4, L/2, 3L/4, and L and four antinodal loops",
+          "surface": "stage",
+          "brushRadius": 44,
+          "revealThresholdPct": 50,
+          "predictOptions": [
+            {
+              "label": "3 nodes total (two ends plus the midpoint)",
+              "correct": false,
+              "feedback": "Three total nodes define the second harmonic (n = 2). Mode n = 4 divides the string into four half-wavelength loops, requiring five nodal points."
+            },
+            {
+              "label": "4 nodes total (one node per harmonic number)",
+              "correct": false,
+              "feedback": "Counting one node per loop forgets the second fixed endpoint. A string with n vibrating loops has n + 1 stationary nodes including nut and bridge."
+            },
+            {
+              "label": "5 nodes total (two ends plus three interior nodes)",
+              "correct": true,
+              "feedback": "Correct. Mode n = 4 places stationary nodes at x = 0, L/4, L/2, 3L/4, and L — five zero-motion points separating four antinodal energy loops."
+            }
+          ],
+          "targets": [
+            {
+              "id": "t-n2",
+              "x": 50,
+              "y": 50,
+              "r": 9,
+              "label": "Central Node N2 (x = L/2)",
+              "why": "Even harmonics share a zero-displacement node at the exact midpoint, where transverse vibration energy drops to zero."
+            },
+            {
+              "id": "t-a1",
+              "x": 21.5,
+              "y": 34,
+              "r": 9,
+              "label": "First Antinode A1 (x = L/8)",
+              "why": "Peak transverse excursion occurs midway between N0 and N1, matching the first peak in the energy density bars below."
+            },
+            {
+              "id": "t-n3",
+              "x": 69,
+              "y": 50,
+              "r": 9,
+              "label": "Three-Quarter Node N3 (x = 3L/4)",
+              "why": "Lightly touching the string at 3L/4 leaves n = 4 ringing freely because the string is already motionless at that coordinate."
+            }
+          ],
+          "revealNote": "Every nth harmonic on a fixed-end string divides length L into n antinodal loops bounded by n + 1 stationary nodes.",
+          "credit": "Acoustic Conservatory Visual Lab (CC0)"
+        },
+        "narration": "Before revealing the bench plate, commit to a prediction on the right. A zero point eight zero meter string vibrates in its fourth harmonic. Count how many stationary zero-displacement nodes appear from nut to bridge, then brush across the cover sheet to inspect the nodal energy map and verification pins."
+      },
+      {
+        "id": "acou101-s06",
+        "type": "draw-predict",
+        "layout": "bleed-diagram",
+        "title": "Draw the Third Harmonic",
+        "heading": "Sketch the third-harmonic standing-wave displacement profile",
+        "drawPredict": {
+          "mode": "curve",
+          "plateNo": "LS-I2 · STANDING-WAVE PREDICTION",
+          "title": "Third-Harmonic Displacement Profile y(x) for n = 3",
+          "prompt": "Starting at zero displacement at the nut (x = 0) with a positive first lobe, sketch the instantaneous shape of the n = 3 standing wave across the full string to the bridge (x = L), then compare to the exact sine curve.",
+          "xLabel": "String position (x / L)",
+          "yLabel": "Transverse displacement y (mm)",
+          "xTicks": ["0", "L/4", "L/2", "3L/4", "L"],
+          "yRange": [-12, 12],
+          "yUnit": "mm",
+          "anchorStart": [0, 0],
+          "truthLabel": "Exact 10·sin(3πx/L)",
+          "tolerance": 3.2,
+          "peakNote": "Mode n = 3 completes 1.5 wavelengths across L: interior nodes sit at x = L/3 and 2L/3, with alternating peaks of +10 mm, −10 mm, and +10 mm.",
+          "truthPoints": [
+            [0.0, 0.0],
+            [0.0556, 5.0],
+            [0.1111, 8.66],
+            [0.1667, 10.0],
+            [0.2222, 8.66],
+            [0.2778, 5.0],
+            [0.3333, 0.0],
+            [0.3889, -5.0],
+            [0.4444, -8.66],
+            [0.5, -10.0],
+            [0.5556, -8.66],
+            [0.6111, -5.0],
+            [0.6667, 0.0],
+            [0.7222, 5.0],
+            [0.7778, 8.66],
+            [0.8333, 10.0],
+            [0.8889, 8.66],
+            [0.9444, 5.0],
+            [1.0, 0.0]
+          ]
+        },
+        "narration": "Now test your spatial intuition directly on the grid. Sketch the instantaneous displacement curve of the third harmonic from zero at the nut to zero at the bridge, making the first lobe rise upward. Watch carefully where the two interior nodes cross zero before clicking Compare to Reference."
+      },
+      {
+        "id": "acou101-s07",
+        "type": "discovery-sandbox",
+        "layout": "bleed-diagram",
+        "title": "Open Discovery String Bench",
+        "heading": "Test tension, length, and finger-node damping on a live string",
+        "sandbox": {
+          "preset": "standing-wave-string",
+          "plateNo": "LS-I3 · MONOCHORD DISCOVERY SANDBOX",
+          "title": "Vibrating String Standing-Wave Sandbox",
+          "initialState": {
+            "lengthM": 0.65,
+            "tensionN": 64,
+            "harmonic": 2,
+            "obstacleEnabled": false
+          },
+          "showRuler": false,
+          "showProbe": false
+        },
+        "narration": "Explore the open monochord bench to verify three acoustic relationships directly. Drag the bridge to tune speaking length, slide the tension weight in newtons to change wave speed, attach the pocket ruler or displacement probe, and enable the finger damper to contrast how lightly touching an exact node preserves a harmonic whereas plucking at a node suppresses every mode that stands still at that coordinate."
+      },
+      {
+        "id": "acou101-s08",
+        "type": "curation-wall",
+        "layout": "bleed-diagram",
+        "title": "Sequence the Acoustic Signal Chain",
+        "heading": "Arrange the four causal stages from plucked string to airborne sound",
+        "curation": {
+          "plateNo": "LS-I4 · ACOUSTIC SIGNAL CHAIN",
+          "title": "From String Pluck to Concert-Hall Wavefront",
+          "prompt": "Select and order the 4 causal stages that turn a mechanical pluck into an audible note. Leave out any redundant exhibit or out-of-scope acoustic plate, then evaluate your rail.",
+          "slotCount": 4,
+          "showStatement": true,
+          "statementPrompt": "Acoustic Causal Rationale (optional · 1 sentence)",
+          "statementPlaceholder": "Explain in one sentence why a bare string requires bridge and soundboard coupling to radiate loudly…",
+          "referenceOrder": [
+            "ex-pluck",
+            "ex-standing",
+            "ex-bridge",
+            "ex-radiation"
+          ],
+          "referenceRationale": "A note begins with asymmetric triangular pluck displacement (AC-01), settles into fixed-end standing-wave modes (AC-02), drives cyclic bridge torque into the spruce top plate (AC-03), and radiates longitudinal pressure waves through air at 343 m/s (AC-04).",
+          "rubricNotes": {
+            "ex-pluck": "Establishes the t = 0 ms elastic potential energy kink whose sharp corner supplies upper partials.",
+            "ex-standing": "Fixed nut and bridge reflections cancel non-integer wavelengths and lock in harmonic frequencies.",
+            "ex-bridge": "Matches high-impedance string tension oscillations to the flexible wooden top plate.",
+            "ex-radiation": "Resolves the chain as flexing spruce area launches audible pressure waves across the hall."
+          },
+          "items": [
+            {
+              "id": "ex-pluck",
+              "code": "AC-01",
+              "title": "Triangular Pluck Excitation",
+              "role": "opener",
+              "weight": "light",
+              "openerWeight": 1,
+              "closerWeight": 0.2,
+              "src": "./assets/plate-curation-01-pluck.png",
+              "alt": "Spruce folio diagram of a string pulled into a sharp triangular displacement at one-fifth length before plectrum release",
+              "note": "Initial t = 0 ms elastic displacement profile before release.",
+              "credit": "Conservatory String Mechanics Atlas (CC0)"
+            },
+            {
+              "id": "ex-standing",
+              "code": "AC-02",
+              "title": "Fixed-End Standing-Wave Modes",
+              "role": "body",
+              "weight": "dark",
+              "duplicateGroup": "standing-modes",
+              "src": "./assets/plate-curation-02-standing.png",
+              "alt": "Dark-stage diagram showing harmonics n = 1, 2, and 3 locked between fixed nut and bridge supports",
+              "note": "Integer half-wavelength boundary modes n = 1, 2, and 3.",
+              "credit": "Conservatory Wave Physics Plate Series (CC0)"
+            },
+            {
+              "id": "ex-bridge",
+              "code": "AC-03",
+              "title": "Bridge Impedance Coupling",
+              "role": "pivot",
+              "weight": "mid",
+              "src": "./assets/plate-curation-03-bridge.png",
+              "alt": "Blueprint cross-section of a vibrating string driving cyclic downward force through a maple bridge into a spruce top plate",
+              "note": "Mechanical link between narrow string and broad spruce plate.",
+              "credit": "Lutherie Structural Drafting Folio (CC0)"
+            },
+            {
+              "id": "ex-radiation",
+              "code": "AC-04",
+              "title": "Soundboard Air Radiation",
+              "role": "closer",
+              "weight": "dark",
+              "openerWeight": 0.2,
+              "closerWeight": 1,
+              "src": "./assets/plate-curation-04-radiation.png",
+              "alt": "Dark-stage acoustic field diagram of concentric air-pressure waves expanding from a flexed soundboard toward a listener",
+              "note": "Longitudinal air-pressure wavefronts expanding at c = 343 m/s.",
+              "credit": "Concert Acoustics Field Plates (CC0)"
+            },
+            {
+              "id": "ex-standing-dup",
+              "code": "AC-05",
+              "title": "Harmonic Envelope Close-Up (n = 2 & 3)",
+              "role": "duplicate",
+              "duplicateOf": "ex-standing",
+              "weight": "dark",
+              "duplicateGroup": "standing-modes",
+              "src": "./assets/plate-curation-05-dup.png",
+              "alt": "Dark-stage close-up displacement envelope study showing second and third fixed-end standing-wave modes between rigid supports",
+              "note": "Close-up envelope plot of n = 2 and n = 3 fixed-end modes.",
+              "credit": "Acoustic Conservatory Monograph Studio (CC0)"
+            },
+            {
+              "id": "ex-hvac-dud",
+              "code": "AC-06",
+              "title": "Hall Reverberation Decay (RT60)",
+              "role": "off-theme",
+              "isDud": true,
+              "weight": "light",
+              "dudReason": "Post-source auditorium reverberation decay (RT60) measures room wall absorption rather than the instrument's string-to-air radiation chain.",
+              "src": "./assets/plate-curation-06-dud.png",
+              "alt": "Spruce vellum architectural acoustics chart showing Sabine sound-pressure decay from 0 dB to minus 60 dB over 1.65 seconds inside a concert hall",
+              "note": "Measured Sabine wall-absorption decay after source cutoff.",
+              "credit": "Architectural Acoustics Survey Archive (CC0)"
+            }
+          ]
+        },
+        "narration": "A vibrating string moving in open air produces barely a whisper because air slips right around a thin wire. Inspect all six acoustic plates carefully, place four exhibits on the curation rail in causal order from initial pluck to hall radiation, and leave out any redundant or out-of-scope plate."
+      },
+      {
+        "id": "acou101-s09",
+        "type": "virtual-crit",
+        "layout": "bleed-diagram",
+        "title": "Acoustic Instrument Design Critique",
+        "heading": "Critique a spruce soundboard layout from three expert perspectives",
+        "critique": {
+          "plateNo": "LS-I9 · CONSERVATORY CRITIQUE PANEL",
+          "title": "Spruce Soundboard & X-Bracing Review Panel",
+          "prompt": "Inspect the annotated Sitka spruce soundboard layout through three disciplinary lenses — Luthier, Acoustician, and Performer. Review the grounded coordinate pins and complete the self-audit for full credit, or connect your own Gemini key for live plate feedback.",
+          "domain": "acoustic instrument lutherie and vibration physics",
+          "artifactType": "Sitka spruce soundboard bracing elevation",
+          "imageSrc": "./assets/plate-crit-soundboard.png",
+          "imageCaption": "Sitka spruce soundboard (2.8 mm plate thickness, 650 mm scale) with soundhole port, scalloped X-bracing, and lower-bout monopole contours",
+          "allowUpload": true,
+          "maxCritRounds": 2,
+          "critics": [
+            {
+              "id": "luthier",
+              "monogram": "LU",
+              "name": "Luthier",
+              "lens": "Structural X-brace geometry, spruce stiffness-to-weight ratio, and long-term bridge torque stability"
+            },
+            {
+              "id": "acoustician",
+              "monogram": "AC",
+              "name": "Acoustician",
+              "lens": "Helmholtz air-cavity resonance (A0), monopole coupling efficiency, and impedance matching across the lower bout"
+            },
+            {
+              "id": "performer",
+              "monogram": "PF",
+              "name": "Performer",
+              "lens": "Intonation compensation at the bone saddle, transient attack clarity, and harmonic sustain balance across registers"
+            }
+          ],
+          "rubricContext": "Evaluate soundboard structural stability under 700 N combined six-string load, acoustic coupling of the Helmholtz A0 air port (near 98 Hz) with the T1 lower-bout monopole, and practical saddle compensation for stiff wound bass strings.",
+          "fallbackCritique": {
+            "overallRead": "The layout aligns the compensated bridge inside the lower-bout monopole antinode while centering the X-brace crossing above the bridge plate. Examine all three grounded pins and complete the structural-acoustic self-audit below for full credit.",
+            "critics": [
+              {
+                "id": "luthier",
+                "observation": "The scalloped X-brace intersection sits directly between the soundhole and bridge, intercepting rotational torque from roughly 700 N of combined string tension.",
+                "tension": "Leaving the lower X-brace arms tall resists top bellying over decades, yet excess brace mass raises plate stiffness and chokes low-frequency excursion.",
+                "nextMove": "Taper the lower-bout brace ends gradually toward the kerfed lining while keeping full height through the central lap joint."
+              ,
+                "pin": {
+                  "x": 50,
+                  "y": 44,
+                  "label": "X-brace crossing load path"
+                }
+              },
+              {
+                "id": "acoustician",
+                "observation": "The circular soundhole port sets the Helmholtz A0 air-piston resonance near 98 Hz, coupling closely with the lower-bout T1 monopole contour lines.",
+                "tension": "Enlarging the soundhole raises A0 pitch and boosts upper-bass projection, whereas shrinking it drops A0 lower at the expense of radiating volume.",
+                "nextMove": "Measure tap-tone separation between A0 and T1 so the two resonances stay roughly one octave apart without creating a dead wolf note."
+              ,
+                "pin": {
+                  "x": 50,
+                  "y": 28,
+                  "label": "Helmholtz A0 soundhole port"
+                }
+              },
+              {
+                "id": "performer",
+                "observation": "The angled bone saddle tilts slightly farther back on the bass side to lengthen stiff wound strings relative to plain treble wires.",
+                "tension": "Too little saddle slant leaves fretted chords noticeably sharp in upper positions, while excessive slant lowers break angle and weakens bridge drive.",
+                "nextMove": "Verify octave intonation at the twelfth fret harmonic against the fretted pitch on each string and refine individual saddle crown points."
+              ,
+                "pin": {
+                  "x": 50,
+                  "y": 66,
+                  "label": "Compensated bone bridge saddle"
+                }
+              }
+            ],
+            "selfAudit": [
+              {
+                "id": "load-path",
+                "label": "Structural Load Path: Verified the X-brace joint supports cyclic bridge torque without over-stiffening the lower-bout monopole."
+              },
+              {
+                "id": "air-coupling",
+                "label": "Acoustic Coupling: Checked that the Helmholtz soundhole port and lower-bout top plate work together to radiate low frequencies."
+              },
+              {
+                "id": "intonation",
+                "label": "Performer Intonation: Confirmed saddle compensation offsets added stretching tension on thicker wound bass strings."
+              }
+            ]
+          }
+        },
+        "narration": "Real instrument design balances competing constraints. Inspect this spruce soundboard plate through three conservatory voices — Luthier, Acoustician, and Performer. Click each numbered pin to inspect the X-brace crossing, the Helmholtz soundhole port, and the compensated bone saddle, then complete the three self-audit checks for full credit."
+      },
+      {
+        "id": "acou101-s10",
+        "type": "summary",
+        "cardStyle": "field-card",
+        "layout": "field-card",
+        "title": "Acoustic Bench Field Card",
+        "heading": "Five laws to carry to the acoustic bench",
+        "bullets": [
+          "Fixed endpoints at x = 0 and x = L allow integer half-wavelength modes only: λₙ = 2L / n, with n + 1 stationary nodes and n vibrating antinodes.",
+          "Transverse wave speed depends on string mechanics alone: v = √(T / μ) in m/s, so quadrupling tension force in newtons doubles wave speed and frequency.",
+          "Every harmonic obeys fₙ = n·v / (2L) in Hz, linking active speaking length inversely to pitch across all overtones simultaneously.",
+          "Plucking a string at coordinate x = L / m suppresses every harmonic that holds a stationary node there (multiples of m), whereas lightly touching x = L / m damps modes moving there and lets modes with a node at L / m ring cleanly.",
+          "An acoustic bridge matches high-impedance string vibration to a wide spruce soundboard and Helmholtz air cavity so mechanical motion radiates efficiently into air at 343 m/s."
+        ],
+        "finishLabel": "Finish Lesson →",
+        "finishHref": "#complete",
+        "narration": "Keep these five bench principles ready for the mastery check and laboratory exercises. Fixed endpoints quantize wavelengths into integer half-loops, tension and linear mass density set wave speed, and bridge coupling translates string vibration into audible waves traveling through air."
+      }
+    ]
+  },
+  "quiz": {
+    "title": "ACOU-101 Mastery Check",
+    "passingScore": 80,
+    "questions": [
+      {
+        "id": "q01",
+        "slideRef": 2,
+        "outcomeIndex": 1,
+        "dok": 2,
+        "bloom": "understand",
+        "question": "On a bowed brass Chladni plate, why do loose quartz grains gather into narrow ivory curves instead of spreading evenly?",
+        "options": [
+          "Vibrating antinodes toss sand outward until grains settle on zero-motion nodes",
+          "Electrostatic attraction pulls quartz grains toward the bowed brass rim",
+          "Air currents from the bow sweep loose quartz toward the thickest plate zone",
+          "Gravitational slope tilts sand grains downhill toward the central stem"
+        ],
+        "answer": 0,
+        "why": "Antinodal regions accelerate vertically above 1 g and bounce grains away until they land on stationary nodal lines where opposing reflected waves cancel.",
+        "optionWhy": [
+          "Correct: zero vertical acceleration along nodal lines lets bounced grains settle into sharp geometric traces.",
+          "Sand gathers along interior nodal curves across the whole plate, showing mechanical cancellation rather than rim electrostatics.",
+          "Bow airflow is weak and directional, whereas Chladni patterns are symmetric standing-wave geometries set by frequency.",
+          "A flat horizontal plate has zero gravitational tilt, and sand forms complex ridges far outside the central stem."
+        ]
+      },
+      {
+        "id": "q02",
+        "slideRef": 3,
+        "outcomeIndex": 0,
+        "dok": 2,
+        "bloom": "apply",
+        "question": "A 0.60 m string with linear mass density 0.001 kg/m is tightened to 100 N. What is its fundamental frequency f₁?",
+        "options": [
+          "131.8 Hz",
+          "263.5 Hz",
+          "316.2 Hz",
+          "527.0 Hz"
+        ],
+        "answer": 1,
+        "why": "Wave speed is v = √(100 N / 0.001 kg/m) = 316.2 m/s, and fundamental frequency is f₁ = v / (2L) = 316.2 / 1.20 = 263.5 Hz.",
+        "optionWhy": [
+          "131.8 Hz divides wave speed by 4L instead of the fixed-end fundamental wavelength 2L.",
+          "Correct: v = √(100 / 0.001) = 316.2 m/s, divided by 2 × 0.60 m = 1.20 m gives 263.5 Hz.",
+          "316.2 is the transverse wave speed in m/s before dividing by the 1.20 m fundamental wavelength.",
+          "527.0 Hz equals the second harmonic f₂ = 2f₁ rather than the fundamental mode n = 1."
+        ]
+      },
+      {
+        "id": "q03",
+        "slideRef": 3,
+        "outcomeIndex": 0,
+        "dok": 2,
+        "bloom": "apply",
+        "question": "A luthier keeps string length and linear mass density fixed while quadrupling tension from 36 N to 144 N. How does the fundamental frequency f₁ change?",
+        "options": [
+          "Remains unchanged at its starting value",
+          "Rises by a factor of 1.41",
+          "Doubles to twice its starting value",
+          "Quadruples to four times its starting value"
+        ],
+        "answer": 2,
+        "why": "Because f₁ = (1 / 2L)√(T / μ), frequency scales with the square root of tension: √(144 / 36) = √4 = 2.",
+        "optionWhy": [
+          "Tension directly governs restoring force and wave speed, so changing T alters frequency noticeably.",
+          "A factor of √2 = 1.41 corresponds to doubling tension, whereas here tension increases fourfold.",
+          "Correct: quadrupling axial tension doubles wave speed v = √(T / μ) and therefore doubles f₁.",
+          "Quadrupling frequency would require sixteen times the tension because tension enters inside a square root."
+        ]
+      },
+      {
+        "id": "q04",
+        "slideRef": 4,
+        "outcomeIndex": 0,
+        "dok": 2,
+        "bloom": "apply",
+        "question": "A transverse wave travels along a wire at a fixed speed of 240 m/s. When oscillation shifts from 120 Hz (λ = 2.00 m) to 360 Hz, what is the new wavelength?",
+        "options": [
+          "6.00 m",
+          "2.00 m",
+          "1.00 m",
+          "0.67 m"
+        ],
+        "answer": 3,
+        "why": "From v = fλ with constant v = 240 m/s, tripling frequency from 120 Hz to 360 Hz divides wavelength by three: 240 / 360 = 0.67 m.",
+        "optionWhy": [
+          "Multiplying wavelength by three while tripling frequency would raise wave speed ninefold, violating fixed v = 240 m/s.",
+          "At fixed medium speed, wavelength must vary inversely with frequency rather than holding constant.",
+          "Halving wavelength to 1.00 m matches a doubled frequency of 240 Hz, whereas 360 Hz is three times 120 Hz.",
+          "Correct: λ = v / f drops from 240 / 120 = 2.00 m down to 240 / 360 = 0.67 m."
+        ]
+      },
+      {
+        "id": "q05",
+        "slideRef": 5,
+        "outcomeIndex": 1,
+        "dok": 2,
+        "bloom": "apply",
+        "question": "A 0.90 m harp wire vibrates cleanly in its fifth harmonic (n = 5). How many total stationary nodes appear along the span, and how far apart are adjacent nodes?",
+        "options": [
+          "5 total nodes spaced 0.225 m apart",
+          "6 total nodes spaced 0.180 m apart",
+          "5 total nodes spaced 0.180 m apart",
+          "6 total nodes spaced 0.150 m apart"
+        ],
+        "answer": 1,
+        "why": "Mode n = 5 fits five half-wavelength loops bounded by n + 1 = 6 stationary nodes spaced by λ₅ / 2 = L / 5 = 0.90 / 5 = 0.180 m.",
+        "optionWhy": [
+          "Five total nodes spaced 0.225 m apart describe four loops (n = 4, L / 4 = 0.225 m) rather than the fifth harmonic.",
+          "Correct: mode n = 5 produces 5 + 1 = 6 stationary nodes (including both ends) separated by 0.90 / 5 = 0.180 m.",
+          "Although 0.180 m is the correct loop span, five nodes bound only four loops; counting both fixed ends yields six.",
+          "Dividing 0.90 m by six nodes instead of five loops understates node spacing as 0.150 m."
+        ]
+      },
+      {
+        "id": "q06",
+        "slideRef": 7,
+        "outcomeIndex": 2,
+        "dok": 3,
+        "bloom": "analyze",
+        "question": "A guitarist plucks a string of length L at x = L/4 rather than near the bridge. Because a pluck imposes transverse motion at that coordinate, which harmonic group is suppressed?",
+        "options": [
+          "Odd harmonics (n = 1, 3, 5, ...) peaking near mid-span",
+          "Second-mode pairs (n = 2, 6, 10, ...) cresting at L/4",
+          "Multiples of n = 4 (4, 8, 12, ...) with a node at L/4",
+          "High overtones above n = 6 regardless of pluck position"
+        ],
+        "answer": 2,
+        "why": "Pulling the string away from equilibrium at x = L/4 cannot excite any mode that requires zero displacement there; sin(nπ / 4) = 0 for every multiple of the fourth harmonic (n = 4, 8, 12, ...).",
+        "optionWhy": [
+          "Odd modes have nonzero displacement sin(nπ / 4) = ±0.71 at L/4, so a quarter-span pluck excites them strongly.",
+          "Modes n = 2, 6, and 10 place maximum antinodal excursion right at L/4, making them prominent rather than suppressed.",
+          "Correct: the fourth harmonic (n = 4) and its integer multiples hold a stationary node at L/4 and receive zero pluck projection.",
+          "Harmonic suppression follows spatial node alignment sin(nπx / L) = 0 rather than a fixed upper-frequency cutoff."
+        ]
+      },
+      {
+        "id": "q07",
+        "slideRef": 7,
+        "outcomeIndex": 2,
+        "dok": 3,
+        "bloom": "analyze",
+        "question": "A player lightly touches a ringing string at its midpoint (x = L/2) without pressing it to the fingerboard. Which harmonics continue ringing cleanly?",
+        "options": [
+          "Even harmonics (n = 2, 4, 6) that share a node at L/2",
+          "Odd harmonics (n = 1, 3, 5) that peak at L/2",
+          "Low fundamentals (n = 1) ringing at reduced gain",
+          "High overtones above 1 kHz regardless of nodal spacing"
+        ],
+        "answer": 0,
+        "why": "A light finger damps any mode requiring motion at x = L/2 (odd harmonics) while leaving even harmonics untouched because they already hold a node at the midpoint.",
+        "optionWhy": [
+          "Correct: even harmonics have zero displacement at x = L/2, so a light touch passes zero damping force into them.",
+          "Odd harmonics place an antinode peak right at the midpoint, so finger contact absorbs their energy immediately.",
+          "The fundamental n = 1 has its single maximum excursion at L/2 and is the first mode killed by midpoint damping.",
+          "Damping depends on spatial node alignment sin(nπx / L) at the touch point rather than an arbitrary frequency cutoff."
+        ]
+      },
+      {
+        "id": "q08",
+        "slideRef": 8,
+        "outcomeIndex": 3,
+        "dok": 2,
+        "bloom": "understand",
+        "question": "Why does an unmounted taut string produce very quiet sound in open air compared with the same string mounted over a spruce soundboard?",
+        "options": [
+          "Open air raises string linear density and slows wave speed",
+          "An unmounted string cannot reflect waves at its anchor pins",
+          "A bare wire cancels its own even harmonics before release",
+          "A thin wire lets air slip around it instead of pushing pressure waves"
+        ],
+        "answer": 3,
+        "why": "Because a string's diameter is tiny compared with acoustic wavelengths in air, air flows around it with minimal compression; bridge coupling drives a broad spruce plate that displaces air efficiently.",
+        "optionWhy": [
+          "Surrounding air adds negligible mass to a steel wire and leaves transverse wave speed virtually unchanged.",
+          "Rigid anchor pins still reflect transverse pulses cleanly and sustain standing waves even without a wooden body.",
+          "Boundary reflections preserve integer harmonics on a bare wire; what is missing is an efficient air radiator.",
+          "Correct: the bridge transfers string force into the wide soundboard, overcoming poor acoustic radiation from a narrow wire."
+        ]
+      },
+      {
+        "id": "q09",
+        "slideRef": 8,
+        "outcomeIndex": 3,
+        "dok": 3,
+        "bloom": "analyze",
+        "question": "During a bench test, a cello string sustains crisp standing-wave harmonics after plucking, yet measured acoustic output 2 m away drops sharply. Which breakdown along the signal chain best explains this fault?",
+        "options": [
+          "Plectrum release slowed enough to suppress upper overtones",
+          "Rigid nut reflections failed to lock integer half-wavelengths",
+          "Loose bridge coupling failed to drive the spruce top plate",
+          "Surrounding room air slowed wave speed far below 343 m/s"
+        ],
+        "answer": 2,
+        "why": "Sustained string modes prove pluck excitation and boundary reflection are intact; weak airborne volume points directly to failed bridge impedance coupling into the radiating soundboard.",
+        "optionWhy": [
+          "Slower release alters upper-partial brightness but leaves strong fundamental string motion and normal loudness.",
+          "Because the string sustains crisp standing-wave harmonics, rigid nut and boundary reflections are already working properly.",
+          "Correct: without solid bridge mechanical coupling, cyclic string torque cannot flex the broad spruce plate to push air.",
+          "Airborne sound speed near 343 m/s depends on room temperature and cannot drop sharply around a single instrument."
+        ]
+      },
+      {
+        "id": "q10",
+        "slideRef": 9,
+        "outcomeIndex": 3,
+        "dok": 3,
+        "bloom": "evaluate",
+        "question": "In spruce soundboard design, what structural-acoustic trade-off governs how deeply a luthier scallops the lower X-brace arms?",
+        "options": [
+          "Taller braces boost lower-bout mobility while weakening static load support",
+          "Thinner braces boost bass mobility while reducing static torque stiffness",
+          "Thinner braces shift the Helmholtz soundhole port upward by a full octave",
+          "Taller braces eliminate saddle intonation shift while lowering bass sustain"
+        ],
+        "answer": 1,
+        "why": "Scalloping lowers brace mass and stiffness so the lower bout flexes more freely for bass output, but removes structural margin against long-term 700 N bridge torque.",
+        "optionWhy": [
+          "Taller braces stiffen the top plate for stronger load support rather than increasing low-frequency compliance.",
+          "Correct: luthiers balance low-frequency soundboard mobility against long-term structural resistance to string tension torque.",
+          "Helmholtz A0 pitch is governed mainly by soundhole area and cavity air volume rather than brace thickness alone.",
+          "Bridge saddle compensation offsets string bending stiffness and cannot be removed by leaving X-braces taller."
+        ]
+      }
+    ]
+  },
+  "hub": {
+    "summary": "Master how fixed-end boundary conditions, axial tension, and soundboard impedance coupling govern musical string harmonics.",
+    "beforeYouStart": "Bring a basic calculator for square roots and ratios; no prior music theory or calculus is required.",
+    "readings": [
+      {
+        "id": "rd-openstax",
+        "title": "OpenStax University Physics Vol. 1 — Section 16.6: Standing Waves and Resonance",
+        "author": "Samuel J. Ling, Jeff Sanny & William Moebs",
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance",
+        "note": "Open-access derivation of fixed-end standing-wave boundary conditions and harmonic frequencies."
+      },
+      {
+        "id": "rd-unsw",
+        "title": "UNSW Music Acoustics — Strings, Standing Waves, and Harmonics",
+        "author": "Joe Wolfe (University of New South Wales)",
+        "url": "https://www.animations.physics.unsw.edu.au/jw/strings.htm",
+        "note": "Clear visual demonstrations of plucked-string superposition, nodal damping, and bridge coupling."
+      }
+    ],
+    "assignment": {
+      "title": "ACOU-101 Laboratory Assignment (20 pts)",
+      "brief": "Complete four hands-on acoustic bench exercises combining spatial apparatus identification, 4×/8× spectrograph forensics, quantitative wave calculations, and a live monochord verification protocol.",
+      "tasks": [
+        {
+          "id": "hw-monochord-hunt",
+          "type": "plate-hunt",
+          "points": 5,
+          "scoring": "correctness",
+          "title": "Locate the Boundary & Tension Controls on the Monochord",
+          "summary": "Pin the three mechanical features that set boundary reflection, midpoint harmonic filtering, and wave speed on the laboratory monochord.",
+          "prompt": "Click directly on the three functional stations of the acoustic monochord below, then answer the synthesis check.",
+          "src": "./assets/plate-hw-monochord.png",
+          "alt": "Elevation of a laboratory acoustic monochord with bone nut, midpoint nodal touch flag, movable bridge, and 64 N tension pulley weight",
+          "targets": [
+            {
+              "id": "nut",
+              "x": 14,
+              "y": 46,
+              "box": [8, 34, 21, 58],
+              "clueLabel": "Fixed zero-displacement boundary at x = 0",
+              "hint": "Look at the far left end of the active vibrating span above 0.00 m.",
+              "title": "Fixed Bone Nut (x = 0)",
+              "reveal": "The bone nut pins transverse displacement to zero at x = 0, reflecting every arriving pulse with inverted phase."
+            },
+            {
+              "id": "midpoint-flag",
+              "x": 46,
+              "y": 46,
+              "box": [39, 34, 53, 58],
+              "clueLabel": "Nodal filter point at x = 0.40 m (L/2)",
+              "hint": "Find the crimson pointer descending to the center crossing of the second-harmonic loop.",
+              "title": "Midpoint Nodal Touch Flag (x = L/2)",
+              "reveal": "Touching lightly at 0.40 m eliminates odd modes while letting even harmonics such as n = 2 ring unobstructed."
+            },
+            {
+              "id": "tension-pulley",
+              "x": 86,
+              "y": 52,
+              "box": [78, 38, 94, 68],
+              "clueLabel": "Mechanical load setting wave speed v = √(T / μ)",
+              "hint": "Check the right-hand pulley assembly suspending the 64 N calibration weight.",
+              "title": "Tension Pulley & 64 N Load Mass",
+              "reveal": "Hanging 64 N across the low-friction pulley sets axial string tension T and fixes wave speed at 253.0 m/s for μ = 0.001 kg/m."
+            }
+          ],
+          "questions": [
+            {
+              "question": "If the movable brass bridge shifts from 0.80 m to 0.40 m while the 64 N hanging mass stays unchanged, how does the monochord's second-harmonic wavelength λ₂ change?",
+              "options": [
+                {
+                  "label": "λ₂ shrinks by half from 0.80 m to 0.40 m",
+                  "right": true
+                },
+                {
+                  "label": "λ₂ doubles in length from 0.80 m to 1.60 m",
+                  "right": false,
+                  "miss": "Shortening active length L compresses each half-wavelength loop rather than expanding it."
+                },
+                {
+                  "label": "λ₂ stays fixed at 0.80 m because tension is constant",
+                  "right": false,
+                  "miss": "Constant tension holds wave speed v fixed, while λ₂ = L scales directly with active bridge span."
+                },
+                {
+                  "label": "λ₂ drops to one quarter from 0.80 m to 0.20 m",
+                  "right": false,
+                  "miss": "Mode n = 2 has λ₂ = 2L / 2 = L, which varies linearly with L rather than as L squared."
+                }
+              ],
+              "why": "For the second harmonic, λ₂ = 2L / 2 = L, so halving the active bridge span from 0.80 m to 0.40 m halves λ₂ to 0.40 m."
+            }
+          ]
+        },
+        {
+          "id": "hw-spectrograph-loupe",
+          "type": "loupe-check",
+          "points": 5,
+          "scoring": "correctness",
+          "title": "Forensic 4×/8× Loupe Audit of a Plucked A3 Spectrograph",
+          "summary": "Inspect the harmonic bars and calibration notes under 4× and 8× magnification to diagnose pluck position and stiff-wire inharmonicity.",
+          "prompt": "Open the 4×/8× inspection loupe on the A3 (220 Hz) spectral plate, read both calibration notes carefully, and answer the three diagnostic checks.",
+          "src": "./assets/plate-hw-spectrograph.png",
+          "alt": "Forensic harmonic spectrum of a 220 Hz concert A3 string showing bars n = 1 through n = 6, suppressed 5th harmonic at 1100 Hz, and Loupe Notes A and B",
+          "questions": [
+            {
+              "question": "According to the spectral bars and Loupe Note A, why does the fifth harmonic at 1100 Hz drop sharply to −28 dB?",
+              "options": [
+                {
+                  "label": "The maple bridge absorbs upper frequencies above 1000 Hz",
+                  "right": false,
+                  "miss": "Bar n = 6 at 1326 Hz rises back to −18.5 dB, proving frequencies above 1000 Hz still radiate."
+                },
+                {
+                  "label": "The plectrum plucked directly on an n = 5 node at L/5",
+                  "right": true
+                },
+                {
+                  "label": "The string tension slipped halfway through the recording",
+                  "right": false,
+                  "miss": "Tension drift would shift every harmonic peak downward rather than selectively removing n = 5."
+                },
+                {
+                  "label": "The resonator cavity cancels odd-numbered harmonics",
+                  "right": false,
+                  "miss": "Odd modes n = 1 (220 Hz) and n = 3 (660 Hz) remain strong at 0 dB and −9.5 dB."
+                }
+              ],
+              "why": "Plucking at x = L/5 = 0.13 m imposes maximum displacement right where mode n = 5 requires a stationary node, strongly suppressing 1100 Hz."
+            },
+            {
+              "question": "Under 8× magnification, Loupe Note B reports measured f₆ = 1326 Hz instead of the ideal 1320 Hz. What physical mechanism explains this +6 Hz upward shift?",
+              "options": [
+                {
+                  "label": "Air drag inside the concert hall accelerates upper frequencies",
+                  "right": false,
+                  "miss": "Air damping slightly lowers resonant frequencies and cannot push upper partials sharp."
+                },
+                {
+                  "label": "Wire bending stiffness adds restoring force to short loops",
+                  "right": true
+                },
+                {
+                  "label": "The bone nut drifted outward by 6 mm during the sixth partial",
+                  "right": false,
+                  "miss": "Lengthening the string would lower pitch flat rather than shifting the 6th partial sharp."
+                },
+                {
+                  "label": "Spectrograph rounding errors double above 1200 Hz bandwidth",
+                  "right": false,
+                  "miss": "Stiff-wire inharmonicity is a systematic physical upward stretch proportional to n squared."
+                }
+              ],
+              "why": "Real steel strings resist bending; that flexural stiffness adds extra restoring force to short high-order loops, pushing upper partials slightly sharp of ideal integer multiples."
+            },
+            {
+              "question": "From the plate header (L = 0.65 m and f₁ = 220 Hz), what transverse wave speed propagates along this A3 concert string?",
+              "options": [
+                {
+                  "label": "143 m/s",
+                  "right": false,
+                  "miss": "143 m/s multiplies f₁ by L instead of the fundamental wavelength λ₁ = 2L = 1.30 m."
+                },
+                {
+                  "label": "220 m/s",
+                  "right": false,
+                  "miss": "220 is the fundamental frequency in Hz before multiplying by the 1.30 m wavelength."
+                },
+                {
+                  "label": "286 m/s",
+                  "right": true
+                },
+                {
+                  "label": "343 m/s",
+                  "right": false,
+                  "miss": "343 m/s is the speed of sound in 20 °C air rather than the transverse wave speed on the wire."
+                }
+              ],
+              "why": "Fundamental wavelength is λ₁ = 2L = 1.30 m, so transverse wave speed on the string is v = f₁λ₁ = 220 Hz × 1.30 m = 286 m/s."
+            }
+          ]
+        },
+        {
+          "id": "hw-acoustic-table",
+          "type": "table-challenge",
+          "points": 5,
+          "scoring": "correctness",
+          "title": "Quantitative String Acoustics Bench Calculations",
+          "summary": "Solve four bench engineering cases spanning wave speed, harmonic scaling, and tension tuning.",
+          "prompt": "Compute or select the exact acoustic outcome for each of the four laboratory bench configurations below.",
+          "rows": [
+            {
+              "id": "case-speed",
+              "tag": "Case 01 · Wave Speed",
+              "scenario": "A bass wire with linear mass density μ = 0.004 kg/m is tensioned to T = 100 N. Calculate the transverse wave speed v in m/s.",
+              "inputType": "number",
+              "answer": 158.1,
+              "tol": 0.5,
+              "unit": "m/s",
+              "why": "Wave speed equals v = √(T / μ) = √(100 / 0.004) = √25000 = 158.1 m/s."
+            },
+            {
+              "id": "case-lambda3",
+              "tag": "Case 02 · Mode Wavelength",
+              "scenario": "A cello string has active length L = 0.69 m between nut and bridge. Calculate the wavelength λ₃ of its third harmonic (n = 3) in meters.",
+              "inputType": "number",
+              "answer": 0.46,
+              "tol": 0.02,
+              "unit": "m",
+              "why": "Mode n = 3 fits three half-wavelengths into L = 0.69 m, so λ₃ = 2L / 3 = 1.38 / 3 = 0.46 m."
+            },
+            {
+              "id": "case-mass",
+              "tag": "Case 03 · String Gauge Swap",
+              "scenario": "A player replaces a 0.001 kg/m string with a thicker 0.004 kg/m wound string at the same length and same tension in newtons. How does fundamental frequency shift?",
+              "options": [
+                {
+                  "label": "Drops to half (one octave lower)",
+                  "right": true
+                },
+                {
+                  "label": "Drops to one quarter (two octaves lower)",
+                  "right": false,
+                  "miss": "Linear mass density μ sits inside the square root, so 4× mass divides frequency by √4 = 2."
+                },
+                {
+                  "label": "Doubles upward (one octave higher)",
+                  "right": false,
+                  "miss": "Greater mass per meter slows wave speed down and lowers pitch rather than raising it."
+                }
+              ],
+              "why": "Since f₁ ∝ 1 / √μ, quadrupling linear mass density at constant tension and length divides wave speed and frequency by √4 = 2."
+            },
+            {
+              "id": "case-fret",
+              "tag": "Case 04 · Fret Placement",
+              "scenario": "To raise an open string's pitch by a musical perfect fifth (frequency ratio 3 : 2) without changing tension, where should the fret stop the string?",
+              "options": [
+                {
+                  "label": "At active length 3/4 of the open span",
+                  "right": false,
+                  "miss": "Stopping at 3/4 length gives frequency ratio 4 : 3 (a perfect fourth), below a fifth."
+                },
+                {
+                  "label": "At active length 2/3 of the open span",
+                  "right": true
+                },
+                {
+                  "label": "At active length 1/2 of the open span",
+                  "right": false,
+                  "miss": "Stopping at 1/2 length doubles frequency (ratio 2 : 1, a full octave)."
+                }
+              ],
+              "why": "Frequency varies inversely with active length (f ∝ 1 / L), so multiplying frequency by 3/2 requires shortening active length to 2/3 L."
+            }
+          ]
+        },
+        {
+          "id": "hw-bench-field-check",
+          "type": "field-check",
+          "points": 5,
+          "scoring": "completion",
+          "title": "Live Harmonic Verification & Acoustic Lab Log",
+          "summary": "Run a 4-step harmonic isolation test using the Lesson Sandbox or any stringed instrument and record measured frequencies.",
+          "prompt": "Perform this four-step bench test using Slide 7's Discovery Sandbox (or an acoustic stringed instrument), log your measured values, and complete the two verification checks.",
+          "steps": [
+            "Set active string length L = 0.80 m, tension T = 64 N, and mode n = 1, then record the baseline fundamental frequency f₁ in Hz.",
+            "Keep length fixed at 0.80 m, raise tension fourfold to T = 256 N, and record the new fundamental frequency to verify the √T law.",
+            "Return to T = 64 N, switch to mode n = 2, enable the finger damper, and move it to the midpoint (x = 0.40 m) to confirm sustained amplitude.",
+            "Shift the finger damper to x = 0.20 m (an antinode of n = 2) and log how rapidly the displacement envelope collapses."
+          ],
+          "logFields": [
+            {
+              "id": "log-f1-64",
+              "label": "Measured f₁ at L = 0.80 m, T = 64 N (Hz)",
+              "placeholder": "e.g., 158.1 Hz"
+            },
+            {
+              "id": "log-f1-256",
+              "label": "Measured f₁ at L = 0.80 m, T = 256 N (Hz)",
+              "placeholder": "e.g., 316.2 Hz"
+            },
+            {
+              "id": "log-damping",
+              "label": "Observed amplitude change between node (0.40 m) and antinode (0.20 m)",
+              "placeholder": "Summarize damping effect"
+            }
+          ],
+          "reflectionPrompt": "In two sentences, explain why a cellist or guitarist can sound clear natural harmonics by hovering a finger over the twelfth fret (L/2) or seventh fret (L/3) without pressing the wire onto the fingerboard.",
+          "questions": [
+            {
+              "question": "In Step 2 of the bench protocol, why did increasing tension from 64 N to 256 N double f₁ instead of quadrupling it?",
+              "options": [
+                {
+                  "label": "Wave speed scales with √T, so 4× tension produces 2× speed",
+                  "right": true
+                },
+                {
+                  "label": "String length automatically expanded to twice its original span",
+                  "right": false,
+                  "miss": "The bridge remained locked at L = 0.80 m throughout Steps 1 and 2."
+                },
+                {
+                  "label": "Linear mass density doubled simultaneously with the load",
+                  "right": false,
+                  "miss": "Linear density μ remained fixed at 0.001 kg/m; the √T exponent comes from Newton's second law."
+                },
+                {
+                  "label": "Air resistance capped the vibration frequency at 316 Hz",
+                  "right": false,
+                  "miss": "Higher harmonics on the same bench easily exceed 600 Hz; the factor of 2 comes from √4."
+                }
+              ],
+              "why": "Transverse wave speed satisfies v = √(T / μ), so a 4× jump in axial tension raises wave speed and every harmonic frequency by √4 = 2."
+            },
+            {
+              "question": "When hovering a finger lightly at x = L/3 (one-third of the speaking span), which harmonic rings out clearly as a natural chime?",
+              "options": [
+                {
+                  "label": "The fundamental n = 1",
+                  "right": false,
+                  "miss": "Mode n = 1 has large upward excursion at L/3 and is damped immediately by finger contact."
+                },
+                {
+                  "label": "The second harmonic n = 2",
+                  "right": false,
+                  "miss": "Mode n = 2 places its only interior node at L/2 and is moving vigorously at L/3."
+                },
+                {
+                  "label": "The third harmonic n = 3",
+                  "right": true
+                },
+                {
+                  "label": "The fourth harmonic n = 4",
+                  "right": false,
+                  "miss": "Mode n = 4 places nodes at L/4, L/2, and 3L/4, none of which coincide with L/3."
+                }
+              ],
+              "why": "Mode n = 3 places stationary interior nodes at L/3 and 2L/3, so a light touch at L/3 damps lower modes while letting f₃ = 3f₁ ring cleanly."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -134,15 +134,15 @@ function getSlideDrawerContent(slide) {
  * Resolve a built-in theme name (`editorial-monograph`, `blueprint-technical`, `clean-studio`)
  * or custom CSS href and activate its `@layer ls.theme` stylesheet in `<head>`.
  */
-export function setTheme(themeNameOrCssHref, rootEl = null) {
+export function setTheme(themeNameOrCssHref, rootEl = null, labelOverride = '') {
   const raw = String(themeNameOrCssHref || '').trim();
   if (!raw) return '';
 
   let href = raw;
-  let themeLabel = raw;
+  let themeLabel = labelOverride || raw;
   if (BUILTIN_THEMES.has(raw)) {
     href = new URL(`../themes/${raw}/theme.css`, import.meta.url).href;
-    themeLabel = raw;
+    themeLabel = labelOverride || raw;
   }
 
   if (typeof document !== 'undefined') {
@@ -153,9 +153,21 @@ export function setTheme(themeNameOrCssHref, rootEl = null) {
       link.rel = 'stylesheet';
       document.head.appendChild(link);
     }
-    link.href = href;
+    const notifyThemeChange = () => {
+      if (typeof window !== 'undefined' && typeof CustomEvent === 'function') {
+        window.dispatchEvent(new CustomEvent('ls:theme-change', {
+          detail: { theme: themeLabel, href },
+        }));
+      }
+    };
+    const changed = link.href !== href;
+    if (changed) {
+      link.addEventListener('load', notifyThemeChange, { once: true });
+      link.href = href;
+    }
     if (rootEl) rootEl.dataset.lsTheme = themeLabel;
     document.documentElement.dataset.lsTheme = themeLabel;
+    notifyThemeChange();
   }
   return href;
 }
@@ -1235,6 +1247,10 @@ export function mountLessonPlayer(rootEl, rawManifest, config = {}) {
     state.activeSlideHandle = handle;
     state.activeSlideEl = handle.el;
 
+    if (handle.el) {
+      handle.el.classList.add('is-on');
+    }
+
     if (dom.slides) {
       dom.slides.innerHTML = '';
       if (handle.el) dom.slides.appendChild(handle.el);
@@ -1298,6 +1314,7 @@ export function mountLessonPlayer(rootEl, rawManifest, config = {}) {
       lessonId: manifest.id,
       slideIndex: state.at,
       totalSlides: slides.length,
+      count: slides.length,
       step: state.step,
       railOpen: state.railOpen,
       drawerOpen: state.drawerOpen,
@@ -1606,16 +1623,28 @@ export function mountLessonPlayer(rootEl, rawManifest, config = {}) {
     }
     if (dom.slides) dom.slides.innerHTML = '';
     if (dom.thumbList) dom.thumbList.innerHTML = '';
+    if (typeof window !== 'undefined' && window.LessonStudioPlayer === publicApi) {
+      delete window.LessonStudioPlayer;
+    }
   }
 
   const publicApi = {
     goTo,
+    go: goTo,
     next,
     prev,
     getState,
-    setTheme: (themeNameOrCssHref) => setTheme(themeNameOrCssHref, rootEl),
+    getSlideCount: () => slides.length,
+    get count() {
+      return slides.length;
+    },
+    setTheme: (themeNameOrCssHref, labelOverride = '') => setTheme(themeNameOrCssHref, rootEl, labelOverride),
     destroy,
   };
+
+  if (typeof window !== 'undefined') {
+    window.LessonStudioPlayer = publicApi;
+  }
 
   /* ── Initial Render & Boot ── */
   const ui = readStore(STORAGE_UI, {});

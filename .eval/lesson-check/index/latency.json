@@ -1,0 +1,266 @@
+{
+  "url": "http://127.0.0.1:8793/examples/starter-lesson/index.html",
+  "limits": {
+    "domReady": 1500,
+    "sceneReady": 4000,
+    "slideResponse": 100,
+    "glideP95": 25,
+    "inputToFrame": 50,
+    "orbitP95": 25,
+    "longTask": 200
+  },
+  "isPlayer": true,
+  "has3D": false,
+  "cold": false,
+  "load": {
+    "pageArrived": 2,
+    "domReady": 149,
+    "load": 149,
+    "sceneReady": null
+  },
+  "slides": [
+    {
+      "slide": 2,
+      "scene": "none",
+      "handler": 8.3,
+      "firstFrame": 11.8,
+      "glide": {
+        "n": 12,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.7
+      }
+    },
+    {
+      "slide": 3,
+      "scene": "none",
+      "handler": 19.9,
+      "firstFrame": 10,
+      "glide": {
+        "n": 11,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8
+      }
+    },
+    {
+      "slide": 4,
+      "scene": "none",
+      "handler": 2.7,
+      "firstFrame": 29.2,
+      "glide": {
+        "n": 12,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8
+      }
+    },
+    {
+      "slide": 5,
+      "scene": "none",
+      "handler": 1.4,
+      "firstFrame": 30.5,
+      "glide": {
+        "n": 11,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.7
+      }
+    },
+    {
+      "slide": 6,
+      "scene": "none",
+      "handler": 2,
+      "firstFrame": 28.9,
+      "glide": {
+        "n": 12,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.7
+      }
+    },
+    {
+      "slide": 7,
+      "scene": "none",
+      "handler": 2.3,
+      "firstFrame": 24.3,
+      "glide": {
+        "n": 11,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8
+      }
+    },
+    {
+      "slide": 8,
+      "scene": "none",
+      "handler": 2.4,
+      "firstFrame": 25.8,
+      "glide": {
+        "n": 12,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8
+      }
+    },
+    {
+      "slide": 9,
+      "scene": "none",
+      "handler": 4.4,
+      "firstFrame": 25.8,
+      "glide": {
+        "n": 11,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.7
+      }
+    },
+    {
+      "slide": 10,
+      "scene": "none",
+      "handler": 13.4,
+      "firstFrame": 33.7,
+      "glide": {
+        "n": 11,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8
+      }
+    },
+    {
+      "slide": 9,
+      "back": true,
+      "scene": "none",
+      "handler": 3.6,
+      "firstFrame": 25.5,
+      "glide": {
+        "n": 10,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8
+      }
+    },
+    {
+      "slide": 8,
+      "back": true,
+      "scene": "none",
+      "handler": 1.9,
+      "firstFrame": 25.3,
+      "glide": {
+        "n": 10,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.7
+      }
+    },
+    {
+      "slide": 7,
+      "back": true,
+      "scene": "none",
+      "handler": 2.2,
+      "firstFrame": 25.2,
+      "glide": {
+        "n": 10,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8
+      }
+    },
+    {
+      "slide": 6,
+      "back": true,
+      "scene": "none",
+      "handler": 1.3,
+      "firstFrame": 26.8,
+      "glide": {
+        "n": 10,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.7
+      }
+    },
+    {
+      "slide": 5,
+      "back": true,
+      "scene": "none",
+      "handler": 2.1,
+      "firstFrame": 25.6,
+      "glide": {
+        "n": 10,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8
+      }
+    },
+    {
+      "slide": 4,
+      "back": true,
+      "scene": "none",
+      "handler": 3.2,
+      "firstFrame": 25.2,
+      "glide": {
+        "n": 10,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8
+      }
+    },
+    {
+      "slide": 3,
+      "back": true,
+      "scene": "none",
+      "handler": 7.9,
+      "firstFrame": 19,
+      "glide": {
+        "n": 10,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.7
+      }
+    },
+    {
+      "slide": 2,
+      "back": true,
+      "scene": "none",
+      "handler": 7.3,
+      "firstFrame": 19.6,
+      "glide": {
+        "n": 10,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8
+      }
+    },
+    {
+      "slide": 1,
+      "back": true,
+      "scene": "none",
+      "handler": 3.6,
+      "firstFrame": 24.6,
+      "glide": {
+        "n": 10,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.7
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "slide": 4,
+      "control": "Frequency f",
+      "handler": 3.4,
+      "toFrame": 7.1
+    },
+    {
+      "slide": 4,
+      "control": "Wavelength λ",
+      "handler": 3.2,
+      "toFrame": -0.4
+    }
+  ],
+  "orbit": null,
+  "longTasks": [],
+  "made": "2026-11-30T19:21:28.549Z",
+  "fail": []
+}

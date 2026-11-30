@@ -1,0 +1,74 @@
+{
+  "projectId": "acoustic-conservatory",
+  "displayName": "Acoustic Conservatory",
+  "domain": "acoustics",
+  "theme": "design-md",
+  "designMdPath": "./DESIGN.md",
+  "customThemeCss": "./theme.generated.css",
+  "storagePrefix": "acoustics.lab",
+  "assetBasePath": "./",
+  "cdnOrigin": "",
+  "voice": {
+    "ttsModel": "gemini-3.8-flash-tts",
+    "voiceId": "",
+    "pronunciationLexicon": {
+      "Hz": "hertz",
+      "kHz": "kilohertz",
+      "Chladni": "KLAHD-nee",
+      "antinode": "AN-tee-node",
+      "monochord": "MON-oh-kord",
+      "luthier": "LOO-tee-er"
+    }
+  },
+  "archives": {
+    "enabledProviders": [
+      "loc",
+      "commons",
+      "wellcome",
+      "openverse"
+    ],
+    "mediaTypes": [
+      "Diagram",
+      "Plate",
+      "Specimen",
+      "Drawing"
+    ],
+    "maxCurriculumReuse": 2
+  },
+  "pedagogy": {
+    "knowledgeTypes": [
+      "conceptual",
+      "quantitative",
+      "procedural",
+      "diagnostic",
+      "curatorial"
+    ],
+    "bindingThreads": [
+      {
+        "id": "boundary-conditions",
+        "label": "Fixed-end boundary conditions force discrete standing-wave wavelengths"
+      },
+      {
+        "id": "energy-coupling",
+        "label": "String motion couples through bridge impedance into soundboard radiation"
+      }
+    ],
+    "gradeWeights": {
+      "quiz": 40,
+      "homework": 20,
+      "activities": 40
+    },
+    "aiPlacementBudget": {
+      "maxPerCourse": 4,
+      "courseLessonCount": 12
+    }
+  },
+  "extensions": {
+    "slidePackModule": "",
+    "equationLawsModule": "",
+    "sandboxSolversModule": "",
+    "domainLintRulesModule": "./domain-rules.mjs",
+    "domainFactsDoc": "",
+    "specialistCriticsDir": ""
+  }
+}

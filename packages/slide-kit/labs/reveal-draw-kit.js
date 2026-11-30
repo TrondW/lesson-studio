@@ -8,6 +8,8 @@
  * Pure zero-dependency browser ESM. Styled exclusively via `--ls-*` tokens inside `@layer ls.kit`.
  */
 
+import { typesetMathInElement } from '../math-format.js';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const STYLE_ID = 'ls-ix-reveal-draw-styles';
 
@@ -89,15 +91,9 @@ function readToken(el, prop, fallback) {
 }
 
 function typeset(el, ctx = null) {
-  if (!el || typeof window === 'undefined' || typeof window.renderMathInElement !== 'function') return;
+  if (!el) return;
   try {
-    window.renderMathInElement(el, {
-      delimiters: [
-        { left: '$$', right: '$$', display: true },
-        { left: '\\(', right: '\\)', display: false },
-      ],
-      throwOnError: false,
-    });
+    typesetMathInElement(el);
   } catch (err) {
     reportDiagnostic('KATEX_TYPESET_ERR', 'reveal-draw-kit', err, ctx);
   }
@@ -110,6 +106,12 @@ function ensureRevealDrawStyles() {
   style.textContent = `
 @layer ls.kit {
   .ls-ix-rd-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
     border: 1px solid var(--ls-ink-rule, #D2D2CC);
     border-radius: var(--ls-radius-sharp, 2px);
     background: var(--ls-surface-paper, #F6F6F3);
@@ -123,12 +125,13 @@ function ensureRevealDrawStyles() {
     color: var(--ls-ink-stage, #ECE6DA);
   }
   .ls-ix-rd-head {
+    flex: 0 0 auto;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px 16px;
-    padding: 12px 18px;
+    padding: 10px 18px;
     border-bottom: 1px solid var(--ls-ink-rule, #D2D2CC);
     background: var(--ls-surface-paper-2, #EAEAE5);
   }
@@ -188,10 +191,11 @@ function ensureRevealDrawStyles() {
     color: var(--ls-accent-highlight, #E4A545);
   }
   .ls-ix-rd-prompt {
-    padding: 11px 18px;
+    flex: 0 0 auto;
+    padding: 10px 18px;
     border-bottom: 1px solid var(--ls-ink-rule, #D2D2CC);
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.48;
     color: var(--ls-ink-paper-2, #524E46);
   }
   .ls-ix-rd-shell.is-stage .ls-ix-rd-prompt {
@@ -199,17 +203,24 @@ function ensureRevealDrawStyles() {
     color: var(--ls-ink-stage, #ECE6DA);
   }
   .ls-ix-rd-grid {
+    flex: 1 1 0;
+    min-height: 0;
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(240px, 1fr);
+    grid-template-rows: minmax(0, 1fr);
     align-items: stretch;
+    overflow: hidden;
   }
   @media (max-width: 820px) {
     .ls-ix-rd-grid {
       grid-template-columns: 1fr;
+      grid-template-rows: auto minmax(0, 1fr);
     }
   }
   .ls-ix-rd-stage {
-    padding: 16px;
+    min-height: 0;
+    overflow: hidden;
+    padding: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -219,6 +230,7 @@ function ensureRevealDrawStyles() {
     position: relative;
     width: 100%;
     max-width: 720px;
+    max-height: 100%;
     aspect-ratio: 3 / 2;
     background: var(--ls-surface-stage, #111110);
     border: 1px solid rgba(236, 230, 218, 0.22);
@@ -332,10 +344,12 @@ function ensureRevealDrawStyles() {
     border-radius: 1px;
   }
   .ls-ix-rd-side {
+    min-height: 0;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding: 16px;
+    gap: 12px;
+    padding: 14px 16px;
     border-left: 1px solid var(--ls-ink-rule, #D2D2CC);
     background: var(--ls-surface-paper, #F6F6F3);
   }
@@ -550,12 +564,13 @@ function ensureRevealDrawStyles() {
     font-weight: 740;
   }
   .ls-ix-rd-feedback {
-    padding: 12px 18px;
+    flex: 0 0 auto;
+    padding: 10px 18px;
     border-top: 1px solid var(--ls-ink-rule, #D2D2CC);
     background: var(--ls-surface-paper-2, #EAEAE5);
     color: var(--ls-ink-paper, #191816);
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.48;
   }
   .ls-ix-rd-shell.is-stage .ls-ix-rd-feedback {
     border-top-color: rgba(236, 230, 218, 0.16);
@@ -569,10 +584,11 @@ function ensureRevealDrawStyles() {
     border-top-color: var(--ls-semantic-no-stage, #E47966);
   }
   .ls-ix-rd-specimen {
-    padding: 9px 18px;
+    flex: 0 0 auto;
+    padding: 8px 18px;
     border-top: 1px solid var(--ls-ink-rule, #D2D2CC);
     font-size: 12.5px;
-    line-height: 1.45;
+    line-height: 1.42;
     color: var(--ls-ink-paper-2, #524E46);
   }
   .ls-ix-rd-shell.is-stage .ls-ix-rd-specimen {
@@ -592,12 +608,13 @@ function ensureRevealDrawStyles() {
     margin: 4px 0 0;
   }
   .ls-ix-rd-rack {
+    flex: 0 0 auto;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px 14px;
-    padding: 10px 18px;
+    padding: 9px 18px;
     border-top: 1px solid var(--ls-ink-rule, #D2D2CC);
     background: var(--ls-surface-paper-2, #EAEAE5);
   }
@@ -640,8 +657,19 @@ function ensureRevealDrawStyles() {
     color: var(--ls-surface-stage, #111110);
   }
   .ls-ix-rd-btn:disabled {
-    opacity: 0.42;
+    opacity: 1;
+    border-style: dashed;
+    border-color: var(--ls-ink-rule, #D2D2CC);
+    background: var(--ls-surface-paper-2, #EAEAE5);
+    color: var(--ls-ink-paper-2, #524E46);
     cursor: not-allowed;
+  }
+  .ls-ix-rd-shell.is-stage .ls-ix-rd-btn:disabled {
+    opacity: 1;
+    border-style: dashed;
+    border-color: rgba(236, 230, 218, 0.34);
+    background: rgba(236, 230, 218, 0.08);
+    color: var(--ls-ink-stage-muted, #B0A99C);
   }
   .ls-ix-rd-btn:focus-visible {
     outline: 2px solid var(--ls-accent-highlight, #E4A545);
@@ -660,44 +688,74 @@ function ensureRevealDrawStyles() {
     gap: 7px;
     font-family: var(--ls-font-mono, ui-monospace, "SF Mono", Menlo, monospace);
     font-size: 12px;
-    color: var(--ls-ink-paper-2, #524E46);
-    transition: opacity 0.2s ease;
+    font-weight: 560;
+    color: var(--ls-ink-paper, #191816);
+    transition: color 0.2s ease;
   }
   .ls-ix-rd-shell.is-stage .ls-ix-rd-legend-item {
+    color: var(--ls-ink-stage, #ECE6DA);
+  }
+  .ls-ix-rd-legend-item.is-muted {
+    color: var(--ls-ink-paper-2, #524E46);
+  }
+  .ls-ix-rd-shell.is-stage .ls-ix-rd-legend-item.is-muted {
     color: var(--ls-ink-stage-muted, #B0A99C);
   }
-  .ls-ix-rd-legend-item.is-muted { opacity: 0.45; }
   .ls-ix-rd-swatch {
     display: inline-block;
-    width: 16px;
+    width: 18px;
     height: 3px;
     border-radius: 1px;
   }
   .ls-ix-rd-swatch.is-stroke { background: var(--ls-accent-primary, #C41E25); }
   .ls-ix-rd-shell.is-stage .ls-ix-rd-swatch.is-stroke { background: var(--ls-semantic-no-stage, #E47966); }
   .ls-ix-rd-swatch.is-truth { background: var(--ls-accent-compare-paper, #1E63B0); }
+  .ls-ix-rd-legend-item.is-muted .ls-ix-rd-swatch.is-truth {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--ls-accent-compare-paper, #1E63B0) 0 5px,
+      transparent 5px 8px
+    );
+  }
   .ls-ix-rd-shell.is-stage .ls-ix-rd-swatch.is-truth { background: var(--ls-accent-compare-stage, #8FCAFF); }
+  .ls-ix-rd-shell.is-stage .ls-ix-rd-legend-item.is-muted .ls-ix-rd-swatch.is-truth {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--ls-accent-compare-stage, #8FCAFF) 0 5px,
+      transparent 5px 8px
+    );
+  }
   .ls-ix-rd-draw-stage {
-    padding: 16px;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+    padding: 12px 14px;
     background: var(--ls-surface-plate-edge, #E8E0CC);
     display: flex;
+    align-items: stretch;
     justify-content: center;
   }
   .ls-ix-rd-draw-stage.is-overlay-stage {
+    align-items: center;
     background: var(--ls-surface-stage-mat, #232220);
   }
   .ls-ix-rd-draw-wrap {
     position: relative;
+    flex: 1 1 auto;
     width: 100%;
-    max-width: 760px;
-    aspect-ratio: 2 / 1;
+    height: 100%;
+    min-height: 240px;
     background: var(--ls-surface-plate, #F4EFE4);
     overflow: hidden;
     user-select: none;
   }
   .ls-ix-rd-draw-wrap.is-overlay-wrap {
+    flex: 0 1 auto;
     background: var(--ls-surface-stage, #111110);
     border: 1px solid rgba(236, 230, 218, 0.22);
+    width: 100%;
+    height: auto;
+    max-height: 100%;
     aspect-ratio: 3 / 2;
     max-width: 740px;
   }
@@ -1362,7 +1420,13 @@ export function mountTactileReveal(container, cfg = {}, ctx = {}) {
   const rawImg = spec.baseImage || spec.imageSrc || spec.src || '';
   const imgSrc = resolveAssetUrl(rawImg, ctx);
   const { preAlt, postAlt } = resolveAltPair(spec, meta.neutralAlt);
-  const predictOptions = Array.isArray(spec.predictOptions) ? spec.predictOptions : [];
+  const predictOptions = Array.isArray(spec.predictOptions)
+    ? spec.predictOptions.map((o) => ({
+        ...o,
+        right: Boolean(o?.right ?? o?.correct),
+        why: o?.why ?? o?.feedback ?? '',
+      }))
+    : [];
   const targets = normalizeTargets(spec.targets);
   const brushRadiusCss = clamp(Number(spec.brushRadius ?? 36), 14, 80);
   const isBudgetSkin = skin === 'evidence-budget';
@@ -1402,8 +1466,7 @@ export function mountTactileReveal(container, cfg = {}, ctx = {}) {
     <section class="${shellClass}" data-ls-ix="tactile-reveal" data-skin="${esc(skin)}">
       <header class="ls-ix-rd-head">
         <div class="ls-ix-rd-head-left">
-          <span class="ls-ix-rd-plate-no">${esc(plateNo)}</span>
-          ${title ? `<h3 class="ls-ix-rd-title">${esc(title)}</h3>` : ''}
+          <h3 class="ls-ix-rd-title">${esc(title || plateNo)}</h3>
         </div>
         <div class="ls-ix-rd-status" aria-live="polite">
           <span class="ls-ix-rd-readout" data-status-readout>
@@ -2234,8 +2297,7 @@ export function mountDrawPredict(container, cfg = {}, ctx = {}) {
     <section class="${shellClass}" data-ls-ix="draw-predict" data-mode="${esc(mode)}">
       <header class="ls-ix-rd-head">
         <div class="ls-ix-rd-head-left">
-          <span class="ls-ix-rd-plate-no">${esc(plateNo)}</span>
-          ${title ? `<h3 class="ls-ix-rd-title">${esc(title)}</h3>` : ''}
+          <h3 class="ls-ix-rd-title">${esc(title || plateNo)}</h3>
         </div>
         <div class="ls-ix-rd-status" aria-live="polite">
           <div class="ls-ix-rd-legend" aria-label="Plot legend">
@@ -2309,10 +2371,10 @@ export function mountDrawPredict(container, cfg = {}, ctx = {}) {
   function computePlotBox(w, h) {
     if (isOverlay) return { left: 0, right: w, top: 0, bottom: h, w, h };
     const narrow = w < 460;
-    const left = narrow ? 72 : 88;
-    const rightPad = narrow ? 28 : 44;
-    const top = narrow ? 30 : 40;
-    const bottomPad = xLabel ? (narrow ? 68 : 76) : 52;
+    const left = narrow ? 66 : 86;
+    const rightPad = narrow ? 24 : 40;
+    const top = narrow ? 28 : 34;
+    const bottomPad = xLabel ? (narrow ? 64 : 70) : 48;
     const pw = Math.max(80, w - left - rightPad);
     const ph = Math.max(80, h - top - bottomPad);
     return { left, right: left + pw, top, bottom: top + ph, w: pw, h: ph };
@@ -2331,11 +2393,18 @@ export function mountDrawPredict(container, cfg = {}, ctx = {}) {
           : { v: Number(t), label: formatTickNum(Number(t)) }
       ));
     }
-    const count = cssH < 320 ? 4 : 5;
+    const straddlesZero = yMin < 0 && yMax > 0;
+    const count = straddlesZero ? 4 : (cssH < 320 ? 4 : 5);
     const out = [];
     for (let i = 0; i <= count; i++) {
       const v = yMin + (ySpan * i) / count;
       out.push({ v, label: formatTickNum(v) });
+    }
+    if (straddlesZero && !out.some((tk) => Math.abs(tk.v) < ySpan * 1e-4)) {
+      const filtered = out.filter((tk) => Math.abs(tk.v) > ySpan * 0.09);
+      filtered.push({ v: 0, label: '0' });
+      filtered.sort((a, b) => a.v - b.v);
+      return filtered;
     }
     return out;
   }
@@ -2452,27 +2521,67 @@ export function mountDrawPredict(container, cfg = {}, ctx = {}) {
     }));
 
     const yTicks = computeYTicks();
+    const hasZeroAxis = yMin < 0 && yMax > 0;
+    const plateBg = readToken(rootEl, '--ls-surface-plate', '#F4EFE4');
     const gridGroup = svgEl('g', { fill: 'none' });
     const axisTextGroup = svgEl('g', {
       'font-family': "ui-monospace, 'SF Mono', Menlo, monospace",
       'font-size': '12',
-      fill: inkMuted,
+      'font-weight': '600',
+      fill: ink,
     });
 
+    let zeroTickDrawn = false;
     yTicks.forEach((tk, idx) => {
+      const isZero = hasZeroAxis && Math.abs(tk.v) < ySpan * 1e-4;
       const py = Math.round(yValToPx(tk.v)) + 0.5;
-      gridGroup.appendChild(svgEl('line', {
-        x1: plot.left, y1: py, x2: plot.right, y2: py,
-        stroke: ink, 'stroke-opacity': idx === 0 ? '0.22' : '0.11', 'stroke-width': idx === 0 ? '0.9' : '0.6',
-      }));
+      if (isZero) {
+        zeroTickDrawn = true;
+        gridGroup.appendChild(svgEl('line', {
+          x1: plot.left, y1: py, x2: plot.right, y2: py,
+          stroke: ink, 'stroke-opacity': '0.68', 'stroke-width': '1.3', 'stroke-dasharray': '7 4',
+          'data-equilibrium-axis': '1',
+        }));
+      } else {
+        gridGroup.appendChild(svgEl('line', {
+          x1: plot.left, y1: py, x2: plot.right, y2: py,
+          stroke: ink, 'stroke-opacity': idx === 0 ? '0.24' : '0.13', 'stroke-width': idx === 0 ? '0.9' : '0.65',
+        }));
+      }
       gridGroup.appendChild(svgEl('line', {
         x1: plot.left - 5, y1: py, x2: plot.left, y2: py,
-        stroke: ink, 'stroke-opacity': '0.72', 'stroke-width': '1.05',
+        stroke: ink, 'stroke-opacity': isZero ? '0.92' : '0.78', 'stroke-width': isZero ? '1.35' : '1.05',
       }));
       axisTextGroup.appendChild(svgEl('text', {
         x: plot.left - 9, y: py + 4, 'text-anchor': 'end',
-      }, tk.label));
+        'font-weight': isZero ? '700' : '600',
+      }, isZero ? '0' : tk.label));
     });
+
+    if (hasZeroAxis) {
+      const py0 = Math.round(yValToPx(0)) + 0.5;
+      if (!zeroTickDrawn) {
+        gridGroup.appendChild(svgEl('line', {
+          x1: plot.left, y1: py0, x2: plot.right, y2: py0,
+          stroke: ink, 'stroke-opacity': '0.68', 'stroke-width': '1.3', 'stroke-dasharray': '7 4',
+          'data-equilibrium-axis': '1',
+        }));
+        gridGroup.appendChild(svgEl('line', {
+          x1: plot.left - 5, y1: py0, x2: plot.left, y2: py0,
+          stroke: ink, 'stroke-opacity': '0.92', 'stroke-width': '1.35',
+        }));
+        axisTextGroup.appendChild(svgEl('text', {
+          x: plot.left - 9, y: py0 + 4, 'text-anchor': 'end', 'font-weight': '700',
+        }, '0'));
+      }
+      if (plot.w >= 320) {
+        axisTextGroup.appendChild(svgEl('text', {
+          x: plot.right - 8, y: py0 - 7, 'text-anchor': 'end',
+          'font-size': '12', 'font-weight': '700', fill: ink,
+          stroke: plateBg, 'stroke-width': '4', 'paint-order': 'stroke',
+        }, 'y = 0 equilibrium'));
+      }
+    }
 
     const nX = xTicks.length;
     const maxTickChars = Math.max(...xTicks.map((s) => s.length), 3);
@@ -2537,10 +2646,11 @@ export function mountDrawPredict(container, cfg = {}, ctx = {}) {
       }));
       const lx = ax + 49 > plot.right ? ax - 13 : ax + 13;
       const anchorAlign = lx < ax ? 'end' : 'start';
-      const ly = clamp(ay + 4, plot.top + 16, plot.bottom - 8);
+      const ly = clamp(ay - 10, plot.top + 16, plot.bottom - 10);
       ag.appendChild(svgEl('text', {
         x: lx, y: ly, 'text-anchor': anchorAlign,
-        'font-family': "'Archivo', system-ui, sans-serif", 'font-size': '12', 'font-weight': '680', fill: accentPrimary,
+        'font-family': "'Archivo', system-ui, sans-serif", 'font-size': '12', 'font-weight': '700', fill: accentPrimary,
+        stroke: plateBg, 'stroke-width': '4', 'paint-order': 'stroke',
       }, 'Start'));
       gridSvg.appendChild(ag);
     }
@@ -2550,7 +2660,7 @@ export function mountDrawPredict(container, cfg = {}, ctx = {}) {
       gridSvg.appendChild(svgEl('text', {
         x: plot.right - 12, y: plot.top + 20, 'text-anchor': 'end',
         'font-family': "'Literata', Georgia, serif", 'font-style': 'italic', 'font-size': '13',
-        fill: inkMuted, opacity: '0.68',
+        fill: ink, opacity: '0.86',
       }, 'Sketch your prediction across the grid →'));
     }
   }

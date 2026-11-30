@@ -53,17 +53,44 @@ export async function runLessonInteract({
     await sleep(400);
 
     const isPlayer = await page.evaluate(`Boolean(document.querySelector('.ls-player'))`);
-    const slideSel = isPlayer ? '.ls-pl-slide' : '.slide';
-    const activeCls = isPlayer ? 'is-on' : 'on';
-    const n = await page.evaluate(`document.querySelectorAll('${slideSel}').length`);
+    const n = await page.evaluate(`(() => {
+      const p = window.LessonStudioPlayer;
+      if (p) {
+        const st = typeof p.getState === 'function' ? p.getState() : null;
+        if (st && typeof st.count === 'number' && st.count > 0) return st.count;
+        if (st && typeof st.totalSlides === 'number' && st.totalSlides > 0) return st.totalSlides;
+        if (typeof p.getSlideCount === 'function') {
+          const c = p.getSlideCount();
+          if (c > 0) return c;
+        }
+        if (typeof p.count === 'number' && p.count > 0) return p.count;
+      }
+      const frames = document.querySelectorAll('.ls-pl-frame').length;
+      if (frames > 0) return frames;
+      return document.querySelectorAll('.ls-pl-slide, .slide').length;
+    })()`);
     if (!n) throw new Error('No slides found on target page.');
 
     if (isPlayer) {
       // 1. Keyboard arrow navigation (R-PL3-01)
-      await page.evaluate(`window.LessonStudioPlayer.go(0)`);
+      await page.evaluate(`(() => {
+        const p = window.LessonStudioPlayer;
+        const nav = p && (p.goTo || p.go);
+        if (typeof nav === 'function') nav.call(p, 0);
+        else document.querySelector('.ls-pl-frame[data-k="0"]')?.click();
+      })()`);
       await sleep(200);
       const navRes = await page.evaluate(`(() => {
-        const idx = () => [...document.querySelectorAll('.ls-pl-slide')].findIndex((s) => s.classList.contains('is-on'));
+        const idx = () => {
+          const p = window.LessonStudioPlayer;
+          if (p && typeof p.getState === 'function') {
+            const st = p.getState();
+            if (typeof st?.slideIndex === 'number') return st.slideIndex;
+          }
+          const s = document.querySelector('.ls-pl-slide.is-on, .ls-pl-slide');
+          if (s && s.dataset.index != null) return Number(s.dataset.index);
+          return [...document.querySelectorAll('.ls-pl-slide')].findIndex((el) => el.classList.contains('is-on'));
+        };
         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
         const afterDown = idx();
         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }));
@@ -96,16 +123,22 @@ export async function runLessonInteract({
       );
 
       // 3. Per-slide interactive component checks
+      const activeSlideExpr = `(document.querySelector('.ls-pl-slide.is-on') || document.querySelector('.ls-pl-slide'))`;
       for (let i = 0; i < n; i++) {
         const slideNum = i + 1;
-        await page.evaluate(`window.LessonStudioPlayer.go(${i})`);
-        await sleep(250);
+        await page.evaluate(`(() => {
+          const p = window.LessonStudioPlayer;
+          const nav = p && (p.goTo || p.go);
+          if (typeof nav === 'function') nav.call(p, ${i});
+          else document.querySelector('.ls-pl-frame[data-k="${i}"]')?.click();
+        })()`);
+        await sleep(300);
 
         // 3a. Interactive Image Plate (LS-V6)
-        const hasPlate = await page.evaluate(`Boolean(document.querySelector('.ls-pl-slide.is-on .ls-ip-card'))`);
+        const hasPlate = await page.evaluate(`Boolean(${activeSlideExpr}?.querySelector('.ls-ip-card'))`);
         if (hasPlate) {
           const ip = await page.evaluate(`(() => {
-            const s = document.querySelector('.ls-pl-slide.is-on');
+            const s = ${activeSlideExpr};
             const tips = s.querySelectorAll('.ls-sparkle-tip').length;
             const popXs = s.querySelectorAll('.ls-sparkle-pop-x').length;
             const spBtn = s.querySelector('.ls-sparkle');
@@ -148,10 +181,10 @@ export async function runLessonInteract({
         }
 
         // 3b. 360° Object Turntable (LS-V7)
-        const has360 = await page.evaluate(`Boolean(document.querySelector('.ls-pl-slide.is-on .ls-o360-card'))`);
+        const has360 = await page.evaluate(`Boolean(${activeSlideExpr}?.querySelector('.ls-o360-card'))`);
         if (has360) {
           const o360 = await page.evaluate(`(() => {
-            const s = document.querySelector('.ls-pl-slide.is-on');
+            const s = ${activeSlideExpr};
             const sl = s.querySelector('.ls-o360-slider');
             const readout = s.querySelector('[data-o360-readout]');
             const before = readout?.textContent?.trim() || '';
@@ -166,12 +199,12 @@ export async function runLessonInteract({
         }
 
         // 3c. Interactive diagram or lab controls
-        const hasDiag = await page.evaluate(`Boolean(document.querySelector('.ls-pl-slide.is-on .ls-sl-bleed-diagram, .ls-pl-slide.is-on .ls-folio-plate'))`);
+        const hasDiag = await page.evaluate(`Boolean(${activeSlideExpr}?.querySelector('.ls-sl-bleed-diagram, .ls-folio-plate, .ls-ix-shell, .ls-eq-machine'))`);
         if (hasDiag) {
           const dg = await page.evaluate(`(() => {
-            const s = document.querySelector('.ls-pl-slide.is-on');
+            const s = ${activeSlideExpr};
             let acted = 0;
-            [...s.querySelectorAll('.ls-chip, .ls-toggle-btn')].slice(0, 6).forEach((b) => { b.click(); acted++; });
+            [...s.querySelectorAll('.ls-chip, .ls-ix-chip, .ls-toggle-btn')].slice(0, 6).forEach((b) => { b.click(); acted++; });
             [...s.querySelectorAll('input[type="range"]')].forEach((r) => {
               r.value = String((Number(r.min) + Number(r.max)) / 2);
               r.dispatchEvent(new Event('input', { bubbles: true }));
@@ -185,10 +218,10 @@ export async function runLessonInteract({
         }
 
         // 3d. Screening room brief (R-PL3-03)
-        const hasYt = await page.evaluate(`Boolean(document.querySelector('.ls-pl-slide.is-on .ls-yt-bleed'))`);
+        const hasYt = await page.evaluate(`Boolean(${activeSlideExpr}?.querySelector('.ls-yt-bleed'))`);
         if (hasYt) {
           const yt = await page.evaluate(`(() => {
-            const s = document.querySelector('.ls-pl-slide.is-on');
+            const s = ${activeSlideExpr};
             return {
               overview: Boolean(s.querySelector('.ls-yt-brief-lead')?.textContent?.trim()),
               watchFor: s.querySelectorAll('.ls-yt-brief-list li').length,
@@ -199,10 +232,10 @@ export async function runLessonInteract({
         }
 
         // 3e. Summary finish handoff (R-PL3-05)
-        const hasSummary = await page.evaluate(`Boolean(document.querySelector('.ls-pl-slide.is-on .ls-sl-fieldcard'))`);
+        const hasSummary = await page.evaluate(`Boolean(${activeSlideExpr}?.querySelector('.ls-sl-fieldcard'))`);
         if (hasSummary) {
           const sm = await page.evaluate(`(() => {
-            const s = document.querySelector('.ls-pl-slide.is-on');
+            const s = ${activeSlideExpr};
             return {
               bullets: s.querySelectorAll('.ls-fc-bullets li').length,
               href: s.querySelector('.ls-fc-finish-btn')?.getAttribute('href') || '',

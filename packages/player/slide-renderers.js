@@ -12,6 +12,7 @@
  */
 
 import { resolveAssetUrl } from './spec-adapter.js';
+import { renderTexToHtml, typesetMathInElement } from '../slide-kit/math-format.js';
 
 const SLIDE_REGISTRY = new Map();
 
@@ -33,21 +34,17 @@ export function escapeHtml(str) {
   })[ch]);
 }
 
-/** Typeset inline and display math via local KaTeX auto-render when available. */
+/** Typeset inline and display math via KaTeX when available, or crisp offline HTML fallback. */
 export function typesetMath(root) {
-  if (!root || typeof window === 'undefined' || typeof window.renderMathInElement !== 'function') return;
+  if (!root) return;
   try {
-    window.renderMathInElement(root, {
-      delimiters: [
-        { left: '$$', right: '$$', display: true },
-        { left: '\\(', right: '\\)', display: false },
-      ],
-      throwOnError: false,
-    });
+    typesetMathInElement(root);
   } catch (err) {
-    reportDiagnostic('KATEX_TYPESET_ERROR', 'slide-renderers', err?.message || 'KaTeX render failed', err);
+    reportDiagnostic('KATEX_TYPESET_ERROR', 'slide-renderers', err?.message || 'Math render failed', err);
   }
 }
+
+export { renderTexToHtml };
 
 /** Fit wide display KaTeX equations inside their container without dropping below 12px. */
 export function fitDisplayMath(root) {

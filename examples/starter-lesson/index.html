@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ACOU-101 · Standing Waves &amp; String Harmonics · Acoustic Conservatory</title>
+  <meta name="description" content="Standalone Lesson Studio Proof-of-Concept interactive lesson for ACOU-101: Standing Waves and String Harmonics with custom DESIGN.md theming, ASME diagrams, and interactive labs.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../../packages/player/lesson-player.css">
+  <link rel="stylesheet" href="../../packages/slide-kit/interactive-kit.css">
+  <link id="lsThemeStylesheet" rel="stylesheet" href="./theme.generated.css">
+  <style>
+    @layer ls.player {
+      .ls-starter-theme-bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .ls-starter-theme-lbl {
+        font-family: var(--ls-font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ls-ink-stage-muted);
+      }
+      .ls-starter-theme-select {
+        height: 28px;
+        padding: 0 8px;
+        border: 1px solid var(--ls-stage-line-strong);
+        border-radius: var(--ls-radius-control);
+        background: var(--ls-surface-stage-hi);
+        color: var(--ls-ink-stage);
+        font-family: var(--ls-font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .ls-starter-theme-select:focus-visible {
+        outline: 2px solid var(--ls-accent-highlight);
+        outline-offset: 2px;
+      }
+      .ls-starter-error-wrap {
+        padding: 24px;
+      }
+      @media (max-width: 720px) {
+        .ls-starter-theme-lbl {
+          display: none;
+        }
+      }
+    }
+  </style>
+</head>
+<body class="ls-player-body">
+  <div id="lsPlayer" class="ls-player" data-scene="none"></div>
+
+  <script type="module">
+    import { mountLessonPlayer, setTheme } from '../../packages/player/lesson-player.js';
+    import { specToPlayerManifest } from '../../packages/player/spec-adapter.js';
+    import { HARMONIC_NODE_DIAGRAM } from './diagrams/harmonic-node-diagram.js';
+
+    const THEME_OPTIONS = [
+      { value: 'design-md', label: 'Acoustic Conservatory (DESIGN.md)' },
+      { value: 'editorial-monograph', label: 'Editorial Monograph' },
+      { value: 'blueprint-technical', label: 'Blueprint Technical' },
+      { value: 'clean-studio', label: 'Clean Studio' },
+    ];
+    const VALID_THEME_VALUES = new Set(THEME_OPTIONS.map((t) => t.value));
+    const DESIGN_MD_CSS_HREF = new URL('./theme.generated.css', window.location.href).href;
+
+    const rootEl = document.getElementById('lsPlayer');
+
+    function applyThemeChoice(themeKey, { updateUrl = false } = {}) {
+      const safeKey = VALID_THEME_VALUES.has(themeKey) ? themeKey : 'design-md';
+      if (safeKey === 'design-md') {
+        setTheme(DESIGN_MD_CSS_HREF, rootEl, 'design-md');
+      } else {
+        setTheme(safeKey, rootEl);
+      }
+      const sel = rootEl.querySelector('#lsThemeSelect');
+      if (sel && sel.value !== safeKey) {
+        sel.value = safeKey;
+      }
+      if (updateUrl && window.history?.replaceState) {
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('theme', safeKey);
+        window.history.replaceState(null, '', nextUrl.pathname + nextUrl.search + nextUrl.hash);
+      }
+      return safeKey;
+    }
+
+    function attachTopBarThemeSwitcher(activeTheme) {
+      const topRight = rootEl.querySelector('.ls-pl-top-right');
+      if (!topRight || topRight.querySelector('#lsThemeSelect')) return;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'ls-starter-theme-bar';
+
+      const lbl = document.createElement('label');
+      lbl.className = 'ls-starter-theme-lbl';
+      lbl.htmlFor = 'lsThemeSelect';
+      lbl.textContent = 'Theme';
+
+      const select = document.createElement('select');
+      select.id = 'lsThemeSelect';
+      select.className = 'ls-starter-theme-select';
+      select.setAttribute('aria-label', 'Preview visual theme');
+
+      for (const opt of THEME_OPTIONS) {
+        const el = document.createElement('option');
+        el.value = opt.value;
+        el.textContent = opt.label;
+        if (opt.value === activeTheme) el.selected = true;
+        select.appendChild(el);
+      }
+      select.value = activeTheme;
+
+      select.addEventListener('change', () => {
+        applyThemeChoice(select.value, { updateUrl: true });
+      });
+
+      wrap.append(lbl, select);
+      topRight.prepend(wrap);
+    }
+
+    async function bootStarterLesson() {
+      const params = new URLSearchParams(window.location.search);
+      const initialTheme = applyThemeChoice((params.get('theme') || 'design-md').trim());
+
+      const [cfgRes, specRes] = await Promise.all([
+        fetch('./domain.config.json'),
+        fetch('./spec.json'),
+      ]);
+      if (!cfgRes.ok) {
+        throw new Error(`Unable to load domain.config.json (HTTP ${cfgRes.status}).`);
+      }
+      if (!specRes.ok) {
+        throw new Error(`Unable to load spec.json (HTTP ${specRes.status}).`);
+      }
+
+      const [config, spec] = await Promise.all([cfgRes.json(), specRes.json()]);
+      const manifest = specToPlayerManifest(spec, {
+        config,
+        diagramMap: {
+          'harmonic-node': HARMONIC_NODE_DIAGRAM,
+        },
+      });
+      // Keep starter home link self-contained inside this standalone example
+      manifest.hubUrl = './index.html?slide=1';
+      manifest.quizUrl = './index.html?slide=10';
+
+      const player = mountLessonPlayer(rootEl, manifest, config);
+      attachTopBarThemeSwitcher(initialTheme);
+      applyThemeChoice(initialTheme);
+      window.LessonStudioPlayer = player;
+      window.LessonStudioApplyTheme = applyThemeChoice;
+    }
+
+    bootStarterLesson().catch((err) => {
+      console.error('[LessonStudio]', {
+        code: 'STARTER_BOOT_FAILED',
+        component: 'examples/starter-lesson/index.html',
+        detail: err?.message || String(err),
+      });
+      rootEl.innerHTML = `
+        <main class="ls-pl-main ls-starter-error-wrap">
+          <div class="ls-sl-diag-error" role="alert">
+            <strong>Starter lesson failed to load</strong>
+            <p><code>STARTER_BOOT_FAILED</code></p>
+            <p>${String(err?.message || 'Unable to load ACOU-101 specification.').replace(/[<>&"]/g, '')}</p>
+          </div>
+        </main>
+      `;
+    });
+  </script>
+</body>
+</html>

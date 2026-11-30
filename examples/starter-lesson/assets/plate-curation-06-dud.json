@@ -1,0 +1,11 @@
+{
+  "file": "plate-curation-06-dud.png",
+  "title": "Concert-Hall Reverberation Decay (RT60)",
+  "maker": "Architectural Acoustics Survey Archive",
+  "date": "2026",
+  "medium": "Spruce vellum room-decay plot (1200 × 800 PNG)",
+  "archive": "Lesson Studio Starter Example (ACOU-101)",
+  "license": "CC0-1.0 (Generated Engineering Plate)",
+  "synthetic": true,
+  "description": "Measured Sabine wall-absorption reverberation decay curve inside a 1,800-seat hall after source cutoff."
+}

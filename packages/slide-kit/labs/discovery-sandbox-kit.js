@@ -34,6 +34,15 @@ function fmtNum(value, decimals = 1) {
   return `${neg ? '−' : ''}${Math.abs(rounded).toFixed(decimals)}`;
 }
 
+const SUBSCRIPT_MAP = {
+  0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄',
+  5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉', n: 'ₙ',
+};
+
+function subDigit(value) {
+  return String(value ?? '').replace(/[0-9n]/g, (ch) => SUBSCRIPT_MAP[ch] || ch);
+}
+
 function logDiagnostic(code, detail) {
   if (typeof console !== 'undefined' && typeof console.error === 'function') {
     console.error('[LS-I3 discovery-sandbox]', {
@@ -78,6 +87,10 @@ function ensureStyles() {
   .ls-ix-shell {
     display: flex;
     flex-direction: column;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
     border: 1px solid var(--ls-ink-rule, #D2D2CC);
     border-radius: var(--ls-radius-sharp, 2px);
     background: var(--ls-surface-paper, #F6F6F3);
@@ -85,12 +98,13 @@ function ensureStyles() {
     overflow: hidden;
   }
   .ls-ix-head {
+    flex: 0 0 auto;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 8px 16px;
-    padding: 10px 16px;
+    gap: 6px 14px;
+    padding: 8px 16px;
     border-bottom: 1px solid var(--ls-ink-rule, #D2D2CC);
     background: var(--ls-surface-paper-2, #EAEAE5);
   }
@@ -121,17 +135,18 @@ function ensureStyles() {
     font-variant-numeric: tabular-nums;
   }
   .ls-ix-missions {
+    flex: 0 0 auto;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 16px;
-    padding: 8px 16px;
+    gap: 6px 14px;
+    padding: 6px 16px;
     border-bottom: 1px solid var(--ls-ink-rule, #D2D2CC);
     background: var(--ls-surface-paper, #F6F6F3);
   }
   .ls-ix-mission {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     font-family: var(--ls-font-display, "Archivo", system-ui, sans-serif);
     font-size: 12.5px;
     color: var(--ls-ink-paper-2, #524E46);
@@ -140,8 +155,8 @@ function ensureStyles() {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 20px;
-    height: 20px;
+    width: 19px;
+    height: 19px;
     border: 1px solid var(--ls-ink-paper-3, #645E55);
     border-radius: var(--ls-radius-sharp, 2px);
     font-family: var(--ls-font-mono, ui-monospace, "SF Mono", Menlo, monospace);
@@ -160,16 +175,35 @@ function ensureStyles() {
     color: var(--ls-surface-paper, #F6F6F3);
   }
   .ls-ix-sandbox-stage {
+    flex: 1 1 0;
+    min-height: 0;
     position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
     background: var(--ls-surface-plate, #F4EFE4);
     border-bottom: 1px solid var(--ls-ink-rule, #D2D2CC);
   }
   .ls-ix-sandbox-svg {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    max-height: 100%;
     user-select: none;
     touch-action: none;
+  }
+  @media (max-width: 720px) {
+    .ls-ix-shell {
+      height: auto;
+      max-height: none;
+      overflow-y: auto;
+    }
+    .ls-ix-sandbox-stage {
+      flex: 0 0 auto;
+      min-height: 220px;
+      aspect-ratio: 16 / 9;
+    }
   }
   .ls-dm-handle {
     cursor: grab;
@@ -189,6 +223,7 @@ function ensureStyles() {
     stroke-opacity: 1;
   }
   .ls-ix-telemetry {
+    flex: 0 0 auto;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
     border-bottom: 1px solid var(--ls-ink-rule, #D2D2CC);
@@ -197,8 +232,8 @@ function ensureStyles() {
   .ls-ix-metric {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding: 8px 14px;
+    gap: 1px;
+    padding: 6px 12px;
     border-right: 1px solid var(--ls-ink-rule, #D2D2CC);
     min-width: 0;
   }
@@ -212,22 +247,23 @@ function ensureStyles() {
   }
   .ls-ix-metric-val {
     font-family: var(--ls-font-mono, ui-monospace, "SF Mono", Menlo, monospace);
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
     color: var(--ls-ink-paper, #191816);
     font-variant-numeric: tabular-nums;
   }
   .ls-ix-insight {
+    flex: 0 0 auto;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 6px 12px;
-    padding: 8px 16px;
+    gap: 6px 10px;
+    padding: 6px 16px;
     border-bottom: 1px solid var(--ls-ink-rule, #D2D2CC);
     background: var(--ls-surface-paper-2, #EAEAE5);
     font-family: var(--ls-font-body, "Literata", Georgia, serif);
-    font-size: 13.5px;
-    line-height: 1.45;
+    font-size: 13px;
+    line-height: 1.4;
     color: var(--ls-ink-paper, #191816);
   }
   .ls-ix-insight-tag {
@@ -240,12 +276,13 @@ function ensureStyles() {
     color: var(--ls-semantic-ok-paper, #1F5E32);
   }
   .ls-ix-rack {
+    flex: 0 0 auto;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px 14px;
-    padding: 10px 16px;
+    gap: 8px 12px;
+    padding: 8px 16px;
     background: var(--ls-surface-paper, #F6F6F3);
   }
   .ls-ix-rack-group {
@@ -322,6 +359,37 @@ function ensureStyles() {
     }
   }
   @media (max-width: 680px) {
+    .ls-ix-sandbox-stage {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      min-height: 290px;
+      justify-content: flex-start;
+    }
+    .ls-ix-sandbox-stage svg {
+      min-width: 640px;
+      height: auto;
+      aspect-ratio: 960 / 430;
+    }
+    .ls-ix-rack-group {
+      width: 100%;
+    }
+    .ls-ix-chips {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+      gap: 0;
+    }
+    .ls-ix-chip {
+      border-right: 1px solid var(--ls-ink-rule, #D2D2CC);
+      border-bottom: 1px solid var(--ls-ink-rule, #D2D2CC);
+      text-align: center;
+    }
+    .ls-ix-chip:nth-child(2n) {
+      border-right: 0;
+    }
+    .ls-ix-chip:nth-last-child(-n+2) {
+      border-bottom: 0;
+    }
     .ls-ix-chip,
     .ls-ix-btn {
       min-height: 44px;
@@ -433,7 +501,7 @@ export function solveStandingWaveString({
   const bridgeX = STRING_BENCH.NUT_X + L * STRING_BENCH.PX_PER_M;
   const obstacleX = STRING_BENCH.NUT_X + obstacleXM * STRING_BENCH.PX_PER_M;
   const tensionNorm = (T - STRING_BENCH.MIN_T) / (STRING_BENCH.MAX_T - STRING_BENCH.MIN_T);
-  const weightY = 236 + tensionNorm * 116;
+  const weightY = 232 + tensionNorm * 96;
 
   return {
     lengthM: L,
@@ -503,6 +571,7 @@ export function registerSandboxPreset(id, presetSpec) {
     viewBox: presetSpec.viewBox || { w: 960, h: 430 },
     pxPerUnit: Number(presetSpec.pxPerUnit) || 550,
     unitLabel: presetSpec.unitLabel || 'm',
+    availableTools: Array.isArray(presetSpec.availableTools) ? [...presetSpec.availableTools] : null,
     defaultState: { ...(presetSpec.defaultState || {}) },
     layers: Array.isArray(presetSpec.layers) ? presetSpec.layers.map((l) => ({ ...l })) : [],
     controls: Array.isArray(presetSpec.controls) ? presetSpec.controls.map((c) => ({ ...c })) : [],
@@ -548,16 +617,16 @@ function renderDmHandleMarkup({
   fillVar = 'var(--ls-accent-highlight, #E4A545)',
 }) {
   const arrowLeft = axis === 'x' || axis === 'xy'
-    ? `<path d="M ${(x - r - 8).toFixed(1)},${y.toFixed(1)} l 4,-3 v 6 z" fill="var(--ls-diagram-vellum-accent, #8C4A06)" opacity="0.85"/>`
+    ? `<path d="M ${(x - r - 10).toFixed(1)},${y.toFixed(1)} l 5.5,-3.8 v 7.6 z" fill="var(--ls-diagram-vellum-ink, #191816)" stroke="var(--ls-surface-plate, #F4EFE4)" stroke-width="1.2" paint-order="stroke"/>`
     : '';
   const arrowRight = axis === 'x' || axis === 'xy'
-    ? `<path d="M ${(x + r + 8).toFixed(1)},${y.toFixed(1)} l -4,-3 v 6 z" fill="var(--ls-diagram-vellum-accent, #8C4A06)" opacity="0.85"/>`
+    ? `<path d="M ${(x + r + 10).toFixed(1)},${y.toFixed(1)} l -5.5,-3.8 v 7.6 z" fill="var(--ls-diagram-vellum-ink, #191816)" stroke="var(--ls-surface-plate, #F4EFE4)" stroke-width="1.2" paint-order="stroke"/>`
     : '';
   const arrowUp = axis === 'y' || axis === 'xy'
-    ? `<path d="M ${x.toFixed(1)},${(y - r - 8).toFixed(1)} l -3,4 h 6 z" fill="var(--ls-diagram-vellum-accent, #8C4A06)" opacity="0.85"/>`
+    ? `<path d="M ${x.toFixed(1)},${(y - r - 10).toFixed(1)} l -3.8,5.5 h 7.6 z" fill="var(--ls-diagram-vellum-ink, #191816)" stroke="var(--ls-surface-plate, #F4EFE4)" stroke-width="1.2" paint-order="stroke"/>`
     : '';
   const arrowDown = axis === 'y' || axis === 'xy'
-    ? `<path d="M ${x.toFixed(1)},${(y + r + 8).toFixed(1)} l -3,-4 h 6 z" fill="var(--ls-diagram-vellum-accent, #8C4A06)" opacity="0.85"/>`
+    ? `<path d="M ${x.toFixed(1)},${(y + r + 10).toFixed(1)} l -3.8,-5.5 h 7.6 z" fill="var(--ls-diagram-vellum-ink, #191816)" stroke="var(--ls-surface-plate, #F4EFE4)" stroke-width="1.2" paint-order="stroke"/>`
     : '';
 
   return `
@@ -582,22 +651,25 @@ function renderDmHandleMarkup({
 }
 
 function renderPocketRuler(tool, pxPerUnit, unitLabel) {
-  const w = 275; // 0.50 m at 550 px/m
+  const spanW = 275; // 0.50 m at 550 px/m
+  const padL = 12;
+  const padR = 34;
+  const w = spanW + padL + padR;
   const h = 38;
   const x = tool.x;
   const y = tool.y;
   const majorStepPx = pxPerUnit * 0.1; // every 0.10 unit (10 cm)
   const ticks = [];
-  const count = Math.floor(w / (majorStepPx / 2));
+  const count = Math.floor(spanW / (majorStepPx / 2));
   for (let i = 0; i <= count; i += 1) {
-    const tx = x + i * (majorStepPx / 2);
+    const tx = x + padL + i * (majorStepPx / 2);
     const isMajor = i % 2 === 0;
     const th = isMajor ? 14 : 8;
     ticks.push(`<line x1="${tx.toFixed(1)}" y1="${y}" x2="${tx.toFixed(1)}" y2="${y + th}" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="${isMajor ? 1.2 : 0.75}"/>`);
     if (isMajor) {
       const val = (i / 2) * 0.1;
       const lbl = unitLabel === 'm' ? `${Math.round(val * 100)}` : val.toFixed(1);
-      ticks.push(`<text x="${tx.toFixed(1)}" y="${y + 28}" text-anchor="middle" font-family="var(--ls-font-mono, monospace)" font-size="11" fill="var(--ls-diagram-vellum-ink, #191816)">${lbl}</text>`);
+      ticks.push(`<text x="${tx.toFixed(1)}" y="${y + 29}" text-anchor="middle" font-family="var(--ls-font-mono, monospace)" font-size="11" font-weight="600" fill="var(--ls-diagram-vellum-ink, #191816)">${lbl}</text>`);
     }
   }
   const suffix = unitLabel === 'm' ? 'cm' : unitLabel;
@@ -606,10 +678,10 @@ function renderPocketRuler(tool, pxPerUnit, unitLabel) {
       aria-label="Calibrated pocket ruler" aria-valuemin="0" aria-valuemax="960" aria-valuenow="${Math.round(x)}"
       aria-valuetext="Ruler at x=${Math.round(x)}">
       <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2"
-        fill="var(--ls-surface-plate-edge, #E8E0CC)" fill-opacity="0.94"
+        fill="var(--ls-surface-plate-edge, #E8E0CC)" fill-opacity="0.95"
         stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.3"/>
       ${ticks.join('')}
-      <text x="${x + w - 8}" y="${y + 28}" text-anchor="end" font-family="var(--ls-font-mono, monospace)" font-size="11" font-weight="700" fill="var(--ls-diagram-vellum-accent, #8C4A06)">${escHtml(suffix)}</text>
+      <text x="${x + w - 9}" y="${y + 29}" text-anchor="end" font-family="var(--ls-font-mono, monospace)" font-size="11" font-weight="700" fill="var(--ls-diagram-vellum-accent, #8C4A06)">${escHtml(suffix)}</text>
     </g>
   `;
 }
@@ -651,8 +723,12 @@ function renderPocketProtractor(tool) {
 function renderPocketProbe(tool, reading) {
   const px = tool.x;
   const py = tool.y;
-  const boxX = clamp(px + 22, 16, 754);
-  const boxY = clamp(py - 56, 16, 344);
+  // Place readout card cleanly in the upper open sky band or left-offset when near the right bridge
+  const placeLeft = px > 540;
+  const boxX = clamp(placeLeft ? px - 216 : px + 26, 26, 740);
+  const boxY = clamp(py < 180 ? py + 34 : 32, 24, 344);
+  const anchorX = placeLeft ? boxX + 190 : boxX;
+  const anchorY = boxY + 29;
   return `
     <g class="ls-dm-handle" data-dm-handle="tool-probe" tabindex="0" role="slider"
       aria-label="Calibrated pocket probe meter" aria-valuemin="0" aria-valuemax="960" aria-valuenow="${Math.round(px)}"
@@ -661,7 +737,7 @@ function renderPocketProbe(tool, reading) {
       <circle cx="${px}" cy="${py}" r="11" fill="none" stroke="var(--ls-accent-secondary, #1E63B0)" stroke-width="1.8"/>
       <line x1="${px - 16}" y1="${py}" x2="${px + 16}" y2="${py}" stroke="var(--ls-accent-secondary, #1E63B0)" stroke-width="1.1"/>
       <line x1="${px}" y1="${py - 16}" x2="${px}" y2="${py + 16}" stroke="var(--ls-accent-secondary, #1E63B0)" stroke-width="1.1"/>
-      <line x1="${px + 10}" y1="${py - 8}" x2="${boxX}" y2="${boxY + 28}" stroke="var(--ls-accent-secondary, #1E63B0)" stroke-width="1.1" stroke-dasharray="3 2"/>
+      <line x1="${px}" y1="${py - 11}" x2="${anchorX}" y2="${anchorY}" stroke="var(--ls-accent-secondary, #1E63B0)" stroke-width="1.1" stroke-dasharray="3 2"/>
       <rect x="${boxX}" y="${boxY}" width="190" height="58" rx="2"
         fill="var(--ls-surface-stage, #111110)" stroke="var(--ls-accent-highlight, #E4A545)" stroke-width="1.2"/>
       <text x="${boxX + 10}" y="${boxY + 18}" font-family="var(--ls-font-mono, monospace)" font-size="11.5" font-weight="700" fill="var(--ls-accent-highlight, #E4A545)">${escHtml(reading.zone || 'PROBE')}</text>
@@ -682,6 +758,7 @@ const STANDING_WAVE_PRESET = {
   viewBox: { w: 960, h: 430 },
   pxPerUnit: STRING_BENCH.PX_PER_M,
   unitLabel: 'm',
+  availableTools: ['ruler', 'probe'],
   defaultState: {
     lengthM: 0.65,
     tensionN: 64,
@@ -735,7 +812,7 @@ const STANDING_WAVE_PRESET = {
     {
       id: 'sw-m2',
       label: 'Raise tension T ≥ 200 N to accelerate wave speed',
-      insight: 'Wave speed scales as v = √(T/μ): quadrupling tension doubles both wave speed and harmonic frequency f_n.',
+      insight: 'Wave speed scales as v = √(T/μ): quadrupling tension doubles both wave speed and harmonic frequency fₙ.',
       check: (st) => st.tensionN >= 200,
     },
     {
@@ -775,7 +852,7 @@ const STANDING_WAVE_PRESET = {
       max: STRING_BENCH.MAX_T,
       step: 4,
       fromPoint: (pt, state) => {
-        const norm = clamp((pt.y - 236) / 116, 0, 1);
+        const norm = clamp((pt.y - 256) / 96, 0, 1);
         const t = STRING_BENCH.MIN_T + norm * (STRING_BENCH.MAX_T - STRING_BENCH.MIN_T);
         return {
           ...state,
@@ -807,11 +884,12 @@ const STANDING_WAVE_PRESET = {
   ],
   sampleProbe: (state, sol, pt, phaseRad) => {
     const xM = (pt.x - STRING_BENCH.NUT_X) / STRING_BENCH.PX_PER_M;
+    const fSub = `f${subDigit(sol.harmonic)}`;
     const onString = xM >= 0 && xM <= sol.lengthM && Math.abs(pt.y - STRING_BENCH.STRING_Y) <= 115;
     if (!onString) {
       return {
         zone: 'OFF STRING',
-        primary: `f_${sol.harmonic} = ${fmtNum(sol.frequencyHz, 1)} Hz`,
+        primary: `${fSub} = ${fmtNum(sol.frequencyHz, 1)} Hz`,
         secondary: 'Move reticle over vibrating span',
         summary: `Probe off string; harmonic frequency ${fmtNum(sol.frequencyHz, 1)} Hz`,
       };
@@ -824,7 +902,7 @@ const STANDING_WAVE_PRESET = {
     return {
       zone,
       primary: `Amp ${fmtNum(env, 1)} mm · y ${fmtNum(disp, 1)} mm`,
-      secondary: `f_${sol.harmonic} ${fmtNum(sol.frequencyHz, 1)} Hz · λ ${fmtNum(sol.wavelengthM, 2)} m`,
+      secondary: `${fSub} ${fmtNum(sol.frequencyHz, 1)} Hz · λ ${fmtNum(sol.wavelengthM, 2)} m`,
       summary: `${zone}, envelope amplitude ${fmtNum(env, 1)} mm, frequency ${fmtNum(sol.frequencyHz, 1)} Hz`,
     };
   },
@@ -832,28 +910,36 @@ const STANDING_WAVE_PRESET = {
     { label: 'Length L', value: `${fmtNum(sol.lengthM, 2)} m` },
     { label: 'Tension T', value: `${fmtNum(sol.tensionN, 0)} N` },
     { label: 'Wave speed v', value: `${fmtNum(sol.waveSpeedMs, 1)} m/s` },
-    { label: `Frequency f_${sol.harmonic}`, value: `${fmtNum(sol.frequencyHz, 1)} Hz` },
-    { label: 'Wavelength λ', value: `${fmtNum(sol.wavelengthM, 2)} m` },
+    { label: `Frequency f${subDigit(sol.harmonic)}`, value: `${fmtNum(sol.frequencyHz, 1)} Hz` },
+    { label: `Wavelength λ${subDigit(sol.harmonic)}`, value: `${fmtNum(sol.wavelengthM, 2)} m` },
     { label: 'Retention', value: `${Math.round(sol.dampingRetention * 100)}%` },
   ],
   statusText: (_state, sol) => (
-    `n = ${sol.harmonic} · L = ${fmtNum(sol.lengthM, 2)} m · T = ${fmtNum(sol.tensionN, 0)} N · f = ${fmtNum(sol.frequencyHz, 1)} Hz`
+    `n = ${sol.harmonic} · L = ${fmtNum(sol.lengthM, 2)} m · T = ${fmtNum(sol.tensionN, 0)} N · f${subDigit(sol.harmonic)} = ${fmtNum(sol.frequencyHz, 1)} Hz`
   ),
   renderBench: ({ state, solved, layers, phaseRad, activeDrag }) => {
     const { W, H, NUT_X, STRING_Y, PX_PER_M, PX_PER_MM_AMP } = STRING_BENCH;
     const bx = solved.bench.bridgeX;
     const spanPx = bx - NUT_X;
-    const pulleyX = 850;
+    const pulleyX = 846;
+    const pulleyR = 16;
+    const pulleyCY = STRING_Y + pulleyR;
+    const wireDropX = pulleyX + pulleyR;
     const weightY = solved.bench.weightY;
+    const fSub = `f${subDigit(solved.harmonic)}`;
+    const railTopY = 316;
+    const railH = 16;
+    const halo = 'stroke="var(--ls-surface-plate, #F4EFE4)" stroke-width="4.2" stroke-linejoin="round" paint-order="stroke"';
 
-    // Build gridlines & scale ruler along bench bed
+    // Build gridlines & scale ruler along machined bench bed
     const bedTicks = [];
-    for (let cm = 0; cm <= 120; cm += 10) {
+    for (let cm = 0; cm <= 120; cm += 5) {
       const tx = NUT_X + (cm / 100) * PX_PER_M;
       const major = cm % 20 === 0;
+      const mid = cm % 10 === 0 && !major;
       bedTicks.push(`
-        <line x1="${tx.toFixed(1)}" y1="330" x2="${tx.toFixed(1)}" y2="${major ? 344 : 338}" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="${major ? 1.1 : 0.7}" opacity="0.65"/>
-        ${major ? `<text x="${tx.toFixed(1)}" y="360" text-anchor="middle" font-family="var(--ls-font-mono, monospace)" font-size="11.5" fill="var(--ls-ink-paper-2, #524E46)">${(cm / 100).toFixed(1)} m</text>` : ''}
+        <line x1="${tx.toFixed(1)}" y1="${railTopY + railH}" x2="${tx.toFixed(1)}" y2="${railTopY + railH + (major ? 12 : mid ? 8 : 5)}" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="${major ? 1.15 : 0.7}" opacity="${major ? 0.78 : 0.55}"/>
+        ${major ? `<text x="${tx.toFixed(1)}" y="${railTopY + railH + 28}" text-anchor="middle" font-family="var(--ls-font-mono, monospace)" font-size="11.5" font-weight="600" fill="var(--ls-diagram-vellum-ink, #191816)">${(cm / 100).toFixed(1)} m</text>` : ''}
       `);
     }
 
@@ -921,16 +1007,17 @@ const STANDING_WAVE_PRESET = {
       velocityMarkup = arrows.join('');
     }
 
-    // Node & antinode markers
+    // Node & antinode markers (interior nodes placed below string so upper Finger handle never overlaps N₁)
     let nodesMarkup = '';
     if (layers.nodes) {
       const nDots = solved.nodePositionsM.map((nx, idx) => {
         const sx = NUT_X + nx * PX_PER_M;
         const isInterior = idx > 0 && idx < solved.nodePositionsM.length - 1;
         return `
-          <circle cx="${sx.toFixed(1)}" cy="${STRING_Y}" r="${isInterior ? 5.5 : 4.2}"
+          ${isInterior ? `<line x1="${sx.toFixed(1)}" y1="${STRING_Y + 7}" x2="${sx.toFixed(1)}" y2="${STRING_Y + 20}" stroke="var(--ls-accent-primary, #C41E25)" stroke-width="0.95" stroke-dasharray="2 2" opacity="0.65"/>` : ''}
+          <circle cx="${sx.toFixed(1)}" cy="${STRING_Y}" r="${isInterior ? 5.2 : 4.0}"
             fill="var(--ls-surface-plate, #F4EFE4)" stroke="var(--ls-accent-primary, #C41E25)" stroke-width="2"/>
-          ${isInterior ? `<text x="${sx.toFixed(1)}" y="${STRING_Y - 12}" text-anchor="middle" font-family="var(--ls-font-mono, monospace)" font-size="11.5" font-weight="700" fill="var(--ls-accent-primary, #C41E25)">N</text>` : ''}
+          ${isInterior ? `<text x="${sx.toFixed(1)}" y="${STRING_Y + 34}" text-anchor="middle" font-family="var(--ls-font-mono, monospace)" font-size="12" font-weight="700" fill="var(--ls-accent-primary, #C41E25)" ${halo}>N${subDigit(idx)}</text>` : ''}
         `;
       }).join('');
       const aDots = solved.antinodePositionsM.map((ax) => {
@@ -939,8 +1026,8 @@ const STANDING_WAVE_PRESET = {
         return `
           <line x1="${sx.toFixed(1)}" y1="${(STRING_Y - envPx).toFixed(1)}" x2="${sx.toFixed(1)}" y2="${(STRING_Y + envPx).toFixed(1)}"
             stroke="var(--ls-diagram-vellum-tertiary, #336355)" stroke-width="1.1" stroke-dasharray="2 2" opacity="0.6"/>
-          <text x="${sx.toFixed(1)}" y="${(STRING_Y - Math.max(20, envPx + 10)).toFixed(1)}" text-anchor="middle"
-            font-family="var(--ls-font-mono, monospace)" font-size="11.5" font-weight="700" fill="var(--ls-diagram-vellum-tertiary, #336355)">A</text>
+          <text x="${sx.toFixed(1)}" y="${(STRING_Y - Math.max(22, envPx + 12)).toFixed(1)}" text-anchor="middle"
+            font-family="var(--ls-font-mono, monospace)" font-size="12" font-weight="700" fill="var(--ls-diagram-vellum-tertiary, #336355)" ${halo}>A</text>
         `;
       }).join('');
       nodesMarkup = aDots + nDots;
@@ -952,11 +1039,11 @@ const STANDING_WAVE_PRESET = {
       const ox = solved.bench.obstacleX;
       const pct = Math.round(solved.dampingRetention * 100);
       obstacleMarkup = `
-        <line x1="${ox.toFixed(1)}" y1="68" x2="${ox.toFixed(1)}" y2="${STRING_Y - 6}"
+        <line x1="${ox.toFixed(1)}" y1="74" x2="${ox.toFixed(1)}" y2="${STRING_Y - 6}"
           stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="3.2" stroke-linecap="round"/>
-        <rect x="${(ox - 54).toFixed(1)}" y="44" width="108" height="24" rx="2"
+        <rect x="${(ox - 54).toFixed(1)}" y="50" width="108" height="24" rx="2"
           fill="var(--ls-surface-stage, #111110)" stroke="var(--ls-accent-highlight, #E4A545)" stroke-width="1"/>
-        <text x="${ox.toFixed(1)}" y="60" text-anchor="middle" font-family="var(--ls-font-mono, monospace)" font-size="11.5" font-weight="700" fill="var(--ls-ink-stage, #ECE6DA)">Finger · ${pct}%</text>
+        <text x="${ox.toFixed(1)}" y="66" text-anchor="middle" font-family="var(--ls-font-mono, monospace)" font-size="11.5" font-weight="700" fill="var(--ls-ink-stage, #ECE6DA)">Finger · ${pct}%</text>
         ${renderDmHandleMarkup({
           id: 'obstacle',
           x: ox,
@@ -974,30 +1061,105 @@ const STANDING_WAVE_PRESET = {
       `;
     }
 
-    return `
-      <!-- Double-ruled engraved plate border -->
-      <rect x="10" y="10" width="${W - 20}" height="${H - 20}" fill="none" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.6"/>
-      <rect x="18" y="18" width="${W - 36}" height="${H - 36}" fill="none" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="0.7" opacity="0.65"/>
+    // Turned-brass hanging cylindrical tension weight geometry
+    const wtW = 42;
+    const wtH = 44;
+    const wtLeft = wireDropX - wtW / 2;
+    const wtRight = wireDropX + wtW / 2;
+    const wtBot = weightY + wtH;
 
-      <!-- Bench rail & metric scale -->
-      <rect x="88" y="318" width="710" height="12" fill="var(--ls-surface-plate-edge, #E8E0CC)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.2"/>
+    return `
+      <defs>
+        <pattern id="ls-sb-border-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="7" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-opacity="0.22" stroke-width="0.85"/>
+        </pattern>
+        <pattern id="ls-sb-bench-grain" width="10" height="6" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="3" x2="10" y2="3" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-opacity="0.09" stroke-width="0.7"/>
+        </pattern>
+      </defs>
+
+      <!-- Mitered 45° hatched double-rule ASME plate border -->
+      <path d="M 10,10 H ${W - 10} V ${H - 10} H 10 Z M 19,19 V ${H - 19} H ${W - 19} V 19 Z"
+        fill="url(#ls-sb-border-hatch)" fill-rule="evenodd"/>
+      <rect x="10" y="10" width="9" height="9" fill="var(--ls-surface-plate-edge, #E8E0CC)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="0.75"/>
+      <rect x="${W - 19}" y="10" width="9" height="9" fill="var(--ls-surface-plate-edge, #E8E0CC)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="0.75"/>
+      <rect x="10" y="${H - 19}" width="9" height="9" fill="var(--ls-surface-plate-edge, #E8E0CC)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="0.75"/>
+      <rect x="${W - 19}" y="${H - 19}" width="9" height="9" fill="var(--ls-surface-plate-edge, #E8E0CC)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="0.75"/>
+      <rect x="10" y="10" width="${W - 20}" height="${H - 20}" fill="none" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.6"/>
+      <rect x="19" y="19" width="${W - 38}" height="${H - 38}" fill="none" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="0.75" opacity="0.72"/>
+
+      <!-- Machined acoustic bench rail & recessed metric scale -->
+      <path d="M 74,${railTopY} H 826 L 832,${railTopY + 5} V ${railTopY + railH} H 68 V ${railTopY + 5} Z"
+        fill="var(--ls-surface-plate-edge, #E8E0CC)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.35"/>
+      <rect x="74" y="${railTopY + 4}" width="752" height="${railH - 7}" fill="url(#ls-sb-bench-grain)"/>
+      <line x1="72" y1="${railTopY + 3}" x2="828" y2="${railTopY + 3}" stroke="var(--ls-surface-paper, #F6F6F3)" stroke-width="1.1" opacity="0.65"/>
+      <circle cx="84" cy="${railTopY + 8}" r="2.2" fill="var(--ls-diagram-vellum-ink, #191816)" opacity="0.65"/>
+      <circle cx="816" cy="${railTopY + 8}" r="2.2" fill="var(--ls-diagram-vellum-ink, #191816)" opacity="0.65"/>
       ${bedTicks.join('')}
 
       <!-- Equilibrium axis -->
-      <line x1="${NUT_X}" y1="${STRING_Y}" x2="${pulleyX}" y2="${STRING_Y}" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.35"/>
+      <line x1="${NUT_X}" y1="${STRING_Y}" x2="${pulleyX}" y2="${STRING_Y}" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="0.9" stroke-dasharray="6 3 1.5 3" opacity="0.4"/>
 
-      <!-- Fixed nut anchor (x = 0) -->
-      <rect x="${NUT_X - 18}" y="${STRING_Y - 34}" width="18" height="${318 - (STRING_Y - 34)}" fill="var(--ls-surface-plate-edge, #E8E0CC)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.4"/>
-      <polygon points="${NUT_X},${STRING_Y} ${NUT_X - 8},${STRING_Y + 14} ${NUT_X + 8},${STRING_Y + 14}" fill="var(--ls-diagram-vellum-ink, #191816)"/>
-      <text x="${NUT_X}" y="388" text-anchor="middle" font-family="var(--ls-font-display, sans-serif)" font-size="12" font-weight="700" fill="var(--ls-ink-paper-2, #524E46)">Fixed nut</text>
+      <!-- Chamfered machined brass nut anchor (x = 0) -->
+      <g class="ls-sb-nut">
+        <!-- Flanged mounting baseplate -->
+        <path d="M ${NUT_X - 24},${railTopY} H ${NUT_X + 18} V ${railTopY - 7} L ${NUT_X + 14},${railTopY - 11} H ${NUT_X - 20} L ${NUT_X - 24},${railTopY - 7} Z"
+          fill="var(--ls-surface-plate-edge, #E8E0CC)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.3"/>
+        <!-- Tapered chamfered pedestal column -->
+        <path d="M ${NUT_X - 16},${railTopY - 11} L ${NUT_X - 10},${STRING_Y + 6} L ${NUT_X - 4},${STRING_Y} H ${NUT_X + 3} L ${NUT_X + 8},${STRING_Y + 8} L ${NUT_X + 11},${railTopY - 11} Z"
+          fill="var(--ls-surface-plate-edge, #E8E0CC)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.35" stroke-linejoin="round"/>
+        <!-- Subtle bevel highlight & recessed shadow edge -->
+        <line x1="${NUT_X - 12}" y1="${railTopY - 13}" x2="${NUT_X - 7}" y2="${STRING_Y + 8}" stroke="var(--ls-surface-paper, #F6F6F3)" stroke-width="2" opacity="0.72"/>
+        <line x1="${NUT_X + 4}" y1="${STRING_Y + 8}" x2="${NUT_X + 7}" y2="${railTopY - 13}" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.4" opacity="0.22"/>
+        <!-- Precision grooved brass string saddle & anchor pin -->
+        <polygon points="${NUT_X},${STRING_Y} ${NUT_X - 7},${STRING_Y + 9} ${NUT_X + 7},${STRING_Y + 9}"
+          fill="var(--ls-accent-highlight, #E4A545)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.2"/>
+        <circle cx="${NUT_X - 16}" cy="${railTopY - 5}" r="1.8" fill="var(--ls-diagram-vellum-ink, #191816)"/>
+        <circle cx="${NUT_X + 11}" cy="${railTopY - 5}" r="1.8" fill="var(--ls-diagram-vellum-ink, #191816)"/>
+      </g>
+      <text x="${NUT_X}" y="388" text-anchor="middle" font-family="var(--ls-font-display, sans-serif)" font-size="12" font-weight="700" fill="var(--ls-diagram-vellum-ink, #191816)">Fixed nut</text>
 
-      <!-- String extension to pulley & hanging tension weight -->
-      <line x1="${bx.toFixed(1)}" y1="${STRING_Y}" x2="${pulleyX}" y2="${STRING_Y}" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.8"/>
-      <circle cx="${pulleyX}" cy="${STRING_Y + 14}" r="14" fill="var(--ls-surface-plate-edge, #E8E0CC)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.5"/>
-      <circle cx="${pulleyX}" cy="${STRING_Y + 14}" r="3" fill="var(--ls-diagram-vellum-ink, #191816)"/>
-      <line x1="${pulleyX + 14}" y1="${STRING_Y + 14}" x2="${pulleyX + 14}" y2="${weightY.toFixed(1)}" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.8"/>
-      <rect x="${pulleyX - 6}" y="${weightY.toFixed(1)}" width="40" height="36" rx="2" fill="var(--ls-surface-stage, #111110)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.2"/>
-      <text x="${pulleyX + 14}" y="${(weightY + 22).toFixed(1)}" text-anchor="middle" font-family="var(--ls-font-mono, monospace)" font-size="12" font-weight="700" fill="var(--ls-ink-stage, #ECE6DA)">${Math.round(solved.tensionN)} N</text>
+      <!-- Pulley stanchion, spoked grooved pulley wheel & tangent string path -->
+      <g class="ls-sb-pulley">
+        <!-- Cast mounting bracket bolted to bench end -->
+        <path d="M 812,${railTopY} L 838,${pulleyCY + 6} L 852,${pulleyCY + 6} L 826,${railTopY} Z"
+          fill="var(--ls-surface-plate-edge, #E8E0CC)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.25" stroke-linejoin="round"/>
+        <!-- Tangent string path from bridge over pulley quadrant down to weight eye -->
+        <path d="M ${bx.toFixed(1)},${STRING_Y} H ${pulleyX} A ${pulleyR},${pulleyR} 0 0 1 ${wireDropX},${pulleyCY} V ${(weightY - 11).toFixed(1)}"
+          fill="none" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.85" stroke-linecap="round"/>
+        <!-- Spoked grooved pulley wheel -->
+        <circle cx="${pulleyX}" cy="${pulleyCY}" r="${pulleyR + 3}" fill="var(--ls-surface-plate-edge, #E8E0CC)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.45"/>
+        <circle cx="${pulleyX}" cy="${pulleyCY}" r="${pulleyR}" fill="var(--ls-surface-plate, #F4EFE4)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="0.9" stroke-dasharray="3 2"/>
+        <circle cx="${pulleyX}" cy="${pulleyCY}" r="${pulleyR - 4}" fill="var(--ls-surface-plate, #F4EFE4)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.1"/>
+        <!-- 4 radial spokes -->
+        <line x1="${pulleyX - 11}" y1="${pulleyCY}" x2="${pulleyX + 11}" y2="${pulleyCY}" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.35"/>
+        <line x1="${pulleyX}" y1="${pulleyCY - 11}" x2="${pulleyX}" y2="${pulleyCY + 11}" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.35"/>
+        <line x1="${pulleyX - 8}" y1="${pulleyCY - 8}" x2="${pulleyX + 8}" y2="${pulleyCY + 8}" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="0.9" opacity="0.6"/>
+        <line x1="${pulleyX - 8}" y1="${pulleyCY + 8}" x2="${pulleyX + 8}" y2="${pulleyCY - 8}" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="0.9" opacity="0.6"/>
+        <!-- Brass hub & axle pin -->
+        <circle cx="${pulleyX}" cy="${pulleyCY}" r="4.6" fill="var(--ls-accent-highlight, #E4A545)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.2"/>
+        <circle cx="${pulleyX}" cy="${pulleyCY}" r="1.6" fill="var(--ls-diagram-vellum-ink, #191816)"/>
+      </g>
+
+      <!-- Turned-brass cylindrical hanging tension weight with collar hook, shoulder bevel & knurl lines -->
+      <g class="ls-sb-weight">
+        <!-- Suspension hook eye & neck collar -->
+        <circle cx="${wireDropX}" cy="${(weightY - 8).toFixed(1)}" r="4.2" fill="none" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.5"/>
+        <rect x="${(wireDropX - 6).toFixed(1)}" y="${(weightY - 4).toFixed(1)}" width="12" height="5" rx="1"
+          fill="var(--ls-accent-highlight, #E4A545)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.2"/>
+        <!-- Chamfered cylindrical turned-brass body -->
+        <path d="M ${(wtLeft + 5).toFixed(1)},${weightY.toFixed(1)} H ${(wtRight - 5).toFixed(1)} L ${wtRight.toFixed(1)},${(weightY + 5).toFixed(1)} V ${(wtBot - 4).toFixed(1)} L ${(wtRight - 3).toFixed(1)},${wtBot.toFixed(1)} H ${(wtLeft + 3).toFixed(1)} L ${wtLeft.toFixed(1)},${(wtBot - 4).toFixed(1)} V ${(weightY + 5).toFixed(1)} Z"
+          fill="var(--ls-surface-plate-edge, #E8E0CC)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.4" stroke-linejoin="round"/>
+        <!-- Cylindrical specular bevel highlight & shadow flute -->
+        <rect x="${(wtLeft + 4).toFixed(1)}" y="${(weightY + 5).toFixed(1)}" width="6" height="${(wtH - 9).toFixed(1)}" fill="var(--ls-surface-paper, #F6F6F3)" opacity="0.65"/>
+        <rect x="${(wtRight - 9).toFixed(1)}" y="${(weightY + 5).toFixed(1)}" width="7" height="${(wtH - 9).toFixed(1)}" fill="var(--ls-diagram-vellum-ink, #191816)" opacity="0.14"/>
+        <!-- Fine machined knurl bands near top and bottom collars -->
+        <line x1="${(wtLeft + 1).toFixed(1)}" y1="${(weightY + 8).toFixed(1)}" x2="${(wtRight - 1).toFixed(1)}" y2="${(weightY + 8).toFixed(1)}" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.55"/>
+        <line x1="${(wtLeft + 1).toFixed(1)}" y1="${(weightY + 11).toFixed(1)}" x2="${(wtRight - 1).toFixed(1)}" y2="${(weightY + 11).toFixed(1)}" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="0.8" opacity="0.4"/>
+        <line x1="${(wtLeft + 1).toFixed(1)}" y1="${(wtBot - 9).toFixed(1)}" x2="${(wtRight - 1).toFixed(1)}" y2="${(wtBot - 9).toFixed(1)}" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.55"/>
+        <line x1="${(wtLeft + 1).toFixed(1)}" y1="${(wtBot - 6).toFixed(1)}" x2="${(wtRight - 1).toFixed(1)}" y2="${(wtBot - 6).toFixed(1)}" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="0.8" opacity="0.4"/>
+      </g>
+      <text x="${wireDropX}" y="${(wtBot + 17).toFixed(1)}" text-anchor="middle" font-family="var(--ls-font-mono, monospace)" font-size="12.5" font-weight="700" fill="var(--ls-diagram-vellum-ink, #191816)" ${halo}>T = ${Math.round(solved.tensionN)} N</text>
 
       <!-- Wave layers -->
       ${envelopeMarkup}
@@ -1006,15 +1168,26 @@ const STANDING_WAVE_PRESET = {
       ${velocityMarkup}
       ${nodesMarkup}
 
-      <!-- Movable bridge triangular saddle & handle -->
-      <polygon points="${bx.toFixed(1)},${STRING_Y} ${(bx - 12).toFixed(1)},318 ${(bx + 12).toFixed(1)},318"
-        fill="var(--ls-surface-plate-edge, #E8E0CC)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.4"/>
-      <text x="${bx.toFixed(1)}" y="388" text-anchor="middle" font-family="var(--ls-font-mono, monospace)" font-size="12" font-weight="700" fill="var(--ls-diagram-vellum-accent, #8C4A06)">Bridge L = ${fmtNum(solved.lengthM, 2)} m</text>
+      <!-- Movable chamfered brass bridge saddle & sliding foot -->
+      <g class="ls-sb-bridge">
+        <!-- Sliding dovetail foot on bench rail -->
+        <path d="M ${(bx - 19).toFixed(1)},${railTopY} H ${(bx + 19).toFixed(1)} L ${(bx + 15).toFixed(1)},${railTopY - 8} H ${(bx - 15).toFixed(1)} Z"
+          fill="var(--ls-surface-plate-edge, #E8E0CC)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.3" stroke-linejoin="round"/>
+        <!-- Tapered beveled brass bridge body -->
+        <path d="M ${(bx - 13).toFixed(1)},${railTopY - 8} L ${(bx - 4).toFixed(1)},${STRING_Y + 5} L ${bx.toFixed(1)},${STRING_Y} L ${(bx + 4).toFixed(1)},${STRING_Y + 5} L ${(bx + 13).toFixed(1)},${railTopY - 8} Z"
+          fill="var(--ls-surface-plate-edge, #E8E0CC)" stroke="var(--ls-diagram-vellum-accent, #8C4A06)" stroke-width="1.55" stroke-linejoin="round"/>
+        <!-- Bevel highlight & vertical center rib -->
+        <line x1="${(bx - 9).toFixed(1)}" y1="${railTopY - 10}" x2="${(bx - 2.5).toFixed(1)}" y2="${STRING_Y + 7}" stroke="var(--ls-surface-paper, #F6F6F3)" stroke-width="1.9" opacity="0.72"/>
+        <line x1="${bx.toFixed(1)}" y1="${STRING_Y + 4}" x2="${bx.toFixed(1)}" y2="${railTopY - 9}" stroke="var(--ls-diagram-vellum-accent, #8C4A06)" stroke-width="1.05" opacity="0.65"/>
+        <!-- Precision saddle cap -->
+        <circle cx="${bx.toFixed(1)}" cy="${STRING_Y}" r="3.4" fill="var(--ls-accent-highlight, #E4A545)" stroke="var(--ls-diagram-vellum-ink, #191816)" stroke-width="1.2"/>
+      </g>
+      <text x="${bx.toFixed(1)}" y="388" text-anchor="middle" font-family="var(--ls-font-mono, monospace)" font-size="12" font-weight="700" fill="var(--ls-diagram-vellum-accent, #8C4A06)" ${halo}>Bridge L = ${fmtNum(solved.lengthM, 2)} m</text>
 
       ${renderDmHandleMarkup({
         id: 'bridge',
         x: bx,
-        y: 288,
+        y: 284,
         r: 9.5,
         label: 'Movable bridge string length',
         valueText: `${fmtNum(solved.lengthM, 2)} m`,
@@ -1027,9 +1200,9 @@ const STANDING_WAVE_PRESET = {
 
       ${renderDmHandleMarkup({
         id: 'tension',
-        x: pulleyX + 14,
-        y: weightY + 18,
-        r: 9.5,
+        x: wireDropX,
+        y: weightY + wtH / 2,
+        r: 8.5,
         label: 'Tension mass weight',
         valueText: `${Math.round(solved.tensionN)} N`,
         min: STRING_BENCH.MIN_T,
@@ -1042,7 +1215,7 @@ const STANDING_WAVE_PRESET = {
       ${obstacleMarkup}
 
       <!-- Top-left equation summary inside plate -->
-      <text x="36" y="46" font-family="var(--ls-font-mono, monospace)" font-size="12.5" font-weight="700" fill="var(--ls-diagram-vellum-ink, #191816)">v = √(T/μ) = ${fmtNum(solved.waveSpeedMs, 1)} m/s   ·   f_${solved.harmonic} = (n/2L)v = ${fmtNum(solved.frequencyHz, 1)} Hz</text>
+      <text x="36" y="46" font-family="var(--ls-font-mono, monospace)" font-size="12.5" font-weight="700" fill="var(--ls-diagram-vellum-ink, #191816)">v = √(T/μ) = ${fmtNum(solved.waveSpeedMs, 1)} m/s   ·   ${fSub} = (n/2L)v = ${fmtNum(solved.frequencyHz, 1)} Hz</text>
     `;
   },
 };
@@ -1113,13 +1286,18 @@ export function mountDiscoverySandbox(container, cfg = {}, ctx = {}) {
   let destroyed = false;
 
   const title = cfg.title || preset.title;
-  const plateNo = cfg.plateNo || preset.plateNo;
+  const availableTools = new Set(
+    Array.isArray(cfg.tools) && cfg.tools.length
+      ? cfg.tools
+      : (Array.isArray(preset.availableTools) && preset.availableTools.length
+          ? preset.availableTools
+          : ['ruler', 'protractor', 'probe'])
+  );
 
   container.innerHTML = `
     <section class="ls-ix-shell" id="${uid}" aria-label="${escHtml(title)}">
       <header class="ls-ix-head">
         <div class="ls-ix-head-left">
-          <span class="ls-ix-plate-no">${escHtml(plateNo)}</span>
           <h3 class="ls-ix-title">${escHtml(title)}</h3>
         </div>
         <div class="ls-ix-status" data-sb-status aria-live="polite"></div>
@@ -1137,7 +1315,7 @@ export function mountDiscoverySandbox(container, cfg = {}, ctx = {}) {
       ` : ''}
 
       <div class="ls-ix-sandbox-stage">
-        <svg class="ls-ix-sandbox-svg" data-sb-svg viewBox="0 0 ${vb.w} ${vb.h}" role="group"
+        <svg class="ls-ix-sandbox-svg" data-sb-svg viewBox="0 0 ${vb.w} ${vb.h}" preserveAspectRatio="xMidYMid meet" role="group"
           aria-label="${escHtml(title)} interactive simulation bench"></svg>
       </div>
 
@@ -1153,9 +1331,9 @@ export function mountDiscoverySandbox(container, cfg = {}, ctx = {}) {
         <div class="ls-ix-rack-group" data-sb-layers></div>
         <div class="ls-ix-rack-group" data-sb-tools>
           <span class="ls-ix-rack-lbl">Tools</span>
-          <button type="button" class="ls-ix-btn" data-tool-toggle="ruler" aria-pressed="false">Ruler</button>
-          <button type="button" class="ls-ix-btn" data-tool-toggle="protractor" aria-pressed="false">Protractor</button>
-          <button type="button" class="ls-ix-btn" data-tool-toggle="probe" aria-pressed="false">Probe meter</button>
+          ${availableTools.has('ruler') ? '<button type="button" class="ls-ix-btn" data-tool-toggle="ruler" aria-pressed="false">Ruler</button>' : ''}
+          ${availableTools.has('protractor') ? '<button type="button" class="ls-ix-btn" data-tool-toggle="protractor" aria-pressed="false">Protractor</button>' : ''}
+          ${availableTools.has('probe') ? '<button type="button" class="ls-ix-btn" data-tool-toggle="probe" aria-pressed="false">Probe meter</button>' : ''}
           ${obstacleSpec ? `<button type="button" class="ls-ix-btn" data-obstacle-toggle aria-pressed="false">${escHtml(obstacleSpec.label || 'Obstacle')}</button>` : ''}
         </div>
         <div class="ls-ix-rack-group">

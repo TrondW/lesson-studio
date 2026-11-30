@@ -2110,17 +2110,18 @@
     padding: 0;
     list-style: none;
     display: grid;
-    gap: clamp(8px, 1.2cqb, 14px);
+    gap: clamp(14px, 2.2cqb, 24px);
+    max-width: 72ch;
     flex: 1 1 auto;
-    align-content: start;
+    align-content: center;
   }
 
   .ls-fc-bullets li {
     position: relative;
-    padding-left: 18px;
+    padding-left: 20px;
     font-family: var(--ls-font-body);
-    font-size: clamp(13px, 1.35cqi, 17px);
-    line-height: 1.45;
+    font-size: clamp(15px, 1.55cqi, 20px);
+    line-height: 1.52;
     color: var(--ls-ink-stage);
   }
 
@@ -2194,6 +2195,100 @@
   .ls-sl-eq .ls-where dd {
     margin: 0;
     color: var(--ls-ink-paper-2);
+  }
+
+  /* Offline / Built-in Typographic Math Renderer (`.ls-math`) */
+  .ls-math {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0.08em;
+    font-family: var(--ls-font-body);
+    font-size: 1.05em;
+    line-height: 1.25;
+    color: var(--ls-ink-paper);
+  }
+
+  .ls-math.is-display {
+    display: flex;
+    justify-content: center;
+    font-size: clamp(18px, 1.85cqi, 24px);
+    padding: 4px 0;
+  }
+
+  .ls-math var.ls-mvar {
+    font-style: italic;
+    font-family: var(--ls-font-body);
+  }
+
+  .ls-math .ls-mop {
+    margin: 0 0.22em;
+    font-style: normal;
+  }
+
+  .ls-math .ls-mtext {
+    font-style: normal;
+    font-family: var(--ls-font-body);
+  }
+
+  .ls-math .ls-mtext.is-bold {
+    font-weight: 700;
+  }
+
+  .ls-math .ls-mfn {
+    font-style: normal;
+    margin-right: 0.14em;
+  }
+
+  .ls-math .ls-mfrac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 0.18em;
+    line-height: 1.12;
+    font-size: 0.9em;
+  }
+
+  .ls-math .ls-mnum {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 0.28em 0.12em;
+    border-bottom: 1.25px solid currentColor;
+  }
+
+  .ls-math .ls-mden {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.12em 0.28em 0;
+  }
+
+  .ls-math .ls-msqrt {
+    display: inline-flex;
+    align-items: stretch;
+    vertical-align: middle;
+    margin: 0 0.14em;
+  }
+
+  .ls-math .ls-mrad {
+    display: inline-flex;
+    align-items: center;
+    font-size: 1.25em;
+    line-height: 1;
+    margin-right: -0.04em;
+  }
+
+  .ls-math .ls-mrad-body {
+    display: inline-flex;
+    align-items: center;
+    border-top: 1.25px solid currentColor;
+    padding: 0.14em 0.24em 0.04em 0.18em;
+  }
+
+  .ls-math sub.ls-mscript,
+  .ls-math sup.ls-mscript {
+    font-size: 0.76em;
+    line-height: 0;
   }
 
   .ls-sl-read {

@@ -956,8 +956,7 @@ export function mountTriageSheet(container, cfg = {}, ctx = {}) {
     <section class="ls-ix-ts-shell" id="${uid}" data-ls-ix="triage-sheet" aria-label="${esc(title)}">
       <header class="ls-ix-ts-head">
         <div>
-          <span class="ls-ix-ts-plate-no">${esc(plateNo)}</span>
-          <h3 class="ls-ix-ts-title">${esc(title)}</h3>
+          <h3 class="ls-ix-ts-title">${esc(title || plateNo)}</h3>
         </div>
         <div class="ls-ix-ts-status" data-ts-status aria-live="polite"></div>
       </header>

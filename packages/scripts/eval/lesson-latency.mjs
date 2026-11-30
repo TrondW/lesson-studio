@@ -118,12 +118,29 @@ export async function runLessonLatency({
     const nextSel = isPlayer ? '[data-pl="nextBtn"]' : '[data-deck=next]';
     const prevSel = isPlayer ? '[data-pl="prevBtn"]' : '[data-deck=back]';
     const goExpr = (idx) => (isPlayer
-      ? `(window.LessonStudioPlayer ? window.LessonStudioPlayer.go(${idx}) : document.querySelector('.ls-pl-frame[data-k="${idx}"]')?.click())`
+      ? `(() => { const p = window.LessonStudioPlayer; const nav = p && (p.goTo || p.go); if (typeof nav === 'function') nav.call(p, ${idx}); else document.querySelector('.ls-pl-frame[data-k="${idx}"]')?.click(); })()`
       : `document.querySelector('.deck-dots button[data-k="${idx}"]')?.click()`);
 
-    const n = await page.evaluate(`document.querySelectorAll('${slideSel}').length`);
+    const n = await page.evaluate(`(() => {
+      const p = window.LessonStudioPlayer;
+      if (p) {
+        const st = typeof p.getState === 'function' ? p.getState() : null;
+        if (st && typeof st.count === 'number' && st.count > 0) return st.count;
+        if (st && typeof st.totalSlides === 'number' && st.totalSlides > 0) return st.totalSlides;
+        if (typeof p.getSlideCount === 'function') {
+          const c = p.getSlideCount();
+          if (c > 0) return c;
+        }
+        if (typeof p.count === 'number' && p.count > 0) return p.count;
+      }
+      const frames = document.querySelectorAll('.ls-pl-frame').length;
+      if (frames > 0) return frames;
+      return document.querySelectorAll('${slideSel}').length;
+    })()`);
     const slides = [];
-    const atExpr = `[...document.querySelectorAll('${slideSel}')].findIndex((x) => x.classList.contains('${activeCls}')) + 1`;
+    const atExpr = isPlayer
+      ? `(() => { const p = window.LessonStudioPlayer; if (p && typeof p.getState === 'function') return (p.getState().slideIndex ?? 0) + 1; const s = document.querySelector('.ls-pl-slide.is-on, .ls-pl-slide'); return s?.dataset?.index != null ? Number(s.dataset.index) + 1 : 1; })()`
+      : `[...document.querySelectorAll('${slideSel}')].findIndex((x) => x.classList.contains('${activeCls}')) + 1`;
 
     await page.evaluate(goExpr(0));
     await sleep(250);
@@ -188,7 +205,8 @@ export async function runLessonLatency({
       await sleep(has3D ? 500 : 150);
       const r = await page.evaluate(`(async () => {
         const out = [];
-        const ranges = [...document.querySelectorAll('${slideSel}.${activeCls} input[type=range]')].filter((e) => e.getBoundingClientRect().width > 0);
+        const activeRoot = document.querySelector('${slideSel}.${activeCls}') || document.querySelector('${slideSel}');
+        const ranges = activeRoot ? [...activeRoot.querySelectorAll('input[type=range]')].filter((e) => e.getBoundingClientRect().width > 0) : [];
         for (const e of ranges) {
           const t = performance.now();
           e.value = String((Number(e.min) + Number(e.max)) / 2);

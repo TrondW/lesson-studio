@@ -532,8 +532,7 @@ export function mountSpatialFloorplan(container, cfg = {}, ctx = {}) {
     <section class="ls-ix-sb-shell" id="${uid}" aria-label="${escHtml(title)}">
       <header class="ls-ix-sb-head">
         <div class="ls-ix-sb-head-left">
-          <span class="ls-ix-sb-plate-no">${escHtml(plateNo)}</span>
-          <h3 class="ls-ix-sb-title">${escHtml(title)}</h3>
+          <h3 class="ls-ix-sb-title">${escHtml(title || plateNo)}</h3>
         </div>
         <div class="ls-ix-sb-status" data-fp-status aria-live="polite"></div>
       </header>
@@ -822,8 +821,7 @@ export function mountSampleProbe(container, cfg = {}, ctx = {}) {
     <section class="ls-ix-sb-shell is-stage" id="${uid}" aria-label="${escHtml(title)}">
       <header class="ls-ix-sb-head">
         <div class="ls-ix-sb-head-left">
-          <span class="ls-ix-sb-plate-no">${escHtml(plateNo)}</span>
-          <h3 class="ls-ix-sb-title">${escHtml(title)}</h3>
+          <h3 class="ls-ix-sb-title">${escHtml(title || plateNo)}</h3>
         </div>
         <div class="ls-ix-sb-status" data-pr-status aria-live="polite"></div>
       </header>
@@ -1127,8 +1125,7 @@ export function mountNomographBench(container, cfg = {}, ctx = {}) {
     <section class="ls-ix-sb-shell" id="${uid}" aria-label="${escHtml(title)}">
       <header class="ls-ix-sb-head">
         <div class="ls-ix-sb-head-left">
-          <span class="ls-ix-sb-plate-no">${escHtml(plateNo)}</span>
-          <h3 class="ls-ix-sb-title">${escHtml(title)}</h3>
+          <h3 class="ls-ix-sb-title">${escHtml(title || plateNo)}</h3>
         </div>
         <span class="ls-ix-sb-badge" data-nm-badge>Nominal</span>
       </header>
@@ -1348,8 +1345,7 @@ export function mountCalibrationRing(container, cfg = {}, ctx = {}) {
     <section class="ls-ix-sb-shell is-stage" id="${uid}" aria-label="${escHtml(title)}">
       <header class="ls-ix-sb-head">
         <div class="ls-ix-sb-head-left">
-          <span class="ls-ix-sb-plate-no">${escHtml(plateNo)}</span>
-          <h3 class="ls-ix-sb-title">${escHtml(title)}</h3>
+          <h3 class="ls-ix-sb-title">${escHtml(title || plateNo)}</h3>
         </div>
         <div class="ls-ix-sb-status" data-cr-status aria-live="polite"></div>
       </header>

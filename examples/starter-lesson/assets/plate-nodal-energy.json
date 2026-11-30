@@ -1,0 +1,11 @@
+{
+  "file": "plate-nodal-energy.png",
+  "title": "Fourth-Harmonic Standing-Wave Nodal & Antinodal Energy Map",
+  "maker": "Acoustic Conservatory Visual Lab",
+  "date": "2026",
+  "medium": "Measured dark-stage acoustic bench plate (1200 × 800 PNG)",
+  "archive": "Lesson Studio Starter Example (ACOU-101)",
+  "license": "CC0-1.0 (Generated Engineering Plate)",
+  "synthetic": true,
+  "description": "Fourth-harmonic (n = 4) standing wave on a 0.80 m taut string showing five stationary nodes (zero transverse excursion) and four luminous antinodal energy loops with synchronized acoustic energy density below."
+}

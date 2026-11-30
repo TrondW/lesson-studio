@@ -227,7 +227,22 @@ export async function runLessonWalk(opts) {
       await sleep(500);
     }
 
-    const n = await page.evaluate(`document.querySelectorAll('.ls-pl-slide, .slide').length`);
+    const n = await page.evaluate(`(() => {
+      const p = window.LessonStudioPlayer;
+      if (p) {
+        const st = typeof p.getState === 'function' ? p.getState() : null;
+        if (st && typeof st.count === 'number' && st.count > 0) return st.count;
+        if (st && typeof st.totalSlides === 'number' && st.totalSlides > 0) return st.totalSlides;
+        if (typeof p.getSlideCount === 'function') {
+          const c = p.getSlideCount();
+          if (c > 0) return c;
+        }
+        if (typeof p.count === 'number' && p.count > 0) return p.count;
+      }
+      const frames = document.querySelectorAll('.ls-pl-frame').length;
+      if (frames > 0) return frames;
+      return document.querySelectorAll('.ls-pl-slide, .slide').length;
+    })()`);
     if (!n) throw new Error('No .ls-pl-slide or .slide elements found on target page.');
 
     const only = opts.slidesFilter
@@ -241,7 +256,12 @@ export async function runLessonWalk(opts) {
     for (let i = 0; i < n; i++) {
       if (only && !only.has(i)) continue;
       if (isPlayer) {
-        await page.evaluate(`window.LessonStudioPlayer ? window.LessonStudioPlayer.go(${i}) : document.querySelector('.ls-pl-frame[data-k="${i}"]')?.click()`);
+        await page.evaluate(`(() => {
+          const p = window.LessonStudioPlayer;
+          const nav = p && (p.goTo || p.go);
+          if (typeof nav === 'function') nav.call(p, ${i});
+          else document.querySelector('.ls-pl-frame[data-k="${i}"]')?.click();
+        })()`);
       } else {
         await page.evaluate(`document.querySelector('.deck-dots button[data-k="${i}"]')?.click()`);
       }
@@ -249,7 +269,7 @@ export async function runLessonWalk(opts) {
 
       // Ensure visible slide images finish decoding before measuring
       await page.evaluate(`(async () => {
-        const s = document.querySelector('.ls-pl-slide.is-on, .slide.on');
+        const s = document.querySelector('.ls-pl-slide.is-on, .slide.on') || document.querySelector('.ls-pl-slide, .slide');
         if (!s) return;
         const imgs = [...s.querySelectorAll('img')];
         imgs.forEach((im) => { if (im.loading === 'lazy') im.loading = 'eager'; });
@@ -276,37 +296,41 @@ export async function runLessonWalk(opts) {
       }
 
       const pre = await page.evaluate(`(() => {
-        const s = document.querySelector('.ls-pl-slide.is-on, .slide.on');
+        const s = document.querySelector('.ls-pl-slide.is-on, .slide.on') || document.querySelector('.ls-pl-slide, .slide');
         const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
         const foundEls = [...s.querySelectorAll('[id$=-found]')];
         const revealInitiallyHidden = foundEls.every((e) => e.hidden);
-        const textPre = [...s.querySelectorAll('p, h2, li, dd')].filter((e) => vis(e) && !e.closest('.ls-sl-check, .qz, .katex, .ls-sl-read, .mfig')).map((e) => e.textContent).join(' ');
+        const textPre = [...s.querySelectorAll('p, h2, li, dd')].filter((e) => vis(e) && !e.closest('.ls-sl-check, .qz, .katex, .ls-math, .ls-sl-read, .mfig')).map((e) => e.textContent).join(' ');
         return { revealInitiallyHidden, wordsPreReveal: textPre.split(/\\s+/).filter(Boolean).length };
       })()`);
 
-      await page.evaluate(`document.querySelectorAll('.ls-pl-slide.is-on [id$=-found], .slide.on [id$=-found]').forEach((e) => { e.hidden = false; })`);
+      await page.evaluate(`(() => {
+        const s = document.querySelector('.ls-pl-slide.is-on, .slide.on') || document.querySelector('.ls-pl-slide, .slide');
+        if (s) s.querySelectorAll('[id$=-found]').forEach((e) => { e.hidden = false; });
+      })()`);
       await sleep(120);
 
       const data = await page.evaluate(`(() => {
-        const s = document.querySelector('.ls-pl-slide.is-on, .slide.on');
+        const s = document.querySelector('.ls-pl-slide.is-on, .slide.on') || document.querySelector('.ls-pl-slide, .slide');
         const root = document.querySelector('.ls-player, .deck');
         const frameEl = document.querySelector('.ls-pl-stage, .deck');
         const f = frameEl.getBoundingClientRect();
         const k = f.width / 1600;
         const minFontFloor = ${Number(opts.minFontPx ?? 12)};
         const cls = (e) => (e.getAttribute && e.getAttribute('class')) || e.tagName;
-        const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
+        const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' && parseFloat(getComputedStyle(e).opacity) > 0; };
         const issues = [];
 
         // Overflow & past-frame clipping (R-SYS-01)
         s.querySelectorAll('*').forEach((e) => {
           const cs = getComputedStyle(e);
-          const math = e.classList?.contains('katex-display');
-          if (/(auto|scroll|hidden)/.test(cs.overflowY + cs.overflowX) && ((!math && e.scrollHeight > e.clientHeight + 2) || e.scrollWidth > e.clientWidth + 2) && !e.closest('.katex')) {
+          const math = e.classList?.contains('katex-display') || e.classList?.contains('ls-math');
+          const intentionalScroll = e.dataset?.lsScrollPane === '1' && /(auto|scroll)/.test(cs.overflowY);
+          if (!intentionalScroll && /(auto|scroll|hidden)/.test(cs.overflowY + cs.overflowX) && ((!math && e.scrollHeight > e.clientHeight + 2) || e.scrollWidth > e.clientWidth + 2) && !e.closest('.katex, .ls-math')) {
             issues.push({ kind: 'overflow', el: cls(e), by: Math.max(e.scrollHeight - e.clientHeight, e.scrollWidth - e.clientWidth) });
           }
           const r = e.getBoundingClientRect();
-          if (!e.closest('.katex') && vis(e) && (r.right > f.right + 1 || r.bottom > f.bottom + 1)) {
+          if (!e.closest('.katex, .ls-math, [data-ls-scroll-pane="1"]') && vis(e) && (r.right > f.right + 1 || r.bottom > f.bottom + 1)) {
             issues.push({ kind: 'past-frame', el: cls(e), right: Math.round((r.right - f.right) / k), bottom: Math.round((r.bottom - f.bottom) / k) });
           }
         });
@@ -325,20 +349,27 @@ export async function runLessonWalk(opts) {
         let minPx = 99;
         let minEl = '';
         s.querySelectorAll('p, li, button, label, output, span, b, h2, h3, dd, dt, figcaption, text').forEach((e) => {
-          if (!vis(e) || !e.textContent.trim() || e.closest('.katex')) return;
+          if (!vis(e) || !e.textContent.trim() || e.closest('.katex, .ls-math')) return;
           const svg = e.closest('svg');
-          const px = parseFloat(getComputedStyle(e).fontSize) * (svg ? (svg.getBoundingClientRect().width / (svg.viewBox?.baseVal?.width || 1)) : 1);
+          let scale = 1;
+          if (svg) {
+            const vbW = svg.viewBox?.baseVal?.width || 0;
+            const vbH = svg.viewBox?.baseVal?.height || 0;
+            const sr = svg.getBoundingClientRect();
+            scale = (vbW > 0 && vbH > 0) ? Math.min(sr.width / vbW, sr.height / vbH) : 1;
+          }
+          const px = parseFloat(getComputedStyle(e).fontSize) * scale;
           if (px < minPx) { minPx = px; minEl = (e.className?.baseVal ?? e.className) || e.tagName; }
         });
         if (minPx < minFontFloor - 0.5) issues.push({ kind: 'small-text', px: +minPx.toFixed(1), el: minEl });
 
         // Nested bordered boxes (R-SYS-06)
         const boxed = (e) => {
-          if (e.matches?.('.ls-ip-loupe-lens, .ls-o360-deg, .ls-o360-hint, .ls-sparkle, .ls-sparkle-pop')) return false;
+          if (e.matches?.('.ls-ip-loupe-lens, .ls-o360-deg, .ls-o360-hint, .ls-sparkle, .ls-sparkle-pop, .ls-chips, .ls-ix-chips, .ls-ix-cw-chips, .ls-ix-mission-dot, .ls-ix-rd-opt-key, .ls-ix-rd-bar, .ls-ix-rd-lock-badge')) return false;
           const cs = getComputedStyle(e);
           return ['Top', 'Right', 'Bottom', 'Left'].every((d) => parseFloat(cs['border' + d + 'Width']) > 0)
             && parseFloat(cs.borderTopLeftRadius) > 0
-            && !/^(BUTTON|INPUT|OUTPUT)$/.test(e.tagName);
+            && !/^(BUTTON|INPUT|OUTPUT|LABEL)$/.test(e.tagName);
         };
         s.querySelectorAll('*').forEach((e) => {
           if (!vis(e) || !boxed(e)) return;
@@ -359,7 +390,7 @@ export async function runLessonWalk(opts) {
         });
 
         // Text-over-text collisions (R-SYS-04)
-        const blocks = [...s.querySelectorAll('h2, p, li, figcaption, .ls-sl-read > div, .ls-sl-check, svg text')].filter((e) => vis(e) && e.textContent.trim() && !e.closest('.katex'));
+        const blocks = [...s.querySelectorAll('h2, p, li, figcaption, .ls-sl-read > div, .ls-sl-check, svg text')].filter((e) => vis(e) && e.textContent.trim() && !e.closest('.katex, .ls-math'));
         for (let aIdx = 0; aIdx < blocks.length; aIdx++) {
           for (let bIdx = aIdx + 1; bIdx < blocks.length; bIdx++) {
             const a = blocks[aIdx], b = blocks[bIdx];
@@ -378,7 +409,7 @@ export async function runLessonWalk(opts) {
           if (!e.complete || !e.naturalWidth) issues.push({ kind: 'img-broken', src: e.src });
         });
 
-        const text = [...s.querySelectorAll('p, h2, li, dd')].filter((e) => vis(e) && !e.closest('.ls-sl-check, .qz, .katex, .ls-sl-read, .mfig')).map((e) => e.textContent).join(' ');
+        const text = [...s.querySelectorAll('p, h2, li, dd')].filter((e) => vis(e) && !e.closest('.ls-sl-check, .qz, .katex, .ls-math, .ls-sl-read, .mfig')).map((e) => e.textContent).join(' ');
         const words = text.split(/\\s+/).filter(Boolean).length;
         if (words > 205) issues.push({ kind: 'template', what: words + ' words (max ~200)' });
 

@@ -617,8 +617,7 @@ export function mountVideoTiming(container, cfg = {}, ctx = {}) {
     <section class="ls-ix-vt-shell" id="${uid}" aria-label="${escHtml(title)}">
       <header class="ls-ix-vt-head">
         <div class="ls-ix-vt-head-left">
-          <span class="ls-ix-vt-plate-no">${escHtml(plateNo)}</span>
-          <h3 class="ls-ix-vt-title">${escHtml(title)}</h3>
+          <h3 class="ls-ix-vt-title">${escHtml(title || plateNo)}</h3>
         </div>
         <div class="ls-ix-vt-status" data-vt-status aria-live="polite">0 / ${maxCaptures} captures</div>
       </header>
@@ -1038,8 +1037,7 @@ export function mountVideoScrubCompare(container, cfg = {}, ctx = {}) {
     <section class="ls-ix-vt-shell" id="${uid}" aria-label="${escHtml(title)}">
       <header class="ls-ix-vt-head">
         <div class="ls-ix-vt-head-left">
-          <span class="ls-ix-vt-plate-no">${escHtml(plateNo)}</span>
-          <h3 class="ls-ix-vt-title">${escHtml(title)}</h3>
+          <h3 class="ls-ix-vt-title">${escHtml(title || plateNo)}</h3>
         </div>
         <div class="ls-ix-sc-chips" role="group" aria-label="Select mission" data-sc-missions>
           ${missions.map((m, idx) => `

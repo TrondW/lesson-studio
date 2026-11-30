@@ -108,8 +108,9 @@ function readCssVar(cs, names, fallback) {
 }
 
 /**
- * Resolve a diagram theme object dynamically from CSS custom properties (`DESIGN.md` tokens),
- * falling back cleanly to `THEMES[themeKey]` in Node/SSR environments.
+ * Resolve a diagram theme object dynamically using live CSS custom properties (`DESIGN.md` tokens)
+ * in the browser so SVG plates re-theme immediately on stylesheet switch, falling back cleanly
+ * to `THEMES[themeKey]` in Node/SSR environments.
  */
 export function resolveThemeFromCss(themeKey = 'rag', rootEl = null) {
   const norm = themeKey === 'vellum' ? 'rag' : themeKey;
@@ -118,46 +119,120 @@ export function resolveThemeFromCss(themeKey = 'rag', rootEl = null) {
     return { ...base };
   }
   const el = rootEl || document.documentElement;
-  if (!el) return { ...base };
-  const cs = getComputedStyle(el);
+  const cs = el ? getComputedStyle(el) : null;
 
   if (norm === 'blueprint') {
+    const bgFb = readCssVar(cs, ['--ls-diagram-blueprint-bg', '--ls-diag-blueprint-bg', '--ls-surface-plate-alt'], base.bg);
+    const inkFb = readCssVar(cs, ['--ls-diagram-blueprint-ink', '--ls-diag-blueprint-ink', '--ls-surface-plate-alt-ink'], base.ink);
+    const accFb = readCssVar(cs, ['--ls-accent-highlight'], base.accent);
+    const secFb = readCssVar(cs, ['--ls-accent-compare-stage'], base.secondary);
+    const altFb = readCssVar(cs, ['--ls-semantic-no-stage'], base.alert);
+    const okFb = readCssVar(cs, ['--ls-semantic-ok-stage'], base.ok);
+    const bgVar = `var(--ls-diagram-blueprint-bg, var(--ls-surface-plate-alt, ${bgFb}))`;
+    const inkVar = `var(--ls-diagram-blueprint-ink, var(--ls-surface-plate-alt-ink, ${inkFb}))`;
+    const accVar = `var(--ls-accent-highlight, ${accFb})`;
+    const secVar = `var(--ls-accent-compare-stage, ${secFb})`;
+    const altVar = `var(--ls-semantic-no-stage, ${altFb})`;
+    const okVar = `var(--ls-semantic-ok-stage, ${okFb})`;
     return {
       ...base,
-      bg: readCssVar(cs, ['--ls-diagram-blueprint-bg', '--ls-diag-blueprint-bg', '--ls-surface-plate-alt'], base.bg),
-      ink: readCssVar(cs, ['--ls-diagram-blueprint-ink', '--ls-diag-blueprint-ink', '--ls-surface-plate-alt-ink'], base.ink),
-      accent: readCssVar(cs, ['--ls-accent-highlight'], base.accent),
-      accentText: readCssVar(cs, ['--ls-accent-highlight'], base.accentText),
-      secondary: readCssVar(cs, ['--ls-accent-compare-stage'], base.secondary),
-      alert: readCssVar(cs, ['--ls-semantic-no-stage'], base.alert),
-      ok: readCssVar(cs, ['--ls-semantic-ok-stage'], base.ok),
+      bg: bgVar,
+      bgEdge: `color-mix(in srgb, ${bgVar} 84%, #000000)`,
+      ink: inkVar,
+      inkSoft: `color-mix(in srgb, ${inkVar} 76%, ${bgVar})`,
+      inkFaint: `color-mix(in srgb, ${inkVar} 20%, transparent)`,
+      grid: `color-mix(in srgb, ${inkVar} 7%, transparent)`,
+      accent: accVar,
+      accentText: accVar,
+      accentWash: `color-mix(in srgb, ${accVar} 22%, transparent)`,
+      secondary: secVar,
+      secondaryWash: `color-mix(in srgb, ${secVar} 18%, transparent)`,
+      alert: altVar,
+      alertWash: `color-mix(in srgb, ${altVar} 18%, transparent)`,
+      ok: okVar,
+      okWash: `color-mix(in srgb, ${okVar} 16%, transparent)`,
+      cartoucheBg: `color-mix(in srgb, ${bgVar} 88%, #000000)`,
+      metalFill: `color-mix(in srgb, ${bgVar} 78%, ${secVar})`,
+      woodFill: `color-mix(in srgb, ${bgVar} 84%, ${accVar})`,
     };
   }
   if (norm === 'nocturne') {
+    const bgFb = readCssVar(cs, ['--ls-diagram-nocturne-bg', '--ls-diag-nocturne-bg', '--ls-surface-stage'], base.bg);
+    const inkFb = readCssVar(cs, ['--ls-diagram-nocturne-ink', '--ls-diag-nocturne-ink', '--ls-ink-stage'], base.ink);
+    const softFb = readCssVar(cs, ['--ls-ink-stage-muted'], base.inkSoft);
+    const accFb = readCssVar(cs, ['--ls-accent-highlight'], base.accent);
+    const secFb = readCssVar(cs, ['--ls-accent-compare-stage'], base.secondary);
+    const altFb = readCssVar(cs, ['--ls-semantic-no-stage'], base.alert);
+    const okFb = readCssVar(cs, ['--ls-semantic-ok-stage'], base.ok);
+    const bgVar = `var(--ls-diagram-nocturne-bg, var(--ls-surface-stage, ${bgFb}))`;
+    const inkVar = `var(--ls-diagram-nocturne-ink, var(--ls-ink-stage, ${inkFb}))`;
+    const softVar = `var(--ls-ink-stage-muted, ${softFb})`;
+    const accVar = `var(--ls-accent-highlight, ${accFb})`;
+    const secVar = `var(--ls-accent-compare-stage, ${secFb})`;
+    const altVar = `var(--ls-semantic-no-stage, ${altFb})`;
+    const okVar = `var(--ls-semantic-ok-stage, ${okFb})`;
     return {
       ...base,
-      bg: readCssVar(cs, ['--ls-diagram-nocturne-bg', '--ls-diag-nocturne-bg', '--ls-surface-stage'], base.bg),
-      ink: readCssVar(cs, ['--ls-diagram-nocturne-ink', '--ls-diag-nocturne-ink', '--ls-ink-stage'], base.ink),
-      inkSoft: readCssVar(cs, ['--ls-ink-stage-muted'], base.inkSoft),
-      accent: readCssVar(cs, ['--ls-accent-highlight'], base.accent),
-      accentText: readCssVar(cs, ['--ls-accent-highlight'], base.accentText),
-      secondary: readCssVar(cs, ['--ls-accent-compare-stage'], base.secondary),
-      alert: readCssVar(cs, ['--ls-semantic-no-stage'], base.alert),
-      ok: readCssVar(cs, ['--ls-semantic-ok-stage'], base.ok),
+      bg: bgVar,
+      bgEdge: `color-mix(in srgb, ${bgVar} 82%, #000000)`,
+      ink: inkVar,
+      inkSoft: softVar,
+      inkFaint: `color-mix(in srgb, ${inkVar} 16%, transparent)`,
+      grid: `color-mix(in srgb, ${inkVar} 5%, transparent)`,
+      accent: accVar,
+      accentText: accVar,
+      accentWash: `color-mix(in srgb, ${accVar} 19%, transparent)`,
+      secondary: secVar,
+      secondaryWash: `color-mix(in srgb, ${secVar} 16%, transparent)`,
+      alert: altVar,
+      alertWash: `color-mix(in srgb, ${altVar} 18%, transparent)`,
+      ok: okVar,
+      okWash: `color-mix(in srgb, ${okVar} 16%, transparent)`,
+      cartoucheBg: `var(--ls-surface-stage-hi, ${base.cartoucheBg})`,
+      metalFill: `color-mix(in srgb, ${bgVar} 76%, ${inkVar})`,
+      woodFill: `color-mix(in srgb, ${bgVar} 80%, ${accVar})`,
     };
   }
+  const bgFb = readCssVar(cs, ['--ls-diagram-vellum-bg', '--ls-diag-vellum-bg', '--ls-surface-plate'], base.bg);
+  const edgeFb = readCssVar(cs, ['--ls-surface-plate-edge'], base.bgEdge);
+  const inkFb = readCssVar(cs, ['--ls-diagram-vellum-ink', '--ls-diag-vellum-ink', '--ls-ink-paper'], base.ink);
+  const softFb = readCssVar(cs, ['--ls-ink-paper-2'], base.inkSoft);
+  const accFb = readCssVar(cs, ['--ls-diagram-vellum-accent', '--ls-diag-vellum-accent', '--ls-accent-primary'], base.accent);
+  const secFb = readCssVar(cs, ['--ls-diagram-vellum-secondary', '--ls-diag-vellum-secondary', '--ls-accent-secondary'], base.secondary);
+  const terFb = readCssVar(cs, ['--ls-diagram-vellum-tertiary', '--ls-diag-vellum-tertiary', '--ls-accent-tertiary'], base.tertiary);
+  const altFb = readCssVar(cs, ['--ls-semantic-no-paper'], base.alert);
+  const okFb = readCssVar(cs, ['--ls-semantic-ok-paper'], base.ok);
+  const bgVar = `var(--ls-diagram-vellum-bg, var(--ls-surface-plate, ${bgFb}))`;
+  const edgeVar = `var(--ls-surface-plate-edge, ${edgeFb})`;
+  const inkVar = `var(--ls-diagram-vellum-ink, var(--ls-ink-paper, ${inkFb}))`;
+  const softVar = `var(--ls-ink-paper-2, ${softFb})`;
+  const accVar = `var(--ls-diagram-vellum-accent, var(--ls-accent-primary, ${accFb}))`;
+  const secVar = `var(--ls-diagram-vellum-secondary, var(--ls-accent-secondary, ${secFb}))`;
+  const terVar = `var(--ls-diagram-vellum-tertiary, var(--ls-accent-tertiary, ${terFb}))`;
+  const altVar = `var(--ls-semantic-no-paper, ${altFb})`;
+  const okVar = `var(--ls-semantic-ok-paper, ${okFb})`;
   return {
     ...base,
-    bg: readCssVar(cs, ['--ls-diagram-vellum-bg', '--ls-diag-vellum-bg', '--ls-surface-plate'], base.bg),
-    bgEdge: readCssVar(cs, ['--ls-surface-plate-edge'], base.bgEdge),
-    ink: readCssVar(cs, ['--ls-diagram-vellum-ink', '--ls-diag-vellum-ink', '--ls-ink-paper'], base.ink),
-    inkSoft: readCssVar(cs, ['--ls-ink-paper-2'], base.inkSoft),
-    accent: readCssVar(cs, ['--ls-diagram-vellum-accent', '--ls-diag-vellum-accent'], base.accent),
-    accentText: readCssVar(cs, ['--ls-diagram-vellum-accent', '--ls-diag-vellum-accent'], base.accentText),
-    secondary: readCssVar(cs, ['--ls-diagram-vellum-secondary', '--ls-diag-vellum-secondary'], base.secondary),
-    tertiary: readCssVar(cs, ['--ls-diagram-vellum-tertiary', '--ls-diag-vellum-tertiary'], base.tertiary),
-    alert: readCssVar(cs, ['--ls-semantic-no-paper'], base.alert),
-    ok: readCssVar(cs, ['--ls-semantic-ok-paper'], base.ok),
+    bg: bgVar,
+    bgEdge: edgeVar,
+    ink: inkVar,
+    inkSoft: softVar,
+    inkFaint: `color-mix(in srgb, ${inkVar} 17%, transparent)`,
+    grid: `color-mix(in srgb, ${inkVar} 6%, transparent)`,
+    accent: accVar,
+    accentText: accVar,
+    accentWash: `color-mix(in srgb, ${accVar} 20%, transparent)`,
+    secondary: secVar,
+    secondaryWash: `color-mix(in srgb, ${secVar} 16%, transparent)`,
+    tertiary: terVar,
+    tertiaryWash: `color-mix(in srgb, ${terVar} 16%, transparent)`,
+    alert: altVar,
+    alertWash: `color-mix(in srgb, ${altVar} 15%, transparent)`,
+    ok: okVar,
+    okWash: `color-mix(in srgb, ${okVar} 18%, transparent)`,
+    cartoucheBg: `var(--ls-surface-paper-2, ${base.cartoucheBg})`,
+    metalFill: `color-mix(in srgb, ${edgeVar} 74%, ${softVar} 26%)`,
+    woodFill: `color-mix(in srgb, ${edgeVar} 78%, ${accVar} 22%)`,
   };
 }
 
@@ -292,12 +367,12 @@ export function createDraft(id, W = 1080, H = 540, themeKey = 'rag', opts = {}) 
       <rect width="${W}" height="${H}" filter="url(#${id}-paper)" pointer-events="none"/>
       ${frameBorder()}
       ${plateTitle ? `
-        <text x="40" y="51" fill="${T.ink}" font-family="${sans}" font-size="15.5" font-weight="800" letter-spacing="0.06em">${escAttr(plateTitle)}</text>
-        ${statusText ? `<text x="${W - 40}" y="51" fill="${statusWarn ? T.alert : T.inkSoft}" text-anchor="end" font-family="${mono}" font-size="13.2" font-weight="700" letter-spacing="0.02em">${escAttr(statusText)}</text>` : ''}
-        <line x1="24" y1="62" x2="${W - 24}" y2="62" stroke="${T.ink}" stroke-width="0.7" opacity="0.48"/>
+        <text x="36" y="48" fill="${T.ink}" font-family="${sans}" font-size="14.5" font-weight="800" letter-spacing="0.05em">${escAttr(plateTitle)}</text>
+        ${statusText ? `<text x="${W - 36}" y="48" fill="${statusWarn ? T.alert : T.inkSoft}" text-anchor="end" font-family="${mono}" font-size="13.5" font-weight="700" letter-spacing="0.01em">${escAttr(statusText)}</text>` : ''}
+        <line x1="24" y1="58" x2="${W - 24}" y2="58" stroke="${T.ink}" stroke-width="0.7" opacity="0.48"/>
       ` : ''}
       ${inner}
-      ${note ? `<text x="40" y="${H - 34}" font-family="${mono}" font-size="13" letter-spacing="0.01em" fill="${T.inkSoft}" opacity="0.88">${escAttr(note)}</text>` : ''}
+      ${note ? `<text x="36" y="${H - 32}" font-family="${mono}" font-size="13" letter-spacing="0.01em" fill="${T.inkSoft}" opacity="0.92">${escAttr(note)}</text>` : ''}
     </svg>`;
   };
 
@@ -314,7 +389,7 @@ export function createDraft(id, W = 1080, H = 540, themeKey = 'rag', opts = {}) 
     return `<polygon points="${Number(x).toFixed(1)},${Number(y).toFixed(1)} ${p1x.toFixed(1)},${p1y.toFixed(1)} ${p2x.toFixed(1)},${p2y.toFixed(1)}" fill="${color}"/>`;
   };
 
-  const dimH = (x1, x2, yDim, yObj1, yObj2, label, color = T.inkSoft) => {
+  const dimH = (x1, x2, yDim, yObj1, yObj2, label, color = T.inkSoft, fontSize = 13) => {
     const dir1 = yDim < yObj1 ? -1 : 1;
     const dir2 = yDim < yObj2 ? -1 : 1;
     const mx = (x1 + x2) / 2;
@@ -324,11 +399,11 @@ export function createDraft(id, W = 1080, H = 540, themeKey = 'rag', opts = {}) 
       <line x1="${x1 + 5}" y1="${yDim}" x2="${x2 - 5}" y2="${yDim}" stroke="${color}" stroke-width="0.75"/>
       ${arrowHead(x1, yDim, 180, color, 7.5, 2.0)}
       ${arrowHead(x2, yDim, 0, color, 7.5, 2.0)}
-      <text x="${mx}" y="${yDim - 5}" text-anchor="middle" font-family="${mono}" font-size="11" font-weight="600" fill="${T.ink}" ${halo}>${label}</text>
+      <text x="${mx}" y="${yDim - 5}" text-anchor="middle" font-family="${mono}" font-size="${fontSize}" font-weight="600" fill="${T.ink}" ${halo}>${label}</text>
     </g>`;
   };
 
-  const dimV = (y1, y2, xDim, xObj1, xObj2, label, color = T.inkSoft) => {
+  const dimV = (y1, y2, xDim, xObj1, xObj2, label, color = T.inkSoft, fontSize = 13) => {
     const dir1 = xDim < xObj1 ? -1 : 1;
     const dir2 = xDim < xObj2 ? -1 : 1;
     const my = (y1 + y2) / 2;
@@ -339,7 +414,7 @@ export function createDraft(id, W = 1080, H = 540, themeKey = 'rag', opts = {}) 
       <line x1="${xDim}" y1="${my + 11}" x2="${xDim}" y2="${y2 - 5}" stroke="${color}" stroke-width="0.75"/>
       ${arrowHead(xDim, y1, -90, color, 7.5, 2.0)}
       ${arrowHead(xDim, y2, 90, color, 7.5, 2.0)}
-      <text x="${xDim}" y="${my + 3.5}" text-anchor="middle" font-family="${mono}" font-size="11" font-weight="700" fill="${T.ink}" ${halo}>${label}</text>
+      <text x="${xDim}" y="${my + 3.5}" text-anchor="middle" font-family="${mono}" font-size="${fontSize}" font-weight="700" fill="${T.ink}" ${halo}>${label}</text>
     </g>`;
   };
 
@@ -425,14 +500,14 @@ export function createDraft(id, W = 1080, H = 540, themeKey = 'rag', opts = {}) 
 
   const scaleBar = (x, y, pxLen, label, stops = ['0', '0.5 m', '1.0 m']) => {
     const q = pxLen / 4;
-    return `<g transform="translate(${x},${y})" font-family="${mono}" font-size="10.5" fill="${T.inkSoft}">
-      <text x="${pxLen}" y="-7" text-anchor="end" letter-spacing="0.06em" font-weight="600">${escAttr(label)}</text>
+    return `<g transform="translate(${x},${y})" font-family="${mono}" font-size="12.5" fill="${T.inkSoft}">
+      <text x="${pxLen}" y="-7" text-anchor="end" letter-spacing="0.05em" font-weight="600">${escAttr(label)}</text>
       <rect x="0" y="0" width="${q}" height="5" fill="${T.ink}"/>
       <rect x="${q}" y="0" width="${q}" height="5" fill="none" stroke="${T.ink}" stroke-width="0.75"/>
       <rect x="${2 * q}" y="0" width="${2 * q}" height="5" fill="${T.ink}"/>
-      <text x="0" y="17" text-anchor="middle">${escAttr(stops[0])}</text>
-      <text x="${2 * q}" y="17" text-anchor="middle">${escAttr(stops[1])}</text>
-      <text x="${pxLen}" y="17" text-anchor="middle">${escAttr(stops[2])}</text>
+      <text x="0" y="19" text-anchor="middle">${escAttr(stops[0])}</text>
+      <text x="${2 * q}" y="19" text-anchor="middle">${escAttr(stops[1])}</text>
+      <text x="${pxLen}" y="19" text-anchor="middle">${escAttr(stops[2])}</text>
     </g>`;
   };
 

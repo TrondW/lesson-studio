@@ -354,13 +354,24 @@
     display: flex;
     flex-direction: column;
     width: 100%;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
     background: var(--ls-surface-plate);
     color: var(--ls-ink-paper);
     border: 1px solid color-mix(in srgb, var(--ls-ink-paper) 22%, transparent);
     border-radius: var(--ls-radius-sharp);
     font-family: var(--ls-font-body);
-    overflow: clip;
+    overflow: hidden;
     box-sizing: border-box;
+  }
+
+  .ls-pl-slide.is-bleed .ls-ix-shell,
+  .ls-pl-slide.is-bleed .ls-ix-rd-shell,
+  .ls-pl-slide.is-bleed .ls-ix-cw-shell,
+  .ls-pl-slide.is-bleed .ls-ix-ai-shell {
+    border: 0;
+    border-radius: 0;
   }
 
   .ls-ix-shell *,
@@ -1223,12 +1234,10 @@
   .ls-check-label,
   .ls-rubric-kicker {
     margin: 0;
-    font-family: var(--ls-font-mono);
-    font-size: 12px;
+    font-family: var(--ls-font-display);
+    font-size: 13px;
     font-weight: 700;
-    letter-spacing: 0.06em;
     color: var(--ls-ink-paper-2);
-    text-transform: uppercase;
   }
 
   .ls-check,
@@ -1347,6 +1356,94 @@
     padding: 16px 18px;
     border-top: 2px solid var(--ls-ink-paper);
     background: var(--ls-surface-paper-2);
+  }
+
+  .ls-math {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0.08em;
+    font-family: var(--ls-font-body);
+    font-size: 1.05em;
+    line-height: 1.25;
+    color: var(--ls-ink-paper);
+  }
+
+  .ls-math.is-display {
+    display: flex;
+    justify-content: center;
+    font-size: 1.3em;
+    padding: 4px 0;
+  }
+
+  .ls-math var.ls-mvar {
+    font-style: italic;
+    font-family: var(--ls-font-body);
+  }
+
+  .ls-math .ls-mop {
+    margin: 0 0.22em;
+    font-style: normal;
+  }
+
+  .ls-math .ls-mtext {
+    font-style: normal;
+    font-family: var(--ls-font-body);
+  }
+
+  .ls-math .ls-mtext.is-bold {
+    font-weight: 700;
+  }
+
+  .ls-math .ls-mfrac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 0.18em;
+    line-height: 1.12;
+    font-size: 0.9em;
+  }
+
+  .ls-math .ls-mnum {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 0.28em 0.12em;
+    border-bottom: 1.25px solid currentColor;
+  }
+
+  .ls-math .ls-mden {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.12em 0.28em 0;
+  }
+
+  .ls-math .ls-msqrt {
+    display: inline-flex;
+    align-items: stretch;
+    vertical-align: middle;
+    margin: 0 0.14em;
+  }
+
+  .ls-math .ls-mrad {
+    display: inline-flex;
+    align-items: center;
+    font-size: 1.25em;
+    line-height: 1;
+    margin-right: -0.04em;
+  }
+
+  .ls-math .ls-mrad-body {
+    display: inline-flex;
+    align-items: center;
+    border-top: 1.25px solid currentColor;
+    padding: 0.14em 0.24em 0.04em 0.18em;
+  }
+
+  .ls-math sub.ls-mscript,
+  .ls-math sup.ls-mscript {
+    font-size: 0.76em;
+    line-height: 0;
   }
 
   .ls-where {
@@ -1530,9 +1627,18 @@
 
   .ls-folio-plate .ls-folio-controls {
     display: grid;
-    gap: 12px 18px;
-    padding: 12px 16px;
+    gap: 10px 18px;
+    padding: 10px 16px;
     border-top: 1px solid var(--ls-ink-rule);
+  }
+
+  .ls-folio-plate .ls-folio-hint {
+    grid-column: 1 / -1;
+    padding-top: 6px;
+    border-top: 1px solid color-mix(in srgb, var(--ls-ink-rule) 70%, transparent);
+    font-family: var(--ls-font-mono);
+    font-size: 12px;
+    color: var(--ls-ink-paper-2);
   }
 
   .ls-folio-plate .ls-ctrl-top {
